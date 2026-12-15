@@ -1,0 +1,7 @@
+채용공고 ID: 003
+회사명: Nova AI
+직무: AI Engineer
+요구 경력: 3년 이상
+필수 기술: Python, PyTorch, Machine Learning
+우대 기술: RAG, LLM
+주요 업무: AI 모델 개발 및 서비스 연동
