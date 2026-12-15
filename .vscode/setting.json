@@ -1,0 +1,13 @@
+{
+  "editor.formatOnSave": true,
+  "editor.defaultFormatter": "esbenp.prettier-vscode",
+  "editor.codeActionsOnSave": {
+    "source.fixAll.eslint": "explicit"
+  },
+  "eslint.workingDirectories": ["./frontend"],
+  "prettier.configPath": "frontend/.prettierrc",
+  "files.eol": "\n",
+  "[java]": {
+    "editor.defaultFormatter": null
+  }
+}
