@@ -1,11 +1,10 @@
-package com.mjp1team.mjp1.controller.dto;
+package com.mjp1team.mjp1.dto.posting;
 
 import com.mjp1team.mjp1.entity.JobPosting;
 import com.mjp1team.mjp1.entity.PostingStatus;
 import jakarta.validation.constraints.*;
 
 import java.time.LocalDate;
-import java.time.LocalDateTime;
 
 public class JobPostingDTO {
 
