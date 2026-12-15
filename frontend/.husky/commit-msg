@@ -1,0 +1,8 @@
+msg=$(head -n1 "$1")
+pattern='^(feat|fix|refactor|style|docs|chore|test)(\([a-z]+\))?: .{1,50}$'
+
+if ! echo "$msg" | grep -Eq "$pattern"; then
+  echo "❌ 커밋 메시지 형식이 틀렸어요: $msg"
+  echo "   예) feat: 로그인 API 추가 / feat(ai): RAG 질의응답 추가"
+  exit 1
+fi
