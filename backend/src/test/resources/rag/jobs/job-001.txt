@@ -1,0 +1,7 @@
+채용공고 ID: 001
+회사명: Nexa Technologies
+직무: Backend Developer
+요구 경력: 2년 이상
+필수 기술: Java, Spring Boot, SQL
+우대 기술: Docker, AWS
+주요 업무: REST API 개발, 데이터베이스 설계 및 관리

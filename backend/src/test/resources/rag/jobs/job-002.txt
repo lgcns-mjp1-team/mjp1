@@ -1,0 +1,7 @@
+채용공고 ID: 002
+회사명: Orbit Labs
+직무: Frontend Developer
+요구 경력: 1년 이상
+필수 기술: React, Next.js, TypeScript
+우대 기술: Figma
+주요 업무: 웹 인터페이스 개발 및 사용자 경험 개선
