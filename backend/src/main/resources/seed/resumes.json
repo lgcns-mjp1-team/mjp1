@@ -1,0 +1,1580 @@
+{
+  "설명": "미니프로젝트 테스트용 가상 구직자 이력서. 실제 인물과 무관. 비밀번호는 시드 로더에서 팀 공통 테스트 비밀번호로 암호화해 넣는다.",
+  "items": [
+    {
+      "user": {
+        "name": "김민준",
+        "email": "seeker01@test.com"
+      },
+      "resume": {
+        "title": "REST API 설계를 좋아하는 신입 백엔드 개발자",
+        "careerType": "NEW",
+        "desiredJob": "백엔드 개발자",
+        "desiredLocation": "서울 전체",
+        "employmentType": "정규직",
+        "desiredSalary": "회사 내규에 따름",
+        "skills": "Java, Spring Boot, JPA, MariaDB, Git",
+        "portfolioUrl": "",
+        "educations": [
+          {
+            "schoolType": "대학교(4년)",
+            "schoolName": "한빛대학교",
+            "major": "컴퓨터공학",
+            "startDate": "2019-03",
+            "endDate": "2025-02",
+            "graduationStatus": "졸업",
+            "gpa": "3.7/4.5"
+          }
+        ],
+        "careers": [],
+        "certificates": [
+          {
+            "name": "정보처리기사",
+            "issuer": "한국산업인력공단",
+            "score": "",
+            "acquiredDate": "2025-06"
+          },
+          {
+            "name": "SQLD",
+            "issuer": "한국데이터산업진흥원",
+            "score": "",
+            "acquiredDate": "2025-09"
+          }
+        ],
+        "activities": [
+          {
+            "activityType": "교육이수",
+            "name": "IT 개발자 양성 부트캠프",
+            "startDate": "2026-10",
+            "endDate": "2027-04",
+            "description": "Java, Spring Boot, Spring AI, React 기반 웹 서비스 개발 교육 및 팀 프로젝트"
+          }
+        ],
+        "coverLetter": "부트캠프에서 Spring Boot로 회원·게시판 REST API를 만들며 계층 구조와 트랜잭션을 익혔습니다. 팀 프로젝트에서는 JPA N+1 문제를 fetch join으로 해결해 목록 조회 쿼리를 줄인 경험이 있습니다. 요구사항을 API 명세로 먼저 정리하고 구현하는 습관을 갖고 있습니다.",
+        "isPublic": true
+      }
+    },
+    {
+      "user": {
+        "name": "이서연",
+        "email": "seeker02@test.com"
+      },
+      "resume": {
+        "title": "사용자 경험을 생각하는 프론트엔드 개발자",
+        "careerType": "NEW",
+        "desiredJob": "프론트엔드 개발자",
+        "desiredLocation": "서울 전체",
+        "employmentType": "정규직",
+        "desiredSalary": "회사 내규에 따름",
+        "skills": "JavaScript, TypeScript, React, Next.js, Tailwind CSS",
+        "portfolioUrl": "",
+        "educations": [
+          {
+            "schoolType": "대학교(4년)",
+            "schoolName": "서울미래대학교",
+            "major": "시각디자인",
+            "startDate": "2018-03",
+            "endDate": "2024-02",
+            "graduationStatus": "졸업",
+            "gpa": "3.9/4.5"
+          }
+        ],
+        "careers": [
+          {
+            "companyName": "디자인랩스튜디오",
+            "department": "웹팀",
+            "position": "인턴",
+            "startDate": "2023-07",
+            "endDate": "2023-12",
+            "currentlyEmployed": false,
+            "duties": "회사 홈페이지 리뉴얼 퍼블리싱, 반응형 레이아웃 작업"
+          }
+        ],
+        "certificates": [
+          {
+            "name": "TOEIC",
+            "issuer": "ETS",
+            "score": "860",
+            "acquiredDate": "2024-05"
+          }
+        ],
+        "activities": [
+          {
+            "activityType": "교육이수",
+            "name": "IT 개발자 양성 부트캠프",
+            "startDate": "2026-10",
+            "endDate": "2027-04",
+            "description": "Java, Spring Boot, Spring AI, React 기반 웹 서비스 개발 교육 및 팀 프로젝트"
+          }
+        ],
+        "coverLetter": "디자인 전공으로 화면을 보는 눈을 키웠고, 인턴 기간 동안 퍼블리싱을 하며 개발에 관심을 갖게 되었습니다. React와 Next.js로 로딩·오류 상태까지 신경 쓴 화면을 만드는 것을 좋아합니다. 디자이너와 개발자 사이에서 소통을 잘하는 개발자가 되고 싶습니다.",
+        "isPublic": true
+      }
+    },
+    {
+      "user": {
+        "name": "박준호",
+        "email": "seeker03@test.com"
+      },
+      "resume": {
+        "title": "3년차 Java 백엔드 개발자, 결제·정산 도메인 경험",
+        "careerType": "EXPERIENCED",
+        "desiredJob": "백엔드 개발자",
+        "desiredLocation": "서울 강남구",
+        "employmentType": "정규직",
+        "desiredSalary": "4,800만원",
+        "skills": "Java, Spring Boot, JPA, MySQL, Redis, Kafka, AWS",
+        "portfolioUrl": "",
+        "educations": [
+          {
+            "schoolType": "대학교(4년)",
+            "schoolName": "대한공과대학교",
+            "major": "소프트웨어학",
+            "startDate": "2014-03",
+            "endDate": "2020-02",
+            "graduationStatus": "졸업",
+            "gpa": "3.5/4.5"
+          }
+        ],
+        "careers": [
+          {
+            "companyName": "페이링크",
+            "department": "정산개발팀",
+            "position": "대리",
+            "startDate": "2021-03",
+            "endDate": "",
+            "currentlyEmployed": true,
+            "duties": "일일 정산 배치 개발 및 운영, 결제 API 성능 개선(응답시간 40% 단축), 장애 대응"
+          },
+          {
+            "companyName": "오픈커머스",
+            "department": "개발팀",
+            "position": "사원",
+            "startDate": "2020-03",
+            "endDate": "2021-02",
+            "currentlyEmployed": false,
+            "duties": "쇼핑몰 주문·배송 API 개발"
+          }
+        ],
+        "certificates": [
+          {
+            "name": "정보처리기사",
+            "issuer": "한국산업인력공단",
+            "score": "",
+            "acquiredDate": "2019-08"
+          }
+        ],
+        "activities": [],
+        "coverLetter": "결제와 정산처럼 돈이 오가는 서비스에서 데이터 정합성을 지키는 일을 해왔습니다. 대용량 배치를 Spring Batch로 옮기며 처리 시간을 줄였고, Kafka로 주문 이벤트를 비동기 처리하는 구조를 설계했습니다. 안정적인 서비스를 만드는 팀에서 더 성장하고 싶습니다.",
+        "isPublic": true
+      }
+    },
+    {
+      "user": {
+        "name": "최유진",
+        "email": "seeker04@test.com"
+      },
+      "resume": {
+        "title": "데이터로 문제를 정의하는 신입 데이터 분석가",
+        "careerType": "NEW",
+        "desiredJob": "데이터 분석가",
+        "desiredLocation": "서울 전체",
+        "employmentType": "정규직",
+        "desiredSalary": "회사 내규에 따름",
+        "skills": "Python, SQL, Pandas, Tableau, 통계",
+        "portfolioUrl": "",
+        "educations": [
+          {
+            "schoolType": "대학교(4년)",
+            "schoolName": "국민통계대학교",
+            "major": "통계학",
+            "startDate": "2019-03",
+            "endDate": "2025-02",
+            "graduationStatus": "졸업",
+            "gpa": "4.0/4.5"
+          }
+        ],
+        "careers": [],
+        "certificates": [
+          {
+            "name": "SQLD",
+            "issuer": "한국데이터산업진흥원",
+            "score": "",
+            "acquiredDate": "2024-12"
+          },
+          {
+            "name": "ADsP",
+            "issuer": "한국데이터산업진흥원",
+            "score": "",
+            "acquiredDate": "2024-06"
+          },
+          {
+            "name": "OPIc",
+            "issuer": "ACTFL",
+            "score": "IH",
+            "acquiredDate": "2024-03"
+          }
+        ],
+        "activities": [
+          {
+            "activityType": "대외활동",
+            "name": "공공데이터 분석 공모전",
+            "startDate": "2024-07",
+            "endDate": "2024-10",
+            "description": "서울시 따릉이 이용 데이터 분석으로 대여소 재배치 제안, 장려상"
+          }
+        ],
+        "coverLetter": "통계학을 전공하며 가설을 세우고 데이터로 검증하는 과정에 흥미를 느꼈습니다. 공모전에서 따릉이 대여 데이터를 분석해 수요가 몰리는 시간대와 지역을 찾아냈습니다. 숫자 뒤에 있는 사용자 행동을 읽어내는 분석가가 되고 싶습니다.",
+        "isPublic": true
+      }
+    },
+    {
+      "user": {
+        "name": "정우빈",
+        "email": "seeker05@test.com"
+      },
+      "resume": {
+        "title": "LLM 서비스를 만들고 싶은 AI 엔지니어 지망생",
+        "careerType": "NEW",
+        "desiredJob": "AI 엔지니어",
+        "desiredLocation": "서울 전체",
+        "employmentType": "정규직",
+        "desiredSalary": "회사 내규에 따름",
+        "skills": "Python, PyTorch, LangChain, Spring AI, RAG, Docker",
+        "portfolioUrl": "",
+        "educations": [
+          {
+            "schoolType": "대학교(4년)",
+            "schoolName": "한국과학기술대학교",
+            "major": "인공지능",
+            "startDate": "2019-03",
+            "endDate": "2025-08",
+            "graduationStatus": "졸업",
+            "gpa": "3.8/4.5"
+          }
+        ],
+        "careers": [
+          {
+            "companyName": "에이아이웍스",
+            "department": "연구소",
+            "position": "연구 인턴",
+            "startDate": "2024-07",
+            "endDate": "2024-12",
+            "currentlyEmployed": false,
+            "duties": "사내 문서 검색 RAG 프로토타입 개발, 임베딩 모델 비교 실험"
+          }
+        ],
+        "certificates": [
+          {
+            "name": "TOEIC",
+            "issuer": "ETS",
+            "score": "900",
+            "acquiredDate": "2025-01"
+          }
+        ],
+        "activities": [
+          {
+            "activityType": "교육이수",
+            "name": "IT 개발자 양성 부트캠프",
+            "startDate": "2026-10",
+            "endDate": "2027-04",
+            "description": "Java, Spring Boot, Spring AI, React 기반 웹 서비스 개발 교육 및 팀 프로젝트"
+          }
+        ],
+        "coverLetter": "연구 인턴으로 사내 문서 검색 RAG를 만들며 검색 품질이 답변 품질을 좌우한다는 것을 배웠습니다. 청크 크기와 임베딩 모델을 바꿔 가며 정확도를 비교했고, 부트캠프에서는 Spring AI로 @Tool 기반 챗봇을 구현했습니다. 실제 사용자가 쓰는 AI 기능을 만들고 싶습니다.",
+        "isPublic": true
+      }
+    },
+    {
+      "user": {
+        "name": "강하준",
+        "email": "seeker06@test.com"
+      },
+      "resume": {
+        "title": "5년차 풀스택 개발자, 스타트업 MVP 다수 출시",
+        "careerType": "EXPERIENCED",
+        "desiredJob": "풀스택 개발자",
+        "desiredLocation": "서울 성동구",
+        "employmentType": "정규직",
+        "desiredSalary": "6,000만원",
+        "skills": "TypeScript, React, Next.js, Node.js, NestJS, PostgreSQL, AWS",
+        "portfolioUrl": "",
+        "educations": [
+          {
+            "schoolType": "대학교(4년)",
+            "schoolName": "서울시립대학교",
+            "major": "전자공학",
+            "startDate": "2012-03",
+            "endDate": "2018-02",
+            "graduationStatus": "졸업",
+            "gpa": ""
+          }
+        ],
+        "careers": [
+          {
+            "companyName": "스타트온",
+            "department": "프로덕트팀",
+            "position": "선임",
+            "startDate": "2021-01",
+            "endDate": "",
+            "currentlyEmployed": true,
+            "duties": "예약 플랫폼 MVP 설계·개발, 프론트·백엔드 전담, 월간 사용자 5만명 서비스 운영"
+          },
+          {
+            "companyName": "모바일팩토리",
+            "department": "개발1팀",
+            "position": "사원",
+            "startDate": "2018-03",
+            "endDate": "2020-12",
+            "currentlyEmployed": false,
+            "duties": "하이브리드 앱 웹뷰 개발, 관리자 페이지 개발"
+          }
+        ],
+        "certificates": [],
+        "activities": [],
+        "coverLetter": "작은 팀에서 기획부터 배포까지 전 과정을 맡아 왔습니다. 빠르게 만들고 사용자 반응을 보며 고치는 방식에 익숙하며, Next.js와 NestJS로 같은 언어를 쓰는 풀스택 구조를 선호합니다. 이제는 더 큰 조직에서 설계 품질을 높이는 경험을 하고 싶습니다.",
+        "isPublic": true
+      }
+    },
+    {
+      "user": {
+        "name": "윤서아",
+        "email": "seeker07@test.com"
+      },
+      "resume": {
+        "title": "사용자 인터뷰에서 출발하는 UI/UX 디자이너",
+        "careerType": "NEW",
+        "desiredJob": "UI/UX 디자이너",
+        "desiredLocation": "서울 전체",
+        "employmentType": "정규직",
+        "desiredSalary": "회사 내규에 따름",
+        "skills": "Figma, Adobe XD, Photoshop, 사용자 리서치, 프로토타이핑",
+        "portfolioUrl": "",
+        "educations": [
+          {
+            "schoolType": "대학교(4년)",
+            "schoolName": "한국디자인대학교",
+            "major": "산업디자인",
+            "startDate": "2019-03",
+            "endDate": "2025-02",
+            "graduationStatus": "졸업",
+            "gpa": "3.9/4.5"
+          }
+        ],
+        "careers": [],
+        "certificates": [
+          {
+            "name": "컴퓨터그래픽스운용기능사",
+            "issuer": "한국산업인력공단",
+            "score": "",
+            "acquiredDate": "2022-08"
+          }
+        ],
+        "activities": [
+          {
+            "activityType": "대외활동",
+            "name": "UX 디자인 연합 동아리",
+            "startDate": "2023-03",
+            "endDate": "2024-02",
+            "description": "앱 리디자인 프로젝트 3건, 사용자 인터뷰 진행"
+          }
+        ],
+        "coverLetter": "동아리에서 실제 사용자를 인터뷰하고 불편함을 찾아 화면을 다시 설계하는 프로젝트를 했습니다. Figma로 디자인 시스템을 만들어 개발자와 협업한 경험이 있습니다. 예쁜 화면보다 쓰기 쉬운 화면을 만드는 디자이너가 되고 싶습니다.",
+        "isPublic": true
+      }
+    },
+    {
+      "user": {
+        "name": "임도현",
+        "email": "seeker08@test.com"
+      },
+      "resume": {
+        "title": "클라우드 인프라 자동화에 관심 있는 DevOps 엔지니어",
+        "careerType": "EXPERIENCED",
+        "desiredJob": "DevOps 엔지니어",
+        "desiredLocation": "경기 성남시",
+        "employmentType": "정규직",
+        "desiredSalary": "5,500만원",
+        "skills": "AWS, Kubernetes, Docker, Terraform, GitHub Actions, Linux",
+        "portfolioUrl": "",
+        "educations": [
+          {
+            "schoolType": "대학교(4년)",
+            "schoolName": "경기공업대학교",
+            "major": "정보통신공학",
+            "startDate": "2013-03",
+            "endDate": "2019-02",
+            "graduationStatus": "졸업",
+            "gpa": ""
+          }
+        ],
+        "careers": [
+          {
+            "companyName": "클라우드원",
+            "department": "인프라팀",
+            "position": "대리",
+            "startDate": "2019-03",
+            "endDate": "",
+            "currentlyEmployed": true,
+            "duties": "EKS 기반 서비스 운영, Terraform으로 인프라 코드화, CI/CD 파이프라인 구축으로 배포 시간 70% 단축"
+          }
+        ],
+        "certificates": [
+          {
+            "name": "AWS Solutions Architect Associate",
+            "issuer": "Amazon",
+            "score": "",
+            "acquiredDate": "2022-03"
+          },
+          {
+            "name": "CKA",
+            "issuer": "CNCF",
+            "score": "",
+            "acquiredDate": "2023-09"
+          }
+        ],
+        "activities": [],
+        "coverLetter": "수동으로 하던 서버 구성을 Terraform으로 코드화하고, GitHub Actions로 배포를 자동화했습니다. 장애가 났을 때 원인을 빠르게 찾을 수 있도록 모니터링 대시보드를 정비했습니다. 개발자가 배포 걱정 없이 개발할 수 있는 환경을 만드는 것이 목표입니다.",
+        "isPublic": true
+      }
+    },
+    {
+      "user": {
+        "name": "한소율",
+        "email": "seeker09@test.com"
+      },
+      "resume": {
+        "title": "꼼꼼함이 강점인 신입 QA 엔지니어",
+        "careerType": "NEW",
+        "desiredJob": "QA 엔지니어",
+        "desiredLocation": "서울 전체",
+        "employmentType": "정규직",
+        "desiredSalary": "회사 내규에 따름",
+        "skills": "테스트 케이스 설계, Selenium, Postman, JIRA, SQL",
+        "portfolioUrl": "",
+        "educations": [
+          {
+            "schoolType": "대학교(4년)",
+            "schoolName": "한성대학교",
+            "major": "정보시스템",
+            "startDate": "2019-03",
+            "endDate": "2025-02",
+            "graduationStatus": "졸업",
+            "gpa": "3.6/4.5"
+          }
+        ],
+        "careers": [
+          {
+            "companyName": "게임플러스",
+            "department": "QA팀",
+            "position": "인턴",
+            "startDate": "2024-01",
+            "endDate": "2024-06",
+            "currentlyEmployed": false,
+            "duties": "모바일 게임 기능 테스트, 버그 리포트 300건 작성"
+          }
+        ],
+        "certificates": [
+          {
+            "name": "ISTQB CTFL",
+            "issuer": "KSTQB",
+            "score": "",
+            "acquiredDate": "2024-08"
+          },
+          {
+            "name": "SQLD",
+            "issuer": "한국데이터산업진흥원",
+            "score": "",
+            "acquiredDate": "2024-11"
+          }
+        ],
+        "activities": [],
+        "coverLetter": "인턴 기간 동안 모바일 게임 QA를 하며 재현 절차를 정확하게 적는 버그 리포트의 중요성을 배웠습니다. Postman으로 API 테스트를 자동화하는 방법을 공부하고 있습니다. 사용자보다 먼저 문제를 찾아내는 QA 엔지니어가 되고 싶습니다.",
+        "isPublic": true
+      }
+    },
+    {
+      "user": {
+        "name": "오세진",
+        "email": "seeker10@test.com"
+      },
+      "resume": {
+        "title": "안드로이드 앱 개발자, 커머스 앱 3년",
+        "careerType": "EXPERIENCED",
+        "desiredJob": "모바일 앱 개발자",
+        "desiredLocation": "서울 구로구",
+        "employmentType": "정규직",
+        "desiredSalary": "5,000만원",
+        "skills": "Kotlin, Android, Jetpack Compose, Coroutine, Retrofit, Firebase",
+        "portfolioUrl": "",
+        "educations": [
+          {
+            "schoolType": "대학교(4년)",
+            "schoolName": "숭실정보대학교",
+            "major": "컴퓨터학부",
+            "startDate": "2014-03",
+            "endDate": "2020-02",
+            "graduationStatus": "졸업",
+            "gpa": ""
+          }
+        ],
+        "careers": [
+          {
+            "companyName": "마켓온",
+            "department": "앱개발팀",
+            "position": "주임",
+            "startDate": "2021-06",
+            "endDate": "",
+            "currentlyEmployed": true,
+            "duties": "커머스 앱 Compose 전환, 앱 크래시율 1.2%→0.3% 개선"
+          },
+          {
+            "companyName": "앱스튜디오",
+            "department": "개발팀",
+            "position": "사원",
+            "startDate": "2020-03",
+            "endDate": "2021-05",
+            "currentlyEmployed": false,
+            "duties": "외주 앱 개발 5건"
+          }
+        ],
+        "certificates": [
+          {
+            "name": "정보처리기사",
+            "issuer": "한국산업인력공단",
+            "score": "",
+            "acquiredDate": "2019-11"
+          }
+        ],
+        "activities": [],
+        "coverLetter": "기존 XML 화면을 Jetpack Compose로 옮기며 화면 코드량을 줄이고 재사용 가능한 컴포넌트를 만들었습니다. 크래시 로그를 분석해 원인을 하나씩 제거해 안정성을 높였습니다. 사용자가 매일 쓰는 앱을 만드는 일에 보람을 느낍니다.",
+        "isPublic": true
+      }
+    },
+    {
+      "user": {
+        "name": "신유나",
+        "email": "seeker11@test.com"
+      },
+      "resume": {
+        "title": "SQL과 대시보드에 강한 신입 데이터 엔지니어",
+        "careerType": "NEW",
+        "desiredJob": "데이터 엔지니어",
+        "desiredLocation": "서울 전체",
+        "employmentType": "정규직",
+        "desiredSalary": "회사 내규에 따름",
+        "skills": "Python, SQL, Airflow, Spark, BigQuery",
+        "portfolioUrl": "",
+        "educations": [
+          {
+            "schoolType": "대학교(4년)",
+            "schoolName": "중앙데이터대학교",
+            "major": "산업공학",
+            "startDate": "2019-03",
+            "endDate": "2025-02",
+            "graduationStatus": "졸업",
+            "gpa": "3.7/4.5"
+          }
+        ],
+        "careers": [],
+        "certificates": [
+          {
+            "name": "SQLD",
+            "issuer": "한국데이터산업진흥원",
+            "score": "",
+            "acquiredDate": "2024-06"
+          },
+          {
+            "name": "정보처리기사",
+            "issuer": "한국산업인력공단",
+            "score": "",
+            "acquiredDate": "2025-06"
+          }
+        ],
+        "activities": [
+          {
+            "activityType": "프로젝트",
+            "name": "주식 데이터 수집 파이프라인 개인 프로젝트",
+            "startDate": "2024-09",
+            "endDate": "2024-12",
+            "description": "Airflow로 일별 주가 수집, BigQuery 적재, 대시보드 구성"
+          }
+        ],
+        "coverLetter": "산업공학을 전공하며 데이터를 모으고 정리하는 과정이 분석만큼 중요하다는 것을 알게 되었습니다. 개인 프로젝트로 Airflow 수집 파이프라인을 만들어 매일 자동으로 데이터를 적재했습니다. 믿을 수 있는 데이터를 제공하는 엔지니어가 되겠습니다.",
+        "isPublic": true
+      }
+    },
+    {
+      "user": {
+        "name": "조민재",
+        "email": "seeker12@test.com"
+      },
+      "resume": {
+        "title": "레거시 개선 경험이 있는 7년차 백엔드 리드",
+        "careerType": "EXPERIENCED",
+        "desiredJob": "백엔드 개발자",
+        "desiredLocation": "서울 전체",
+        "employmentType": "정규직",
+        "desiredSalary": "7,500만원",
+        "skills": "Java, Spring, Spring Boot, Oracle, MSA, Kubernetes",
+        "portfolioUrl": "",
+        "educations": [
+          {
+            "schoolType": "대학교(4년)",
+            "schoolName": "고려공과대학교",
+            "major": "컴퓨터공학",
+            "startDate": "2010-03",
+            "endDate": "2016-02",
+            "graduationStatus": "졸업",
+            "gpa": ""
+          }
+        ],
+        "careers": [
+          {
+            "companyName": "에스아이시스템",
+            "department": "금융개발팀",
+            "position": "책임",
+            "startDate": "2019-01",
+            "endDate": "",
+            "currentlyEmployed": true,
+            "duties": "증권사 주문 시스템 MSA 전환 리드, 5명 팀 관리"
+          },
+          {
+            "companyName": "한국정보기술",
+            "department": "SI사업부",
+            "position": "선임",
+            "startDate": "2016-03",
+            "endDate": "2018-12",
+            "currentlyEmployed": false,
+            "duties": "공공기관 민원 시스템 개발"
+          }
+        ],
+        "certificates": [
+          {
+            "name": "정보처리기사",
+            "issuer": "한국산업인력공단",
+            "score": "",
+            "acquiredDate": "2015-08"
+          }
+        ],
+        "activities": [],
+        "coverLetter": "모놀리식 금융 시스템을 서비스 단위로 나누는 프로젝트를 리드했습니다. 단계적으로 트래픽을 옮기며 무중단 전환에 성공했고, 팀원 코드 리뷰 문화를 만들었습니다. 기술과 사람을 함께 성장시키는 리드 개발자가 되고 싶습니다.",
+        "isPublic": true
+      }
+    },
+    {
+      "user": {
+        "name": "배수민",
+        "email": "seeker13@test.com"
+      },
+      "resume": {
+        "title": "PM을 꿈꾸는 신입 서비스 기획자",
+        "careerType": "NEW",
+        "desiredJob": "서비스 기획자",
+        "desiredLocation": "서울 전체",
+        "employmentType": "정규직",
+        "desiredSalary": "회사 내규에 따름",
+        "skills": "서비스 기획, 화면 설계, Figma, Notion, SQL 기초, GA4",
+        "portfolioUrl": "",
+        "educations": [
+          {
+            "schoolType": "대학교(4년)",
+            "schoolName": "이화경영대학교",
+            "major": "경영학",
+            "startDate": "2019-03",
+            "endDate": "2025-02",
+            "graduationStatus": "졸업",
+            "gpa": "3.8/4.5"
+          }
+        ],
+        "careers": [
+          {
+            "companyName": "러닝메이트",
+            "department": "기획팀",
+            "position": "인턴",
+            "startDate": "2024-03",
+            "endDate": "2024-08",
+            "currentlyEmployed": false,
+            "duties": "교육 앱 신규 기능 화면 설계서 작성, 사용자 설문 분석"
+          }
+        ],
+        "certificates": [
+          {
+            "name": "TOEIC",
+            "issuer": "ETS",
+            "score": "885",
+            "acquiredDate": "2024-01"
+          }
+        ],
+        "activities": [],
+        "coverLetter": "인턴으로 교육 앱의 신규 기능을 기획하며 사용자 설문을 분석해 우선순위를 정했습니다. 개발자와 소통하기 위해 SQL과 API 기초를 공부했습니다. 사용자 문제를 정확히 정의하고 팀을 한 방향으로 이끄는 기획자가 되고 싶습니다.",
+        "isPublic": true
+      }
+    },
+    {
+      "user": {
+        "name": "홍태양",
+        "email": "seeker14@test.com"
+      },
+      "resume": {
+        "title": "보안을 지키는 신입 정보보안 엔지니어",
+        "careerType": "NEW",
+        "desiredJob": "보안 엔지니어",
+        "desiredLocation": "서울 전체",
+        "employmentType": "정규직",
+        "desiredSalary": "회사 내규에 따름",
+        "skills": "네트워크 보안, Linux, Wireshark, Python, 웹 취약점 진단",
+        "portfolioUrl": "",
+        "educations": [
+          {
+            "schoolType": "대학교(4년)",
+            "schoolName": "세종사이버대학교",
+            "major": "정보보호학",
+            "startDate": "2019-03",
+            "endDate": "2025-02",
+            "graduationStatus": "졸업",
+            "gpa": "3.5/4.5"
+          }
+        ],
+        "careers": [],
+        "certificates": [
+          {
+            "name": "정보보안기사",
+            "issuer": "한국인터넷진흥원",
+            "score": "",
+            "acquiredDate": "2025-06"
+          },
+          {
+            "name": "네트워크관리사 2급",
+            "issuer": "한국정보통신자격협회",
+            "score": "",
+            "acquiredDate": "2023-05"
+          }
+        ],
+        "activities": [
+          {
+            "activityType": "대외활동",
+            "name": "화이트해커 양성 프로그램",
+            "startDate": "2024-03",
+            "endDate": "2024-11",
+            "description": "웹 모의해킹 실습, CTF 대회 참가"
+          }
+        ],
+        "coverLetter": "모의해킹 실습을 하며 개발 단계에서 보안을 고려하는 것이 얼마나 중요한지 알게 되었습니다. CTF 대회에 참가해 웹 취약점 문제를 풀었고, OWASP Top 10을 기준으로 진단 보고서를 작성해 봤습니다. 서비스와 사용자를 안전하게 지키는 엔지니어가 되겠습니다.",
+        "isPublic": true
+      }
+    },
+    {
+      "user": {
+        "name": "문채린",
+        "email": "seeker15@test.com"
+      },
+      "resume": {
+        "title": "Vue에서 React로, 4년차 프론트엔드 개발자",
+        "careerType": "EXPERIENCED",
+        "desiredJob": "프론트엔드 개발자",
+        "desiredLocation": "서울 마포구",
+        "employmentType": "정규직",
+        "desiredSalary": "5,200만원",
+        "skills": "JavaScript, TypeScript, React, Vue.js, Redux, Jest",
+        "portfolioUrl": "",
+        "educations": [
+          {
+            "schoolType": "대학교(4년)",
+            "schoolName": "홍익정보대학교",
+            "major": "컴퓨터공학",
+            "startDate": "2015-03",
+            "endDate": "2021-02",
+            "graduationStatus": "졸업",
+            "gpa": ""
+          }
+        ],
+        "careers": [
+          {
+            "companyName": "트래블앤",
+            "department": "웹프론트팀",
+            "position": "선임",
+            "startDate": "2021-03",
+            "endDate": "",
+            "currentlyEmployed": true,
+            "duties": "여행 예약 웹 Vue→React 마이그레이션, 페이지 로딩 속도 2배 개선"
+          }
+        ],
+        "certificates": [],
+        "activities": [],
+        "coverLetter": "Vue로 작성된 예약 서비스를 React와 TypeScript로 옮기며 타입 안정성과 테스트 코드를 도입했습니다. 번들 크기를 줄이고 이미지 지연 로딩을 적용해 첫 화면 로딩 시간을 크게 줄였습니다. 성능과 접근성을 함께 챙기는 프론트엔드 개발자입니다.",
+        "isPublic": true
+      }
+    },
+    {
+      "user": {
+        "name": "장현우",
+        "email": "seeker16@test.com"
+      },
+      "resume": {
+        "title": "Spring과 AWS를 다루는 신입 백엔드 개발자",
+        "careerType": "NEW",
+        "desiredJob": "백엔드 개발자",
+        "desiredLocation": "경기 전체",
+        "employmentType": "정규직",
+        "desiredSalary": "회사 내규에 따름",
+        "skills": "Java, Spring Boot, Spring Security, JWT, AWS EC2, MySQL",
+        "portfolioUrl": "",
+        "educations": [
+          {
+            "schoolType": "대학교(4년)",
+            "schoolName": "경희테크대학교",
+            "major": "컴퓨터공학",
+            "startDate": "2018-03",
+            "endDate": "2025-02",
+            "graduationStatus": "졸업",
+            "gpa": "3.4/4.5"
+          }
+        ],
+        "careers": [],
+        "certificates": [
+          {
+            "name": "정보처리기사",
+            "issuer": "한국산업인력공단",
+            "score": "",
+            "acquiredDate": "2025-06"
+          }
+        ],
+        "activities": [
+          {
+            "activityType": "교육이수",
+            "name": "IT 개발자 양성 부트캠프",
+            "startDate": "2026-10",
+            "endDate": "2027-04",
+            "description": "Java, Spring Boot, Spring AI, React 기반 웹 서비스 개발 교육 및 팀 프로젝트"
+          },
+          {
+            "activityType": "프로젝트",
+            "name": "동아리 모임 관리 서비스",
+            "startDate": "2024-03",
+            "endDate": "2024-06",
+            "description": "Spring Security + JWT 로그인 구현, EC2 배포"
+          }
+        ],
+        "coverLetter": "동아리 모임 관리 서비스를 만들며 JWT 로그인과 권한 처리를 직접 구현했습니다. EC2에 배포하고 Nginx를 설정하며 서버 운영의 기초를 익혔습니다. 보안과 배포까지 생각하는 백엔드 개발자로 성장하겠습니다.",
+        "isPublic": true
+      }
+    },
+    {
+      "user": {
+        "name": "서지아",
+        "email": "seeker17@test.com"
+      },
+      "resume": {
+        "title": "머신러닝 모델을 서비스로 만드는 MLOps 엔지니어",
+        "careerType": "EXPERIENCED",
+        "desiredJob": "AI 엔지니어",
+        "desiredLocation": "서울 전체",
+        "employmentType": "정규직",
+        "desiredSalary": "6,500만원",
+        "skills": "Python, TensorFlow, MLflow, Kubeflow, FastAPI, GCP",
+        "portfolioUrl": "",
+        "educations": [
+          {
+            "schoolType": "대학교(4년)",
+            "schoolName": "서울과학대학교",
+            "major": "데이터사이언스",
+            "startDate": "2014-03",
+            "endDate": "2018-02",
+            "graduationStatus": "졸업",
+            "gpa": ""
+          },
+          {
+            "schoolType": "대학원",
+            "schoolName": "서울과학대학교",
+            "major": "인공지능",
+            "startDate": "2018-03",
+            "endDate": "2020-02",
+            "graduationStatus": "졸업",
+            "gpa": ""
+          }
+        ],
+        "careers": [
+          {
+            "companyName": "비전에이아이",
+            "department": "ML플랫폼팀",
+            "position": "선임연구원",
+            "startDate": "2020-03",
+            "endDate": "",
+            "currentlyEmployed": true,
+            "duties": "추천 모델 학습·배포 파이프라인 구축, 모델 재학습 자동화"
+          }
+        ],
+        "certificates": [
+          {
+            "name": "TensorFlow Developer Certificate",
+            "issuer": "Google",
+            "score": "",
+            "acquiredDate": "2021-04"
+          }
+        ],
+        "activities": [],
+        "coverLetter": "석사 과정에서 추천 시스템을 연구했고, 회사에서는 모델을 실제 서비스에 안정적으로 올리는 일을 해왔습니다. MLflow로 실험을 관리하고 재학습을 자동화해 모델 업데이트 주기를 줄였습니다. 연구와 서비스 사이를 잇는 엔지니어입니다.",
+        "isPublic": true
+      }
+    },
+    {
+      "user": {
+        "name": "류하은",
+        "email": "seeker18@test.com"
+      },
+      "resume": {
+        "title": "게임을 좋아하는 신입 게임 클라이언트 개발자",
+        "careerType": "NEW",
+        "desiredJob": "게임 개발자",
+        "desiredLocation": "서울 전체",
+        "employmentType": "정규직",
+        "desiredSalary": "회사 내규에 따름",
+        "skills": "C#, Unity, C++, 게임 수학, Git",
+        "portfolioUrl": "",
+        "educations": [
+          {
+            "schoolType": "대학(2,3년)",
+            "schoolName": "청강게임대학교",
+            "major": "게임소프트웨어",
+            "startDate": "2020-03",
+            "endDate": "2025-02",
+            "graduationStatus": "졸업",
+            "gpa": "3.8/4.5"
+          }
+        ],
+        "careers": [],
+        "certificates": [],
+        "activities": [
+          {
+            "activityType": "수상",
+            "name": "인디 게임 공모전",
+            "startDate": "2024-08",
+            "endDate": "2024-11",
+            "description": "Unity 퍼즐 게임 개발, 우수상"
+          }
+        ],
+        "coverLetter": "Unity로 퍼즐 게임을 만들어 공모전에서 우수상을 받았습니다. 프레임 드랍을 줄이기 위해 오브젝트 풀링을 적용하며 최적화의 재미를 알게 되었습니다. 플레이어가 즐거워하는 순간을 만드는 개발자가 되고 싶습니다.",
+        "isPublic": true
+      }
+    },
+    {
+      "user": {
+        "name": "남기현",
+        "email": "seeker19@test.com"
+      },
+      "resume": {
+        "title": "SAP·ERP 운영 경험 6년, IT 컨설턴트",
+        "careerType": "EXPERIENCED",
+        "desiredJob": "IT 컨설턴트",
+        "desiredLocation": "서울 전체",
+        "employmentType": "정규직",
+        "desiredSalary": "6,800만원",
+        "skills": "SAP ERP, ABAP, 업무 프로세스 분석, SQL",
+        "portfolioUrl": "",
+        "educations": [
+          {
+            "schoolType": "대학교(4년)",
+            "schoolName": "성균경영대학교",
+            "major": "경영정보학",
+            "startDate": "2011-03",
+            "endDate": "2017-02",
+            "graduationStatus": "졸업",
+            "gpa": ""
+          }
+        ],
+        "careers": [
+          {
+            "companyName": "엘에스컨설팅",
+            "department": "ERP사업부",
+            "position": "과장",
+            "startDate": "2017-03",
+            "endDate": "",
+            "currentlyEmployed": true,
+            "duties": "제조사 SAP 구축·운영, 생산·구매 모듈 담당, 현업 요구사항 분석"
+          }
+        ],
+        "certificates": [
+          {
+            "name": "SAP Certified Application Associate",
+            "issuer": "SAP",
+            "score": "",
+            "acquiredDate": "2019-05"
+          },
+          {
+            "name": "TOEIC",
+            "issuer": "ETS",
+            "score": "820",
+            "acquiredDate": "2018-02"
+          }
+        ],
+        "activities": [],
+        "coverLetter": "제조 기업의 ERP를 구축하며 현업 담당자의 업무를 시스템으로 옮기는 일을 해왔습니다. 요구사항을 정리하고 개발자와 현업 사이에서 조율하는 역할에 강점이 있습니다. 디지털 전환 프로젝트에서 업무와 기술을 함께 이해하는 컨설턴트로 기여하고 싶습니다.",
+        "isPublic": true
+      }
+    },
+    {
+      "user": {
+        "name": "권나연",
+        "email": "seeker20@test.com"
+      },
+      "resume": {
+        "title": "공공 서비스에 관심 있는 신입 백엔드 개발자",
+        "careerType": "NEW",
+        "desiredJob": "백엔드 개발자",
+        "desiredLocation": "대전",
+        "employmentType": "정규직",
+        "desiredSalary": "회사 내규에 따름",
+        "skills": "Java, Spring Boot, MyBatis, Oracle, JSP",
+        "portfolioUrl": "",
+        "educations": [
+          {
+            "schoolType": "대학교(4년)",
+            "schoolName": "충남정보대학교",
+            "major": "컴퓨터공학",
+            "startDate": "2019-03",
+            "endDate": "2025-02",
+            "graduationStatus": "졸업",
+            "gpa": "3.9/4.5"
+          }
+        ],
+        "careers": [],
+        "certificates": [
+          {
+            "name": "정보처리기사",
+            "issuer": "한국산업인력공단",
+            "score": "",
+            "acquiredDate": "2024-11"
+          },
+          {
+            "name": "SQLD",
+            "issuer": "한국데이터산업진흥원",
+            "score": "",
+            "acquiredDate": "2025-03"
+          }
+        ],
+        "activities": [
+          {
+            "activityType": "교육이수",
+            "name": "공공 SW 개발자 양성 과정",
+            "startDate": "2025-03",
+            "endDate": "2025-08",
+            "description": "전자정부 표준프레임워크 기반 웹 개발"
+          }
+        ],
+        "coverLetter": "전자정부 표준프레임워크로 민원 신청 시스템을 만드는 교육을 이수했습니다. MyBatis와 Oracle로 복잡한 조회 쿼리를 작성하며 SQL 실력을 키웠습니다. 많은 시민이 쓰는 공공 서비스를 안정적으로 만드는 개발자가 되고 싶습니다.",
+        "isPublic": true
+      }
+    },
+    {
+      "user": {
+        "name": "송도윤",
+        "email": "seeker21@test.com"
+      },
+      "resume": {
+        "title": "iOS 앱 개발자, 핀테크 앱 2년",
+        "careerType": "EXPERIENCED",
+        "desiredJob": "모바일 앱 개발자",
+        "desiredLocation": "서울 전체",
+        "employmentType": "정규직",
+        "desiredSalary": "4,600만원",
+        "skills": "Swift, SwiftUI, UIKit, Combine, Xcode",
+        "portfolioUrl": "",
+        "educations": [
+          {
+            "schoolType": "대학교(4년)",
+            "schoolName": "광운대학교",
+            "major": "컴퓨터정보공학",
+            "startDate": "2016-03",
+            "endDate": "2022-02",
+            "graduationStatus": "졸업",
+            "gpa": ""
+          }
+        ],
+        "careers": [
+          {
+            "companyName": "머니핏",
+            "department": "iOS팀",
+            "position": "사원",
+            "startDate": "2022-03",
+            "endDate": "",
+            "currentlyEmployed": true,
+            "duties": "가계부 앱 SwiftUI 화면 개발, 위젯 기능 개발"
+          }
+        ],
+        "certificates": [],
+        "activities": [],
+        "coverLetter": "핀테크 스타트업에서 가계부 앱의 iOS 화면을 담당했습니다. SwiftUI로 홈 위젯을 개발해 재방문율을 높였고, 접근성 설정을 지원해 더 많은 사용자가 쓸 수 있게 했습니다. 작은 디테일까지 챙기는 iOS 개발자입니다.",
+        "isPublic": true
+      }
+    },
+    {
+      "user": {
+        "name": "안다희",
+        "email": "seeker22@test.com"
+      },
+      "resume": {
+        "title": "백엔드로 전환하는 신입 개발자 (전직 회계)",
+        "careerType": "NEW",
+        "desiredJob": "백엔드 개발자",
+        "desiredLocation": "서울 전체",
+        "employmentType": "정규직",
+        "desiredSalary": "회사 내규에 따름",
+        "skills": "Java, Spring Boot, JPA, MariaDB, Excel VBA",
+        "portfolioUrl": "",
+        "educations": [
+          {
+            "schoolType": "대학교(4년)",
+            "schoolName": "부산상경대학교",
+            "major": "회계학",
+            "startDate": "2015-03",
+            "endDate": "2019-02",
+            "graduationStatus": "졸업",
+            "gpa": ""
+          }
+        ],
+        "careers": [
+          {
+            "companyName": "한결회계법인",
+            "department": "감사본부",
+            "position": "주임",
+            "startDate": "2019-03",
+            "endDate": "2024-12",
+            "currentlyEmployed": false,
+            "duties": "재무제표 감사, 엑셀 VBA로 반복 업무 자동화"
+          }
+        ],
+        "certificates": [
+          {
+            "name": "전산회계 1급",
+            "issuer": "한국세무사회",
+            "score": "",
+            "acquiredDate": "2018-06"
+          },
+          {
+            "name": "정보처리기사",
+            "issuer": "한국산업인력공단",
+            "score": "",
+            "acquiredDate": "2025-11"
+          }
+        ],
+        "activities": [
+          {
+            "activityType": "교육이수",
+            "name": "IT 개발자 양성 부트캠프",
+            "startDate": "2026-10",
+            "endDate": "2027-04",
+            "description": "Java, Spring Boot, Spring AI, React 기반 웹 서비스 개발 교육 및 팀 프로젝트"
+          }
+        ],
+        "coverLetter": "회계 업무를 하며 엑셀 VBA로 반복 작업을 자동화했고, 이 경험이 개발을 시작한 계기가 되었습니다. 부트캠프에서 Spring Boot로 정산 기능을 만들며 업무 지식을 살릴 수 있었습니다. 회계·정산 도메인을 이해하는 백엔드 개발자가 되겠습니다.",
+        "isPublic": true
+      }
+    },
+    {
+      "user": {
+        "name": "유재훈",
+        "email": "seeker23@test.com"
+      },
+      "resume": {
+        "title": "10년차 프로젝트 매니저, 대형 SI 수행",
+        "careerType": "EXPERIENCED",
+        "desiredJob": "프로젝트 매니저",
+        "desiredLocation": "서울 전체",
+        "employmentType": "정규직",
+        "desiredSalary": "회사 내규에 따름",
+        "skills": "프로젝트 관리, 일정·리스크 관리, 애자일, JIRA, 요구사항 정의",
+        "portfolioUrl": "",
+        "educations": [
+          {
+            "schoolType": "대학교(4년)",
+            "schoolName": "연세정보대학교",
+            "major": "산업공학",
+            "startDate": "2006-03",
+            "endDate": "2012-02",
+            "graduationStatus": "졸업",
+            "gpa": ""
+          }
+        ],
+        "careers": [
+          {
+            "companyName": "대한시스템즈",
+            "department": "공공사업본부",
+            "position": "부장",
+            "startDate": "2016-01",
+            "endDate": "",
+            "currentlyEmployed": true,
+            "duties": "공공기관 차세대 시스템 PM, 40명 규모 프로젝트 3건 완료"
+          },
+          {
+            "companyName": "미래정보통신",
+            "department": "SI본부",
+            "position": "대리",
+            "startDate": "2012-03",
+            "endDate": "2015-12",
+            "currentlyEmployed": false,
+            "duties": "금융권 시스템 개발 및 PL"
+          }
+        ],
+        "certificates": [
+          {
+            "name": "PMP",
+            "issuer": "PMI",
+            "score": "",
+            "acquiredDate": "2015-10"
+          }
+        ],
+        "activities": [],
+        "coverLetter": "대형 공공 프로젝트를 일정 안에 끝내기 위해 위험 요소를 미리 찾고 관리해 왔습니다. 개발자 출신으로 기술 이슈를 이해하고 고객과 개발팀 사이를 조율하는 데 강점이 있습니다. 애자일 방식으로 더 빠르게 가치를 전달하는 조직에서 일하고 싶습니다.",
+        "isPublic": true
+      }
+    },
+    {
+      "user": {
+        "name": "하윤서",
+        "email": "seeker24@test.com"
+      },
+      "resume": {
+        "title": "콘텐츠와 데이터를 잇는 신입 그로스 마케터",
+        "careerType": "NEW",
+        "desiredJob": "마케터",
+        "desiredLocation": "서울 전체",
+        "employmentType": "정규직",
+        "desiredSalary": "회사 내규에 따름",
+        "skills": "GA4, SQL, Meta 광고, 콘텐츠 기획, Excel",
+        "portfolioUrl": "",
+        "educations": [
+          {
+            "schoolType": "대학교(4년)",
+            "schoolName": "동국미디어대학교",
+            "major": "광고홍보",
+            "startDate": "2019-03",
+            "endDate": "2025-02",
+            "graduationStatus": "졸업",
+            "gpa": "3.7/4.5"
+          }
+        ],
+        "careers": [
+          {
+            "companyName": "브랜드랩",
+            "department": "마케팅팀",
+            "position": "인턴",
+            "startDate": "2024-06",
+            "endDate": "2024-12",
+            "currentlyEmployed": false,
+            "duties": "SNS 광고 운영, GA4 전환율 분석 리포트 작성"
+          }
+        ],
+        "certificates": [
+          {
+            "name": "Google Analytics 자격증",
+            "issuer": "Google",
+            "score": "",
+            "acquiredDate": "2024-07"
+          }
+        ],
+        "activities": [],
+        "coverLetter": "인턴으로 SNS 광고를 운영하며 클릭률과 전환율을 매주 분석했습니다. 데이터를 보고 소재를 바꿔 전환율을 1.5배 올린 경험이 있습니다. 감이 아니라 숫자로 설명하는 마케터가 되고 싶습니다.",
+        "isPublic": true
+      }
+    },
+    {
+      "user": {
+        "name": "구본석",
+        "email": "seeker25@test.com"
+      },
+      "resume": {
+        "title": "임베디드 개발 4년, 자동차 전장",
+        "careerType": "EXPERIENCED",
+        "desiredJob": "임베디드 개발자",
+        "desiredLocation": "경기 화성시",
+        "employmentType": "정규직",
+        "desiredSalary": "5,400만원",
+        "skills": "C, C++, RTOS, CAN, AUTOSAR, Linux",
+        "portfolioUrl": "",
+        "educations": [
+          {
+            "schoolType": "대학교(4년)",
+            "schoolName": "인하공과대학교",
+            "major": "전자공학",
+            "startDate": "2013-03",
+            "endDate": "2019-02",
+            "graduationStatus": "졸업",
+            "gpa": ""
+          }
+        ],
+        "careers": [
+          {
+            "companyName": "오토텍",
+            "department": "전장개발팀",
+            "position": "선임",
+            "startDate": "2019-03",
+            "endDate": "",
+            "currentlyEmployed": true,
+            "duties": "차량 제어기 펌웨어 개발, CAN 통신 모듈 개발"
+          }
+        ],
+        "certificates": [
+          {
+            "name": "임베디드기사",
+            "issuer": "한국산업인력공단",
+            "score": "",
+            "acquiredDate": "2018-11"
+          }
+        ],
+        "activities": [],
+        "coverLetter": "자동차 제어기 펌웨어를 개발하며 실시간성과 안정성을 동시에 만족시키는 코드를 작성해 왔습니다. CAN 통신 오류를 분석해 원인을 찾고 수정한 경험이 많습니다. 하드웨어와 소프트웨어를 함께 이해하는 개발자입니다.",
+        "isPublic": true
+      }
+    },
+    {
+      "user": {
+        "name": "명수아",
+        "email": "seeker26@test.com"
+      },
+      "resume": {
+        "title": "챗봇 기획과 프롬프트 설계를 하는 신입 AI 서비스 기획자",
+        "careerType": "NEW",
+        "desiredJob": "AI 서비스 기획자",
+        "desiredLocation": "서울 전체",
+        "employmentType": "정규직",
+        "desiredSalary": "회사 내규에 따름",
+        "skills": "프롬프트 설계, ChatGPT API, 서비스 기획, Figma, Python 기초",
+        "portfolioUrl": "",
+        "educations": [
+          {
+            "schoolType": "대학교(4년)",
+            "schoolName": "서강인문대학교",
+            "major": "국어국문학",
+            "startDate": "2019-03",
+            "endDate": "2025-02",
+            "graduationStatus": "졸업",
+            "gpa": "4.1/4.5"
+          }
+        ],
+        "careers": [],
+        "certificates": [
+          {
+            "name": "TOEIC",
+            "issuer": "ETS",
+            "score": "910",
+            "acquiredDate": "2024-09"
+          }
+        ],
+        "activities": [
+          {
+            "activityType": "교육이수",
+            "name": "IT 개발자 양성 부트캠프",
+            "startDate": "2026-10",
+            "endDate": "2027-04",
+            "description": "Java, Spring Boot, Spring AI, React 기반 웹 서비스 개발 교육 및 팀 프로젝트"
+          },
+          {
+            "activityType": "프로젝트",
+            "name": "고객센터 FAQ 챗봇 기획",
+            "startDate": "2025-04",
+            "endDate": "2025-07",
+            "description": "FAQ 문서 기반 RAG 챗봇 기획 및 응답 품질 평가표 작성"
+          }
+        ],
+        "coverLetter": "국문학을 전공해 글을 구조적으로 정리하는 데 자신이 있습니다. FAQ 챗봇을 기획하며 질문 유형을 분류하고 좋은 답변의 기준을 평가표로 만들었습니다. 사람이 쓰기 편한 AI 서비스를 설계하는 기획자가 되고 싶습니다.",
+        "isPublic": true
+      }
+    },
+    {
+      "user": {
+        "name": "표진우",
+        "email": "seeker27@test.com"
+      },
+      "resume": {
+        "title": "Go와 대용량 트래픽, 6년차 서버 개발자",
+        "careerType": "EXPERIENCED",
+        "desiredJob": "백엔드 개발자",
+        "desiredLocation": "서울 강남구",
+        "employmentType": "정규직",
+        "desiredSalary": "8,000만원",
+        "skills": "Go, gRPC, Kafka, Redis, MySQL, Kubernetes",
+        "portfolioUrl": "",
+        "educations": [
+          {
+            "schoolType": "대학교(4년)",
+            "schoolName": "한양공과대학교",
+            "major": "컴퓨터소프트웨어",
+            "startDate": "2012-03",
+            "endDate": "2018-02",
+            "graduationStatus": "졸업",
+            "gpa": ""
+          }
+        ],
+        "careers": [
+          {
+            "companyName": "라이브톡",
+            "department": "메시징팀",
+            "position": "시니어",
+            "startDate": "2020-05",
+            "endDate": "",
+            "currentlyEmployed": true,
+            "duties": "초당 10만 메시지 처리 서버 개발, Redis 캐시 구조 개선"
+          },
+          {
+            "companyName": "게임허브",
+            "department": "서버팀",
+            "position": "사원",
+            "startDate": "2018-03",
+            "endDate": "2020-04",
+            "currentlyEmployed": false,
+            "duties": "게임 매칭 서버 개발"
+          }
+        ],
+        "certificates": [],
+        "activities": [],
+        "coverLetter": "메신저 서비스에서 초당 수만 건의 메시지를 처리하는 서버를 개발했습니다. Go와 gRPC로 서비스 간 통신 지연을 줄였고, 장애 상황을 가정한 부하 테스트를 정기적으로 진행했습니다. 대규모 트래픽을 안정적으로 다루는 일에 강점이 있습니다.",
+        "isPublic": true
+      }
+    },
+    {
+      "user": {
+        "name": "차예원",
+        "email": "seeker28@test.com"
+      },
+      "resume": {
+        "title": "웹 퍼블리셔에서 프론트엔드로, 신입",
+        "careerType": "NEW",
+        "desiredJob": "프론트엔드 개발자",
+        "desiredLocation": "인천",
+        "employmentType": "계약직",
+        "desiredSalary": "회사 내규에 따름",
+        "skills": "HTML, CSS, JavaScript, React, 웹 접근성",
+        "portfolioUrl": "",
+        "educations": [
+          {
+            "schoolType": "대학(2,3년)",
+            "schoolName": "인천전문대학교",
+            "major": "멀티미디어",
+            "startDate": "2018-03",
+            "endDate": "2021-02",
+            "graduationStatus": "졸업",
+            "gpa": "3.6/4.5"
+          }
+        ],
+        "careers": [
+          {
+            "companyName": "웹앤피플",
+            "department": "퍼블리싱팀",
+            "position": "사원",
+            "startDate": "2021-03",
+            "endDate": "2024-08",
+            "currentlyEmployed": false,
+            "duties": "공공기관 웹사이트 퍼블리싱, 웹 접근성 인증 대응"
+          }
+        ],
+        "certificates": [
+          {
+            "name": "웹디자인기능사",
+            "issuer": "한국산업인력공단",
+            "score": "",
+            "acquiredDate": "2020-07"
+          }
+        ],
+        "activities": [
+          {
+            "activityType": "교육이수",
+            "name": "IT 개발자 양성 부트캠프",
+            "startDate": "2026-10",
+            "endDate": "2027-04",
+            "description": "Java, Spring Boot, Spring AI, React 기반 웹 서비스 개발 교육 및 팀 프로젝트"
+          }
+        ],
+        "coverLetter": "공공기관 웹사이트를 퍼블리싱하며 웹 접근성 인증을 여러 번 통과시켰습니다. 정적인 화면에서 더 나아가 React로 동작하는 화면을 만들고 싶어 개발 공부를 시작했습니다. 누구나 쓸 수 있는 웹을 만드는 프론트엔드 개발자가 되겠습니다.",
+        "isPublic": true
+      }
+    },
+    {
+      "user": {
+        "name": "탁승민",
+        "email": "seeker29@test.com"
+      },
+      "resume": {
+        "title": "DB 튜닝 전문 5년차 DBA",
+        "careerType": "EXPERIENCED",
+        "desiredJob": "DBA",
+        "desiredLocation": "서울 전체",
+        "employmentType": "정규직",
+        "desiredSalary": "6,200만원",
+        "skills": "Oracle, MySQL, MariaDB, PostgreSQL, SQL 튜닝, 백업·복구",
+        "portfolioUrl": "",
+        "educations": [
+          {
+            "schoolType": "대학교(4년)",
+            "schoolName": "건국정보대학교",
+            "major": "컴퓨터공학",
+            "startDate": "2012-03",
+            "endDate": "2018-02",
+            "graduationStatus": "졸업",
+            "gpa": ""
+          }
+        ],
+        "careers": [
+          {
+            "companyName": "데이터원",
+            "department": "DB운영팀",
+            "position": "과장",
+            "startDate": "2018-03",
+            "endDate": "",
+            "currentlyEmployed": true,
+            "duties": "금융·유통 고객사 DB 운영, 슬로우 쿼리 튜닝으로 배치 시간 60% 단축"
+          }
+        ],
+        "certificates": [
+          {
+            "name": "SQLP",
+            "issuer": "한국데이터산업진흥원",
+            "score": "",
+            "acquiredDate": "2020-05"
+          },
+          {
+            "name": "OCP",
+            "issuer": "Oracle",
+            "score": "",
+            "acquiredDate": "2019-03"
+          }
+        ],
+        "activities": [],
+        "coverLetter": "여러 고객사의 DB를 운영하며 느린 쿼리를 찾아 실행 계획을 분석하고 인덱스를 다시 설계해 왔습니다. 정기적인 백업·복구 훈련으로 장애 상황에서도 데이터를 지켰습니다. 개발자와 함께 좋은 데이터 구조를 만드는 DBA가 되고 싶습니다.",
+        "isPublic": true
+      }
+    },
+    {
+      "user": {
+        "name": "노하람",
+        "email": "seeker30@test.com"
+      },
+      "resume": {
+        "title": "비공개 테스트용 이력서",
+        "careerType": "NEW",
+        "desiredJob": "백엔드 개발자",
+        "desiredLocation": "서울 전체",
+        "employmentType": "인턴",
+        "desiredSalary": "회사 내규에 따름",
+        "skills": "Java, Spring Boot",
+        "portfolioUrl": "",
+        "educations": [
+          {
+            "schoolType": "대학교(4년)",
+            "schoolName": "테스트대학교",
+            "major": "컴퓨터공학",
+            "startDate": "2020-03",
+            "endDate": "2026-02",
+            "graduationStatus": "졸업예정",
+            "gpa": ""
+          }
+        ],
+        "careers": [],
+        "certificates": [],
+        "activities": [],
+        "coverLetter": "공개 여부 테스트를 위한 비공개 이력서입니다. AI 인재 추천 결과에 나오면 안 됩니다.",
+        "isPublic": false
+      }
+    }
+  ]
+}
