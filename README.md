@@ -170,7 +170,7 @@ mjp1/
 │   └── src/main/
 │       ├── java/com/mjp1team/mjp1/
 │       │   ├── BackendApplication.java
-│       │   ├── global/         ← 공통 설정(Security, DataSource, 예외 처리 등)
+│       │   ├── config/         ← 공통 설정(Security, DataSource, 예외 처리 등)
 │       │   ├── (도메인)/      ← 도메인별 패키지
 │       │   └── ai/             ← Spring AI (Chat, RAG, Tool)
 │       └── resources/
@@ -184,7 +184,7 @@ mjp1/
 └── README.md
 ```
 
-> `global/`, 도메인 패키지, `prompts/`는 생성 예정. 구조가 정해지면 실제와 맞춰 주세요.
+> 도메인 패키지, `prompts/`는 생성 예정. 구조가 정해지면 실제와 맞춰 주세요.
 
 ## 브랜치 전략
 
