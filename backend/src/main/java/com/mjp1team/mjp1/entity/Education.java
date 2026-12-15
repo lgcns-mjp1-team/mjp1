@@ -1,4 +1,4 @@
-package com.mjp1team.mjp1.resume.entity;
+package com.mjp1team.mjp1.entity;
 
 import jakarta.persistence.Column;
 import jakarta.persistence.Embeddable;

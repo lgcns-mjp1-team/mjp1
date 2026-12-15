@@ -1,13 +1,14 @@
-package com.mjp1team.mjp1.resume.service;
+package com.mjp1team.mjp1.service;
 
-import com.mjp1team.mjp1.resume.dto.ResumeDTO;
-import com.mjp1team.mjp1.resume.entity.*;
-import com.mjp1team.mjp1.resume.repository.ResumeRepository;
+import com.mjp1team.mjp1.dto.resume.ResumeDTO;
+import com.mjp1team.mjp1.entity.*;
+import com.mjp1team.mjp1.repository.MemberRepository;
+import com.mjp1team.mjp1.repository.ResumeRepository;
 import lombok.RequiredArgsConstructor;
-import org.springframework.http.HttpStatus;
+import com.mjp1team.mjp1.exception.BusinessException;
+import com.mjp1team.mjp1.exception.ErrorCode;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
-import org.springframework.web.server.ResponseStatusException;
 
 import java.util.List;
 import java.util.stream.Collectors;
@@ -15,7 +16,7 @@ import java.util.stream.Collectors;
 /**
  * 이력서 비즈니스 로직
  * - "내 이력서"만 다루므로 모든 메서드는 로그인 사용자 기준으로 동작한다 (소유자 검증)
- * - 오류는 임시로 ResponseStatusException 을 쓰고, 팀 공통 예외(ErrorCode)가 나오면 바꾼다
+ * - 오류는 팀 공통 예외(BusinessException + ErrorCode)로 던진다 → GlobalExceptionHandler 가 응답으로 바꿔 줌
  */
 @Service
 @RequiredArgsConstructor
@@ -23,60 +24,63 @@ import java.util.stream.Collectors;
 public class ResumeService {
 
     private final ResumeRepository resumeRepository;
+    private final MemberRepository memberRepository;
 
     // 등록: 회원당 1개만 허용
     @Transactional
-    public ResumeDTO.Response createMyResume(Long userId, ResumeDTO.Request request) {
-        if (resumeRepository.existsByUserId(userId)) {
-            throw new ResponseStatusException(HttpStatus.CONFLICT, "이미 등록된 이력서가 있습니다");
+    public ResumeDTO.Response createMyResume(Long memberId, ResumeDTO.Request request) {
+        if (resumeRepository.existsByMemberId(memberId)) {
+            throw new BusinessException(ErrorCode.RESUME_ALREADY_EXISTS);
         }
-        Resume saved = resumeRepository.save(request.toEntity(userId));
-        return ResumeDTO.Response.fromEntity(saved);
+        Member member = memberRepository.findById(memberId)
+                .orElseThrow(() -> new BusinessException(ErrorCode.MEMBER_NOT_FOUND));
+        Resume saved = resumeRepository.save(request.toEntity(member));
+        return ResumeDTO.Response.from(saved);
     }
 
     // 조회
-    public ResumeDTO.Response getMyResume(Long userId) {
-        return ResumeDTO.Response.fromEntity(findMyResume(userId));
+    public ResumeDTO.Response getMyResume(Long memberId) {
+        return ResumeDTO.Response.from(findMyResume(memberId));
     }
 
     // 수정: 조회한 엔티티의 값을 바꾸면 트랜잭션이 끝날 때 UPDATE 가 실행된다 (변경 감지)
     @Transactional
-    public ResumeDTO.Response updateMyResume(Long userId, ResumeDTO.Request request) {
-        Resume resume = findMyResume(userId);
-        resume.update(request.toEntity(userId));
-        return ResumeDTO.Response.fromEntity(resume);
+    public ResumeDTO.Response updateMyResume(Long memberId, ResumeDTO.Request request) {
+        Resume resume = findMyResume(memberId);
+        resume.update(request.toEntity(resume.getMember()));
+        return ResumeDTO.Response.from(resume);
     }
 
     // 삭제 (학력·경력 등 딸린 목록도 같이 지워진다)
     @Transactional
-    public void deleteMyResume(Long userId) {
-        resumeRepository.delete(findMyResume(userId));
+    public void deleteMyResume(Long memberId) {
+        resumeRepository.delete(findMyResume(memberId));
     }
 
     // ===== 다른 기능에 제공하는 메서드 =====
 
     // 지원 기능용: 이력서가 있는지 확인
-    public boolean hasResume(Long userId) {
-        return resumeRepository.existsByUserId(userId);
+    public boolean hasResume(Long memberId) {
+        return resumeRepository.existsByMemberId(memberId);
     }
 
     // AI 추천(구직자 → 공고 추천)·챗봇 @Tool 용: 내 이력서를 한 덩어리 글로
-    public String getMyResumeText(Long userId) {
-        return toText(findMyResume(userId));
+    public String getMyResumeText(Long memberId) {
+        return toText(findMyResume(memberId));
     }
 
     // AI 추천(채용자 → 인재 추천)용: 공개 이력서 전체
     public List<ResumeDTO.Response> getPublicResumes() {
         return resumeRepository.findAllPublic().stream()
-                .map(ResumeDTO.Response::fromEntity)
+                .map(ResumeDTO.Response::from)
                 .toList();
     }
 
     // ===== 내부 메서드 =====
 
-    private Resume findMyResume(Long userId) {
-        return resumeRepository.findByUserId(userId)
-                .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "등록된 이력서가 없습니다"));
+    private Resume findMyResume(Long memberId) {
+        return resumeRepository.findByMemberId(memberId)
+                .orElseThrow(() -> new BusinessException(ErrorCode.RESUME_NOT_FOUND));
     }
 
     // AI 에 넘길 때 읽기 쉬운 글로 바꾼다

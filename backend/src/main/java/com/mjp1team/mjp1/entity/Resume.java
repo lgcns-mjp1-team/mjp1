@@ -1,22 +1,20 @@
-package com.mjp1team.mjp1.resume.entity;
+package com.mjp1team.mjp1.entity;
 
 import jakarta.persistence.*;
 import lombok.*;
-import org.hibernate.annotations.CreationTimestamp;
-import org.hibernate.annotations.UpdateTimestamp;
 
-import java.time.LocalDateTime;
+import java.time.YearMonth;
+import java.time.temporal.ChronoUnit;
 import java.util.ArrayList;
 import java.util.List;
 
 /**
  * 구직자 이력서 (회원 1명당 1개) - 사람인 이력서 항목 기준
- * - 회원 1명당 1개: user_id 컬럼에 unique 를 걸어 DB에서도 중복을 막는다
- * - 회원(User) 엔티티를 직접 참조하지 않고 회원 번호(userId)만 저장한다
- *   → 회원 기능 코드와 서로 묶이지 않아 따로 개발·테스트할 수 있다
+ * - 회원(Member)과 1:1 관계. member_id 컬럼에 unique 를 걸어 DB에서도 회원당 1개만 저장되게 한다
+ *   (인재 검색에서 r.member.name 으로 작성자 이름을 찾을 수 있다)
  * - 학력·경력·자격증·활동은 여러 줄이라 @ElementCollection 으로 별도 테이블에 저장한다
  *   (엔티티를 늘리지 않고, 이력서를 지우면 같이 지워진다)
- * - 이름·이메일·연락처 같은 기본 정보는 회원(User) 정보를 그대로 쓴다
+ * - 이름·이메일 같은 기본 정보는 회원(Member) 정보를 그대로 쓴다
  */
 @Entity
 @Table(name = "resumes")
@@ -24,16 +22,17 @@ import java.util.List;
 @NoArgsConstructor(access = AccessLevel.PROTECTED)
 @AllArgsConstructor
 @Builder
-public class Resume {
+public class Resume extends BaseTimeEntity {   // createdAt·updatedAt 은 BaseTimeEntity 가 자동으로 채움
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     @Column(name = "resume_id")
     private Long id;
 
-    // 작성자 회원 번호. unique = true 로 회원 한 명당 이력서 하나만 저장되게 한다
-    @Column(name = "user_id", nullable = false, unique = true)
-    private Long userId;
+    // 작성자 회원. LAZY = 이력서를 조회할 때 회원 정보는 실제로 쓸 때만 가져온다
+    @OneToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "member_id", nullable = false, unique = true)
+    private Member member;
 
     // ===== 기본 =====
     @Column(nullable = false, length = 100)
@@ -93,17 +92,14 @@ public class Resume {
     @Column(name = "cover_letter", nullable = false, columnDefinition = "TEXT")
     private String coverLetter;     // 성장과정·지원동기·강점 등을 자유롭게
 
+    // 총 경력(년). 경력 목록으로 계산해 저장해 둔다 → 인재 검색에서 "경력 N년 이상" 조건에 사용
+    @Column(name = "career_years", nullable = false)
+    private Integer careerYears;
+
     // 채용담당자(AI 인재 추천)에게 공개할지 여부
     @Column(name = "is_public", nullable = false)
     private boolean isPublic;
 
-    @CreationTimestamp
-    @Column(name = "created_at", nullable = false, updatable = false)
-    private LocalDateTime createdAt;
-
-    @UpdateTimestamp
-    @Column(name = "updated_at", nullable = false)
-    private LocalDateTime updatedAt;
 
     // 수정: 단일 값은 바꾸고, 목록은 비운 뒤 새로 채운다 (변경 감지로 UPDATE/INSERT 실행)
     public void update(Resume source) {
@@ -121,11 +117,24 @@ public class Resume {
         replace(this.careers, source.careers);
         replace(this.certificates, source.certificates);
         replace(this.activities, source.activities);
+        this.careerYears = source.careerYears;
     }
 
-    // 본인 이력서인지 확인 (소유자 검증)
-    public boolean isOwnedBy(Long userId) {
-        return this.userId.equals(userId);
+    // 경력 목록으로 총 경력 연수를 계산한다 (개월 수를 모두 더해 12로 나눔, 1년 미만은 0년)
+    // 재직 중이면 이번 달까지로 계산한다
+    public static int calcCareerYears(List<Career> careers) {
+        long months = 0;
+        for (Career c : careers) {
+            try {
+                YearMonth start = YearMonth.parse(c.getStartDate());
+                YearMonth end = (c.isCurrentlyEmployed() || c.getEndDate() == null || c.getEndDate().isBlank())
+                        ? YearMonth.now() : YearMonth.parse(c.getEndDate());
+                months += Math.max(0, start.until(end, ChronoUnit.MONTHS) + 1);
+            } catch (Exception e) {
+                // 날짜 형식이 이상한 줄은 계산에서 뺀다
+            }
+        }
+        return (int) (months / 12);
     }
 
     private static <T> void replace(List<T> target, List<T> values) {

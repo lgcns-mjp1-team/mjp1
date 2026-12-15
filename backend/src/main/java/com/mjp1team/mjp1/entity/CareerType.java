@@ -1,4 +1,4 @@
-package com.mjp1team.mjp1.resume.entity;
+package com.mjp1team.mjp1.entity;
 
 // 신입 / 경력 구분 (사람인 이력서 상단의 "신입·경력" 선택)
 public enum CareerType {

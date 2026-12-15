@@ -4,12 +4,8 @@
 
 export const USE_MOCK = false;
 
-// TODO(임시): 로그인 기능이 나오기 전이라 회원 번호를 X-User-Id 헤더로 보낸다.
-// 1 = 내 테스트용 회원. 1001~1030 으로 바꾸면 샘플 이력서를 볼 수 있다.
-// 로그인 기능이 나오면 이 값과 헤더는 지우고 토큰만 보낸다.
-const TEMP_USER_ID = 1;
-
 const API_URL = process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:8080";
+// 연습 모드(USE_MOCK = true)일 때 브라우저(localStorage)에 저장하는 이름
 const MOCK_KEY = "mock-resume";
 
 export type CareerType = "NEW" | "EXPERIENCED";
@@ -72,6 +68,7 @@ export type ResumeRequest = {
 
 export type Resume = ResumeRequest & {
   id: number;
+  careerYears?: number; // 총 경력(년), 서버가 경력 목록으로 계산
   createdAt: string;
   updatedAt: string;
 };
@@ -129,12 +126,11 @@ export class ApiError extends Error {
   }
 }
 
-// TODO: 팀 공통 토큰 저장 방식으로 교체
+// 로그인 때 받은 토큰을 Authorization 헤더로 보낸다
+// TODO: 팀 프론트 로그인(김지윤 님)이 토큰을 저장하는 이름이 "accessToken" 이 아니면 맞춰서 바꾸기
 function authHeader(): Record<string, string> {
   const token = typeof window !== "undefined" ? localStorage.getItem("accessToken") : null;
-  const headers: Record<string, string> = { "X-User-Id": String(TEMP_USER_ID) };
-  if (token) headers.Authorization = `Bearer ${token}`;
-  return headers;
+  return token ? { Authorization: `Bearer ${token}` } : {};
 }
 
 async function request<T>(method: string, body?: unknown): Promise<T> {
