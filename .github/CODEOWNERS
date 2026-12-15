@@ -1,0 +1,6 @@
+# 공통 파일 담당자 자동 리뷰 요청 (담당자 정해지면 각 줄 끝에 @아이디 추가)
+backend/pom.xml
+backend/src/main/resources/application.properties
+**/SecurityConfig.java
+**/DataSourceConfig.java
+frontend/package.json
