@@ -189,7 +189,7 @@ PR 생성 시 아래 양식을 복사해서 써 주세요.
 
 | PR | 리뷰 | 머지 방식 |
 | --- | --- | --- |
-| `feature/*` → main | 팀원 승인 | **Squash and merge** |
+| `feature/*` → main | 팀원 승인 | **Create a merge commit** |
 
 - PR은 작게 나눠서 올려 주세요.
 - 충돌은 PR 올린 사람이 `git pull origin main`으로 해결
