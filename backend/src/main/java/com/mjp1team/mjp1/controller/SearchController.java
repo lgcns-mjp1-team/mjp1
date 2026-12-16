@@ -1,10 +1,10 @@
 package com.mjp1team.mjp1.controller;
 
+import com.mjp1team.mjp1.dto.ApiResponse;
 import com.mjp1team.mjp1.dto.search.JobSummaryResponse;
 import com.mjp1team.mjp1.dto.search.PageResponse;
 import com.mjp1team.mjp1.dto.search.ResumeSummaryResponse;
 import com.mjp1team.mjp1.service.SearchService;
-
 import jakarta.validation.constraints.Min;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
@@ -23,7 +23,7 @@ public class SearchController {
     private final SearchService searchService;
 
     @GetMapping("/jobs")
-    public ResponseEntity<PageResponse<JobSummaryResponse>> searchJobs(
+    public ResponseEntity<ApiResponse<PageResponse<JobSummaryResponse>>> searchJobs(
             @RequestParam(required = false) String keyword,
             @RequestParam(required = false) String skill,
             @RequestParam(required = false) String location,
@@ -33,12 +33,14 @@ public class SearchController {
             @RequestParam(required = false) String sort
     ) {
         return ResponseEntity.ok(
-                searchService.searchJobs(keyword, skill, location, maxCareer, page, size, sort)
+                ApiResponse.ok(
+                        searchService.searchJobs(keyword, skill, location, maxCareer, page, size, sort)
+                )
         );
     }
 
     @GetMapping("/resumes")
-    public ResponseEntity<PageResponse<ResumeSummaryResponse>> searchResumes(
+    public ResponseEntity<ApiResponse<PageResponse<ResumeSummaryResponse>>> searchResumes(
             @RequestParam(required = false) String keyword,
             @RequestParam(required = false) String skill,
             @RequestParam(required = false) @Min(0) Integer minCareer,
@@ -47,7 +49,9 @@ public class SearchController {
             @RequestParam(required = false) String sort
     ) {
         return ResponseEntity.ok(
-                searchService.searchResumes(keyword, skill, minCareer, page, size, sort)
+                ApiResponse.ok(
+                        searchService.searchResumes(keyword, skill, minCareer, page, size, sort)
+                )
         );
     }
 }
