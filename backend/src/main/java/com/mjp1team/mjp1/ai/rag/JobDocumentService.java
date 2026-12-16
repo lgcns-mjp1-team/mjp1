@@ -9,6 +9,7 @@ import org.springframework.ai.transformer.splitter.TokenTextSplitter;
 import org.springframework.ai.vectorstore.VectorStore;
 import org.springframework.core.io.Resource;
 import org.springframework.stereotype.Service;
+import org.springframework.ai.vectorstore.filter.FilterExpressionBuilder;
 
 import java.util.List;
 import java.util.Map;
@@ -52,6 +53,14 @@ public class JobDocumentService {
                 .map(this::toDocument)
                 .toList();
 
+        // 기존 채용공고 벡터 데이터 삭제
+        FilterExpressionBuilder b = new FilterExpressionBuilder();
+
+        vectorStore.delete(
+                b.eq("collection", "jobs").build()
+        );
+
+        // 최신 채용공고 데이터 재적재
         return storeDocuments(documents);
     }
 
