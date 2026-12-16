@@ -206,7 +206,7 @@ public class JobRagService {
                 vectorStore.similaritySearch(
                         SearchRequest.builder()
                                 .query(query)
-                                .topK(defaultTopK * 5)
+                                .topK(defaultTopK)
                                 .filterExpression(filter.build())
                                 .build()
                 );
