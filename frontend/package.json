@@ -82,7 +82,6 @@
   },
   "lint-staged": {
     "*.{ts,tsx,js,jsx,mjs}": [
-      "oxlint --fix",
       "oxfmt --write"
     ],
     "*.{css,json}": [
