@@ -5,6 +5,7 @@ import com.mjp1team.mjp1.ai.tool.dto.MyAppliedPosting;
 import com.mjp1team.mjp1.ai.tool.dto.MyResumeSummary;
 import com.mjp1team.mjp1.ai.tool.dto.SkillStat;
 import com.mjp1team.mjp1.entity.Role;
+import com.mjp1team.mjp1.repository.ApplicationRepository;
 import com.mjp1team.mjp1.repository.ResumeRepository;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
@@ -22,35 +23,10 @@ import java.util.stream.Collectors;
 public class ResumeTools {
     private final CurrentUserProvider currentUserProvider;
     private final ResumeRepository resumeRepository;
-    // 가짜 데이터
-    private static final Map<Long, List<MyAppliedPosting>> APPLIED_DB =
-            Map.of(
-                    1L, List.of(
-                            new MyAppliedPosting(
-                                    100L, "카카오", "백엔드 개발자", "서류합격"),
-                            new MyAppliedPosting(
-                                    101L, "네이버", "서버 개발자", "지원완료")),
-                    2L, List.of(
-                            new MyAppliedPosting(
-                                    200L, "토스", "프론트엔드 개발자", "지원완료"))
-            );
-
+    private final ApplicationRepository applicationRepository;
     private static final int MIN_OTHER_APPLICANTS = 3;
 
     private record ApplicantProfile(Long memberId, int careerYears, List<String> skills) {}
-
-    private static final Map<Long, List<ApplicantProfile>> APPLICANTS_DB = Map.of(
-            100L, List.of(
-                    new ApplicantProfile(1L, 0, List.of("Java", "Spring Boot", "MySQL")),
-                    new ApplicantProfile(3L, 2, List.of("Java", "Spring Boot", "Docker", "AWS")),
-                    new ApplicantProfile(4L, 1, List.of("Java", "JPA", "Docker")),
-                    new ApplicantProfile(5L, 3, List.of("Kotlin", "Spring Boot", "AWS", "Redis")),
-                    new ApplicantProfile(6L, 0, List.of("Java", "Spring Boot", "Docker"))),
-            101L, List.of(
-                    new ApplicantProfile(1L, 0, List.of("Java", "Spring Boot", "MySQL")),
-                    new ApplicantProfile(7L, 5, List.of("Java", "Kafka")))
-    );
-
 
     @Tool(description = "현재 로그인한 사용자 본인의 이력서 요약(이력서 제목, 신입/경력, 희망 직무, 경력 연수, 보유 기술)을 조회한다.")
     public MyResumeSummary getMyResume() {
@@ -73,7 +49,7 @@ public class ResumeTools {
             log.info("[Tool 거절] getMyApplications - 구직자 아님, memberId={}", memberId);
             return List.of();
         }
-        return APPLIED_DB.getOrDefault(memberId, List.of());
+        return findMyApplied(memberId);
     }
 
     @Tool(description = "공고 ID로 본인이 지원한 공고 1건의 지원 상태를 조회한다. 본인이 지원하지 않은 공고는 조회할 수 없다.")
@@ -90,7 +66,7 @@ public class ResumeTools {
             return "공고 ID가 비어 있습니다.";
         }
         // ★ 본인 지원 목록 안에서만 찾는다 → 남의 지원 내역은 구조적으로 조회 불가
-        return APPLIED_DB.getOrDefault(memberId, List.of()).stream()
+        return findMyApplied(memberId).stream()
                 .filter(a -> a.postingId().equals(postingId))
                 .findFirst()
                 .map(a -> "%s %s: %s".formatted(a.company(), a.position(), a.status()))
@@ -114,14 +90,14 @@ public class ResumeTools {
         }
 
         // 본인이 지원한 공고인지 검증
-        boolean applied = APPLIED_DB.getOrDefault(memberId, List.of()).stream()
+        boolean applied = findMyApplied(memberId).stream()
                 .anyMatch(a -> a.postingId().equals(postingId));
         if (!applied) {
             return CompetitionReport.unavailable("본인이 지원한 공고만 분석할 수 있습니다.");
         }
 
         // 나를 뺀 지원자
-        List<ApplicantProfile> others = APPLICANTS_DB.getOrDefault(postingId, List.of()).stream()
+        List<ApplicantProfile> others = findApplicants(postingId).stream()
                 .filter(p -> !p.memberId().equals(memberId))
                 .toList();
 
@@ -156,6 +132,21 @@ public class ResumeTools {
 
         return new CompetitionReport(postingId, others.size(),
                 Math.round(avgCareer * 10) / 10.0, topSkills, missing, null);
+    }
+
+    private List<MyAppliedPosting> findMyApplied(Long memberId) {
+        return applicationRepository.findMyApplications(memberId).stream()
+                .map(MyAppliedPosting::from)
+                .toList();
+    }
+
+    private List<ApplicantProfile> findApplicants(Long postingId) {
+        return applicationRepository.findApplicantsWithResume(postingId).stream()
+                .map(a -> new ApplicantProfile(
+                        a.getResume().getMember().getId(),
+                        a.getResume().getCareerYears(),
+                        MyResumeSummary.from(a.getResume()).skills()))
+                .toList();
     }
 
 }
