@@ -2,9 +2,13 @@ package com.mjp1team.mjp1.controller;
 
 import com.mjp1team.mjp1.dto.ApiResponse;
 import com.mjp1team.mjp1.dto.posting.JobPostingDTO;
+import com.mjp1team.mjp1.dto.search.PageResponse;
+import org.springframework.data.domain.Pageable;
 import com.mjp1team.mjp1.service.JobPostingService;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
+import org.springframework.data.domain.Sort;
+import org.springframework.data.web.PageableDefault;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.access.prepost.PreAuthorize;
@@ -32,6 +36,15 @@ public class JobPostingController {
             @Valid @RequestBody JobPostingDTO.Request request) {
         return ResponseEntity.status(HttpStatus.CREATED)
                 .body(ApiResponse.ok(jobPostingService.createJobPosting(memberId, request), "채용공고가 등록되었습니다."));
+    }
+
+    // 내 공고 목록 → 200 OK
+    @GetMapping("/me")
+    @PreAuthorize("hasRole('RECRUITER')")
+    public ResponseEntity<ApiResponse<PageResponse<JobPostingDTO.Response>>> getMyJobPostings(
+            @AuthenticationPrincipal Long memberId,
+            @PageableDefault(size = 10, sort = "createdAt", direction = Sort.Direction.DESC) Pageable pageable) {
+        return ResponseEntity.ok(ApiResponse.ok(jobPostingService.getMyJobPostings(memberId, pageable)));
     }
 
     // 상세 조회 → 200 OK (없으면 404)

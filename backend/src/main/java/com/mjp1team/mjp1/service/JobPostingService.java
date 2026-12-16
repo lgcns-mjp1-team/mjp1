@@ -1,6 +1,8 @@
 package com.mjp1team.mjp1.service;
 
 import com.mjp1team.mjp1.dto.posting.JobPostingDTO;
+import com.mjp1team.mjp1.dto.search.PageResponse;
+import org.springframework.data.domain.Pageable;
 import com.mjp1team.mjp1.entity.JobPosting;
 import com.mjp1team.mjp1.entity.Member;
 import com.mjp1team.mjp1.entity.PostingStatus;
@@ -9,6 +11,7 @@ import com.mjp1team.mjp1.exception.ErrorCode;
 import com.mjp1team.mjp1.repository.JobPostingRepository;
 import com.mjp1team.mjp1.repository.MemberRepository;
 import lombok.RequiredArgsConstructor;
+import org.springframework.data.domain.Page;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -50,6 +53,13 @@ public class JobPostingService {
     // 조회
     public JobPostingDTO.Response getJobPosting(Long jobPostingId) {
         return JobPostingDTO.Response.from(findJobPosting(jobPostingId));
+    }
+
+    // 내 공고 목록 (로그인한 채용담당자가 올린 공고만, 페이징)
+    public PageResponse<JobPostingDTO.Response> getMyJobPostings(Long memberId, Pageable pageable) {
+        Page<JobPostingDTO.Response> page = jobPostingRepository.findByRecruiterId(memberId, pageable)
+                .map(JobPostingDTO.Response::from);   // 엔티티 → 응답 DTO 로 하나씩 변환
+        return PageResponse.from(page);
     }
 
     // 수정: 작성자 본인만, 마감된 공고는 수정 불가
