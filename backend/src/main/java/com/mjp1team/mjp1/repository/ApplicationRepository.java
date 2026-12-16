@@ -9,14 +9,17 @@ import java.util.List;
 
 public interface ApplicationRepository extends JpaRepository<Application, Long> {
 
-    // 중복 지원 방지
-    boolean existsByApplicantIdAndJobPostingId(Long memberId, Long jobPostingId);
+    // 이미 지원한 공고인지 확인 (중복 지원 방지)
+    boolean existsByResumeIdAndJobPostingId(Long resumeId, Long jobPostingId);
 
-    // 내 지원 목록 (최근 지원 순), 공고 정보도 같이
+    // 이 이력서로 지원한 내역이 있는지 (지원 내역이 있으면 이력서 삭제를 막는다)
+    boolean existsByResumeId(Long resumeId);
+
+    // 내 지원 목록 (최근 지원 순). 공고 정보도 같이 가져온다(join fetch → 공고마다 쿼리가 따로 나가지 않음)
     @Query("""
             SELECT a FROM Application a
             JOIN FETCH a.jobPosting
-            WHERE a.applicant.id = :memberId
+            WHERE a.resume.member.id = :memberId
             ORDER BY a.createdAt DESC
             """)
     List<Application> findMyApplications(@Param("memberId") Long memberId);
