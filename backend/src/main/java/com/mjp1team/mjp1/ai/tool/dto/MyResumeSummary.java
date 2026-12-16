@@ -30,6 +30,11 @@ public record MyResumeSummary(
                 null,0,List.of(),"등록된 이력서가 없습니다.");
     }
 
+    public static MyResumeSummary denied(String message) {
+        return new MyResumeSummary(null, null,
+                null, 0, List.of(), message);
+    }
+
     private static List<String> splitSkills(String skills) {
         if (skills ==null || skills.isBlank()) {
             return List.of();
