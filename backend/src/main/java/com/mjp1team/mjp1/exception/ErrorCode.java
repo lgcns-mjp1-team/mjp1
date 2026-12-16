@@ -18,9 +18,12 @@ public enum ErrorCode {
     DUPLICATE_EMAIL(HttpStatus.CONFLICT, "이미 사용 중인 이메일입니다."),
     // 이메일 or 비밀번호 둘 다 틀려도 여기로
     INVALID_CREDENTIALS(HttpStatus.UNAUTHORIZED, "이메일 또는 비밀번호가 올바르지 않습니다."),
-    MEMBER_NOT_FOUND(HttpStatus.NOT_FOUND, "회원을 찾을 수 없습니다.");
+    MEMBER_NOT_FOUND(HttpStatus.NOT_FOUND, "회원을 찾을 수 없습니다."),
 
     // 여기 자기 도메인 코드를 추가 (예: RESUME_NOT_FOUND)
+    // 이력서
+    RESUME_NOT_FOUND(HttpStatus.NOT_FOUND, "등록된 이력서가 없습니다."),
+    RESUME_ALREADY_EXISTS(HttpStatus.CONFLICT, "이미 등록된 이력서가 있습니다.");
 
     private final HttpStatus status;
     private final String message;

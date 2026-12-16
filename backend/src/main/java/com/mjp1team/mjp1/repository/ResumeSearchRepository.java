@@ -1,6 +1,6 @@
 package com.mjp1team.mjp1.search.repository;
 
-import com.mjp1team.mjp1.resume.entity.Resume;
+import com.mjp1team.mjp1.entity.Resume;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.jpa.repository.JpaRepository;
