@@ -2,6 +2,7 @@ package com.mjp1team.mjp1.service;
 
 import com.mjp1team.mjp1.dto.resume.ResumeDTO;
 import com.mjp1team.mjp1.entity.*;
+import com.mjp1team.mjp1.repository.ApplicationRepository;
 import com.mjp1team.mjp1.repository.MemberRepository;
 import com.mjp1team.mjp1.repository.ResumeRepository;
 import lombok.RequiredArgsConstructor;
@@ -25,6 +26,7 @@ public class ResumeService {
 
     private final ResumeRepository resumeRepository;
     private final MemberRepository memberRepository;
+    private final ApplicationRepository applicationRepository;
 
     // 등록: 회원당 1개만 허용
     @Transactional
@@ -54,7 +56,12 @@ public class ResumeService {
     // 삭제 (학력·경력 등 딸린 목록도 같이 지워진다)
     @Transactional
     public void deleteMyResume(Long memberId) {
-        resumeRepository.delete(findMyResume(memberId));
+        Resume resume = findMyResume(memberId);
+        // 지원 내역이 이 이력서를 가리키고 있으면 지울 수 없다 (회사가 받은 지원서가 사라지면 안 됨)
+        if (applicationRepository.existsByResumeId(resume.getId())) {
+            throw new BusinessException(ErrorCode.RESUME_HAS_APPLICATIONS);
+        }
+        resumeRepository.delete(resume);
     }
 
     // ===== 다른 기능에 제공하는 메서드 =====

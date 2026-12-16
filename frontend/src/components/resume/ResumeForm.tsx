@@ -2,6 +2,12 @@
 
 import { useState } from 'react';
 import { Button } from '@/components/ui/button';
+import { Checkbox } from '@/components/ui/checkbox';
+import { Input } from '@/components/ui/input';
+import { Label } from '@/components/ui/label';
+import { NativeSelect, NativeSelectOption } from '@/components/ui/native-select';
+import { RadioGroup, RadioGroupItem } from '@/components/ui/radio-group';
+import { Textarea } from '@/components/ui/textarea';
 import type { Activity, Career, Certificate, Education, ResumeRequest } from '@/lib/resume-api';
 
 // 사람인 이력서 항목 기준 작성 폼
@@ -95,9 +101,6 @@ function validate(v: ResumeRequest): Record<string, string> {
   return e;
 }
 
-const inputClass =
-  'w-full rounded-lg border border-zinc-300 bg-white px-3 py-2 text-sm outline-none focus:border-zinc-900';
-
 export default function ResumeForm({ initial, submitLabel, onSubmit }: Props) {
   const [form, setForm] = useState<ResumeRequest>(initial ?? EMPTY);
   const [errors, setErrors] = useState<Record<string, string>>({});
@@ -151,32 +154,30 @@ export default function ResumeForm({ initial, submitLabel, onSubmit }: Props) {
       {/* 기본 정보 */}
       <Section title='기본 정보' desc='이름·연락처·이메일은 회원 정보에서 가져와요.'>
         <Field label='이력서 제목' error={errors.title} required>
-          <input
-            className={inputClass}
+          <Input
             value={form.title}
             onChange={(e) => change('title', e.target.value)}
             placeholder='예) 꾸준히 성장하는 신입 백엔드 개발자입니다'
           />
         </Field>
         <Field label='신입 / 경력' required>
-          <div className='flex gap-4 text-sm'>
+          <RadioGroup
+            className='flex gap-4'
+            value={form.careerType}
+            onValueChange={(value) => change('careerType', value as ResumeRequest['careerType'])}
+          >
             {(
               [
                 ['NEW', '신입'],
                 ['EXPERIENCED', '경력']
               ] as const
             ).map(([value, label]) => (
-              <label key={value} className='flex items-center gap-1.5'>
-                <input
-                  type='radio'
-                  name='careerType'
-                  checked={form.careerType === value}
-                  onChange={() => change('careerType', value)}
-                />
+              <Label key={value} className='font-normal'>
+                <RadioGroupItem value={value} />
                 {label}
-              </label>
+              </Label>
             ))}
-          </div>
+          </RadioGroup>
         </Field>
       </Section>
 
@@ -184,35 +185,32 @@ export default function ResumeForm({ initial, submitLabel, onSubmit }: Props) {
       <Section title='희망 근무 조건'>
         <div className='grid gap-4 sm:grid-cols-2'>
           <Field label='희망 직무' error={errors.desiredJob} required>
-            <input
-              className={inputClass}
+            <Input
               value={form.desiredJob}
               onChange={(e) => change('desiredJob', e.target.value)}
               placeholder='예) 백엔드 개발자'
             />
           </Field>
           <Field label='희망 근무지역'>
-            <input
-              className={inputClass}
+            <Input
               value={form.desiredLocation}
               onChange={(e) => change('desiredLocation', e.target.value)}
               placeholder='예) 서울 전체'
             />
           </Field>
           <Field label='고용 형태'>
-            <select
-              className={inputClass}
+            <NativeSelect
+              className='w-full'
               value={form.employmentType}
               onChange={(e) => change('employmentType', e.target.value)}
             >
               {EMPLOYMENT.map((v) => (
-                <option key={v}>{v}</option>
+                <NativeSelectOption key={v}>{v}</NativeSelectOption>
               ))}
-            </select>
+            </NativeSelect>
           </Field>
           <Field label='희망 연봉'>
-            <input
-              className={inputClass}
+            <Input
               value={form.desiredSalary}
               onChange={(e) => change('desiredSalary', e.target.value)}
               placeholder='예) 회사 내규에 따름 / 3,500만원'
@@ -231,62 +229,57 @@ export default function ResumeForm({ initial, submitLabel, onSubmit }: Props) {
           <ItemBox key={i} onRemove={() => removeItem('educations', i)}>
             <div className='grid gap-3 sm:grid-cols-3'>
               <Field label='학교 구분'>
-                <select
-                  className={inputClass}
+                <NativeSelect
+                  className='w-full'
                   value={ed.schoolType}
                   onChange={(e) => changeItem('educations', i, { schoolType: e.target.value })}
                 >
                   {SCHOOL_TYPES.map((v) => (
-                    <option key={v}>{v}</option>
+                    <NativeSelectOption key={v}>{v}</NativeSelectOption>
                   ))}
-                </select>
+                </NativeSelect>
               </Field>
               <Field label='학교명' error={errors[`educations.${i}.schoolName`]} required>
-                <input
-                  className={inputClass}
+                <Input
                   value={ed.schoolName}
                   onChange={(e) => changeItem('educations', i, { schoolName: e.target.value })}
                 />
               </Field>
               <Field label='전공'>
-                <input
-                  className={inputClass}
+                <Input
                   value={ed.major}
                   onChange={(e) => changeItem('educations', i, { major: e.target.value })}
                 />
               </Field>
               <Field label='입학 년월'>
-                <input
+                <Input
                   type='month'
-                  className={inputClass}
                   value={ed.startDate}
                   onChange={(e) => changeItem('educations', i, { startDate: e.target.value })}
                 />
               </Field>
               <Field label='졸업 년월'>
-                <input
+                <Input
                   type='month'
-                  className={inputClass}
                   value={ed.endDate}
                   onChange={(e) => changeItem('educations', i, { endDate: e.target.value })}
                 />
               </Field>
               <Field label='졸업 상태'>
-                <select
-                  className={inputClass}
+                <NativeSelect
+                  className='w-full'
                   value={ed.graduationStatus}
                   onChange={(e) =>
                     changeItem('educations', i, { graduationStatus: e.target.value })
                   }
                 >
                   {GRADUATION.map((v) => (
-                    <option key={v}>{v}</option>
+                    <NativeSelectOption key={v}>{v}</NativeSelectOption>
                   ))}
-                </select>
+                </NativeSelect>
               </Field>
               <Field label='학점'>
-                <input
-                  className={inputClass}
+                <Input
                   value={ed.gpa}
                   onChange={(e) => changeItem('educations', i, { gpa: e.target.value })}
                   placeholder='예) 3.8/4.5'
@@ -308,58 +301,52 @@ export default function ResumeForm({ initial, submitLabel, onSubmit }: Props) {
           <ItemBox key={i} onRemove={() => removeItem('careers', i)}>
             <div className='grid gap-3 sm:grid-cols-3'>
               <Field label='회사명' error={errors[`careers.${i}.companyName`]} required>
-                <input
-                  className={inputClass}
+                <Input
                   value={c.companyName}
                   onChange={(e) => changeItem('careers', i, { companyName: e.target.value })}
                 />
               </Field>
               <Field label='부서'>
-                <input
-                  className={inputClass}
+                <Input
                   value={c.department}
                   onChange={(e) => changeItem('careers', i, { department: e.target.value })}
                 />
               </Field>
               <Field label='직급·직책'>
-                <input
-                  className={inputClass}
+                <Input
                   value={c.position}
                   onChange={(e) => changeItem('careers', i, { position: e.target.value })}
                   placeholder='예) 사원'
                 />
               </Field>
               <Field label='입사 년월' error={errors[`careers.${i}.startDate`]} required>
-                <input
+                <Input
                   type='month'
-                  className={inputClass}
                   value={c.startDate}
                   onChange={(e) => changeItem('careers', i, { startDate: e.target.value })}
                 />
               </Field>
               <Field label='퇴사 년월'>
-                <input
+                <Input
                   type='month'
-                  className={inputClass}
                   value={c.endDate}
                   disabled={c.currentlyEmployed}
                   onChange={(e) => changeItem('careers', i, { endDate: e.target.value })}
                 />
               </Field>
-              <label className='flex items-end gap-2 pb-2 text-sm'>
-                <input
-                  type='checkbox'
+              <Label className='self-end pb-2 font-normal'>
+                <Checkbox
                   checked={c.currentlyEmployed}
-                  onChange={(e) =>
-                    changeItem('careers', i, { currentlyEmployed: e.target.checked, endDate: '' })
+                  onCheckedChange={(checked) =>
+                    changeItem('careers', i, { currentlyEmployed: checked, endDate: '' })
                   }
                 />
                 재직중
-              </label>
+              </Label>
             </div>
             <Field label='담당 업무'>
-              <textarea
-                className={`${inputClass} min-h-20`}
+              <Textarea
+                className='min-h-20'
                 value={c.duties}
                 onChange={(e) => changeItem('careers', i, { duties: e.target.value })}
                 placeholder='맡았던 업무와 성과를 적어 주세요'
@@ -379,32 +366,28 @@ export default function ResumeForm({ initial, submitLabel, onSubmit }: Props) {
           <ItemBox key={i} onRemove={() => removeItem('certificates', i)}>
             <div className='grid gap-3 sm:grid-cols-4'>
               <Field label='이름' error={errors[`certificates.${i}.name`]} required>
-                <input
-                  className={inputClass}
+                <Input
                   value={c.name}
                   onChange={(e) => changeItem('certificates', i, { name: e.target.value })}
                   placeholder='예) 정보처리기사, TOEIC'
                 />
               </Field>
               <Field label='발행처'>
-                <input
-                  className={inputClass}
+                <Input
                   value={c.issuer}
                   onChange={(e) => changeItem('certificates', i, { issuer: e.target.value })}
                 />
               </Field>
               <Field label='점수·급수'>
-                <input
-                  className={inputClass}
+                <Input
                   value={c.score}
                   onChange={(e) => changeItem('certificates', i, { score: e.target.value })}
                   placeholder='어학이면 점수'
                 />
               </Field>
               <Field label='취득 년월'>
-                <input
+                <Input
                   type='month'
-                  className={inputClass}
                   value={c.acquiredDate}
                   onChange={(e) => changeItem('certificates', i, { acquiredDate: e.target.value })}
                 />
@@ -424,44 +407,41 @@ export default function ResumeForm({ initial, submitLabel, onSubmit }: Props) {
           <ItemBox key={i} onRemove={() => removeItem('activities', i)}>
             <div className='grid gap-3 sm:grid-cols-4'>
               <Field label='구분'>
-                <select
-                  className={inputClass}
+                <NativeSelect
+                  className='w-full'
                   value={a.activityType}
                   onChange={(e) => changeItem('activities', i, { activityType: e.target.value })}
                 >
                   {ACTIVITY_TYPES.map((v) => (
-                    <option key={v}>{v}</option>
+                    <NativeSelectOption key={v}>{v}</NativeSelectOption>
                   ))}
-                </select>
+                </NativeSelect>
               </Field>
               <Field label='활동·기관명' error={errors[`activities.${i}.name`]} required>
-                <input
-                  className={inputClass}
+                <Input
                   value={a.name}
                   onChange={(e) => changeItem('activities', i, { name: e.target.value })}
                   placeholder='예) LG CNS AM Inspire Camp'
                 />
               </Field>
               <Field label='시작 년월'>
-                <input
+                <Input
                   type='month'
-                  className={inputClass}
                   value={a.startDate}
                   onChange={(e) => changeItem('activities', i, { startDate: e.target.value })}
                 />
               </Field>
               <Field label='종료 년월'>
-                <input
+                <Input
                   type='month'
-                  className={inputClass}
                   value={a.endDate}
                   onChange={(e) => changeItem('activities', i, { endDate: e.target.value })}
                 />
               </Field>
             </div>
             <Field label='활동 내용'>
-              <textarea
-                className={`${inputClass} min-h-20`}
+              <Textarea
+                className='min-h-20'
                 value={a.description}
                 onChange={(e) => changeItem('activities', i, { description: e.target.value })}
               />
@@ -473,16 +453,14 @@ export default function ResumeForm({ initial, submitLabel, onSubmit }: Props) {
       {/* 스킬·포트폴리오 */}
       <Section title='스킬 · 포트폴리오'>
         <Field label='기술 스택 (쉼표로 구분)' error={errors.skills} required>
-          <input
-            className={inputClass}
+          <Input
             value={form.skills}
             onChange={(e) => change('skills', e.target.value)}
             placeholder='예) Java, Spring Boot, JPA, MariaDB, React'
           />
         </Field>
         <Field label='포트폴리오 링크' error={errors.portfolioUrl}>
-          <input
-            className={inputClass}
+          <Input
             value={form.portfolioUrl}
             onChange={(e) => change('portfolioUrl', e.target.value)}
             placeholder='예) https://github.com/아이디'
@@ -497,24 +475,23 @@ export default function ResumeForm({ initial, submitLabel, onSubmit }: Props) {
           error={errors.coverLetter}
           required
         >
-          <textarea
-            className={`${inputClass} min-h-56`}
+          <Textarea
+            className='min-h-56'
             value={form.coverLetter}
             onChange={(e) => change('coverLetter', e.target.value)}
           />
         </Field>
       </Section>
 
-      <label className='flex items-center gap-2 text-sm'>
-        <input
-          type='checkbox'
+      <Label className='font-normal'>
+        <Checkbox
           checked={form.isPublic}
-          onChange={(e) => change('isPublic', e.target.checked)}
+          onCheckedChange={(checked) => change('isPublic', checked)}
         />
         채용담당자에게 이력서 공개 (AI 인재 추천에 사용)
-      </label>
+      </Label>
 
-      {serverError && <p className='text-sm text-red-600'>{serverError}</p>}
+      {serverError && <p className='text-sm text-destructive'>{serverError}</p>}
 
       <Button type='submit' size='lg' disabled={submitting}>
         {submitting ? '저장 중...' : submitLabel}
@@ -544,7 +521,7 @@ function Section({
       <div className='flex items-center justify-between'>
         <div>
           <h2 className='text-lg font-semibold'>{title}</h2>
-          {desc && <p className='text-xs text-zinc-500'>{desc}</p>}
+          {desc && <p className='text-xs text-muted-foreground'>{desc}</p>}
         </div>
         {onAdd && (
           <Button type='button' variant='outline' size='sm' onClick={onAdd}>
@@ -552,9 +529,9 @@ function Section({
           </Button>
         )}
       </div>
-      {empty && <p className='text-sm text-zinc-400'>추가된 항목이 없어요.</p>}
+      {empty && <p className='text-sm text-muted-foreground'>추가된 항목이 없어요.</p>}
       {children}
-      {error && <span className='text-xs text-red-600'>{error}</span>}
+      {error && <span className='text-xs text-destructive'>{error}</span>}
     </section>
   );
 }
@@ -562,11 +539,17 @@ function Section({
 // 목록의 한 줄 (삭제 버튼 포함)
 function ItemBox({ onRemove, children }: { onRemove: () => void; children: React.ReactNode }) {
   return (
-    <div className='flex flex-col gap-3 rounded-lg border border-zinc-200 p-4'>
+    <div className='flex flex-col gap-3 rounded-lg border p-4'>
       {children}
-      <button type='button' onClick={onRemove} className='self-end text-xs text-red-600'>
+      <Button
+        type='button'
+        variant='ghost'
+        size='sm'
+        onClick={onRemove}
+        className='self-end text-destructive'
+      >
         삭제
-      </button>
+      </Button>
     </div>
   );
 }
@@ -584,12 +567,12 @@ function Field({
 }) {
   return (
     <div className='flex flex-col gap-1.5'>
-      <span className='text-sm font-medium'>
+      <Label>
         {label}
-        {required && <span className='text-red-500'> *</span>}
-      </span>
+        {required && <span className='text-destructive'>*</span>}
+      </Label>
       {children}
-      {error && <span className='text-xs text-red-600'>{error}</span>}
+      {error && <span className='text-xs text-destructive'>{error}</span>}
     </div>
   );
 }

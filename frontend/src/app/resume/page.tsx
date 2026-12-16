@@ -2,7 +2,8 @@
 
 import Link from 'next/link';
 import { useEffect, useState } from 'react';
-import { Button } from '@/components/ui/button';
+import { Badge } from '@/components/ui/badge';
+import { Button, buttonVariants } from '@/components/ui/button';
 import { deleteMyResume, getMyResume, type Resume } from '@/lib/resume-api';
 
 // 내 이력서 보기 (없으면 작성 안내) - 사람인 이력서 보기 화면처럼 항목별로 보여준다
@@ -31,13 +32,13 @@ export default function MyResumePage() {
   if (loading)
     return (
       <Container>
-        <p className='text-zinc-500'>불러오는 중...</p>
+        <p className='text-muted-foreground'>불러오는 중...</p>
       </Container>
     );
   if (error)
     return (
       <Container>
-        <p className='text-red-600'>{error}</p>
+        <p className='text-destructive'>{error}</p>
       </Container>
     );
 
@@ -46,9 +47,11 @@ export default function MyResumePage() {
       <Container>
         <div className='flex flex-col items-center gap-4 rounded-xl border border-dashed p-12 text-center'>
           <p className='text-lg font-medium'>아직 등록된 이력서가 없어요</p>
-          <p className='text-sm text-zinc-500'>이력서를 등록하면 AI가 맞는 공고를 추천해 드려요.</p>
-          <Link href='/resume/edit'>
-            <Button size='lg'>이력서 작성하기</Button>
+          <p className='text-sm text-muted-foreground'>
+            이력서를 등록하면 AI가 맞는 공고를 추천해 드려요.
+          </p>
+          <Link href='/resume/edit' className={buttonVariants({ size: 'lg' })}>
+            이력서 작성하기
           </Link>
         </div>
       </Container>
@@ -61,18 +64,14 @@ export default function MyResumePage() {
       <div className='flex items-start justify-between gap-4'>
         <div>
           <h2 className='text-xl font-semibold'>{resume.title}</h2>
-          <p className='mt-1 text-sm text-zinc-500'>
+          <p className='mt-1 text-sm text-muted-foreground'>
             {resume.careerType === 'NEW' ? '신입' : `경력 ${totalCareer(resume)}`} · 최근 수정{' '}
             {resume.updatedAt.replace('T', ' ').slice(0, 16)}
           </p>
         </div>
-        <span
-          className={`shrink-0 rounded-full px-3 py-1 text-xs ${
-            resume.isPublic ? 'bg-green-100 text-green-700' : 'bg-zinc-100 text-zinc-600'
-          }`}
-        >
+        <Badge variant={resume.isPublic ? 'default' : 'secondary'} className='shrink-0'>
           {resume.isPublic ? '공개' : '비공개'}
-        </span>
+        </Badge>
       </div>
 
       <Block title='희망 근무 조건'>
@@ -88,9 +87,9 @@ export default function MyResumePage() {
         {resume.educations.map((e, i) => (
           <Row key={i} period={period(e.startDate, e.endDate)}>
             <p className='font-medium'>
-              {e.schoolName} <span className='text-sm text-zinc-500'>{e.schoolType}</span>
+              {e.schoolName} <span className='text-sm text-muted-foreground'>{e.schoolType}</span>
             </p>
-            <p className='text-sm text-zinc-600'>
+            <p className='text-sm text-muted-foreground'>
               {[e.major, e.graduationStatus, e.gpa && `학점 ${e.gpa}`].filter(Boolean).join(' · ')}
             </p>
           </Row>
@@ -102,11 +101,13 @@ export default function MyResumePage() {
           <Row key={i} period={period(c.startDate, c.currentlyEmployed ? '재직중' : c.endDate)}>
             <p className='font-medium'>
               {c.companyName}{' '}
-              <span className='text-sm text-zinc-500'>
+              <span className='text-sm text-muted-foreground'>
                 {[c.department, c.position].filter(Boolean).join(' · ')}
               </span>
             </p>
-            {c.duties && <p className='text-sm whitespace-pre-wrap text-zinc-600'>{c.duties}</p>}
+            {c.duties && (
+              <p className='text-sm whitespace-pre-wrap text-muted-foreground'>{c.duties}</p>
+            )}
           </Row>
         ))}
       </Block>
@@ -115,9 +116,9 @@ export default function MyResumePage() {
         {resume.certificates.map((c, i) => (
           <Row key={i} period={c.acquiredDate ? dot(c.acquiredDate) : ''}>
             <p className='font-medium'>
-              {c.name} {c.score && <span className='text-sm text-zinc-600'>{c.score}</span>}
+              {c.name} {c.score && <span className='text-sm text-muted-foreground'>{c.score}</span>}
             </p>
-            {c.issuer && <p className='text-sm text-zinc-500'>{c.issuer}</p>}
+            {c.issuer && <p className='text-sm text-muted-foreground'>{c.issuer}</p>}
           </Row>
         ))}
       </Block>
@@ -126,10 +127,10 @@ export default function MyResumePage() {
         {resume.activities.map((a, i) => (
           <Row key={i} period={period(a.startDate, a.endDate)}>
             <p className='font-medium'>
-              {a.name} <span className='text-sm text-zinc-500'>{a.activityType}</span>
+              {a.name} <span className='text-sm text-muted-foreground'>{a.activityType}</span>
             </p>
             {a.description && (
-              <p className='text-sm whitespace-pre-wrap text-zinc-600'>{a.description}</p>
+              <p className='text-sm whitespace-pre-wrap text-muted-foreground'>{a.description}</p>
             )}
           </Row>
         ))}
@@ -142,9 +143,9 @@ export default function MyResumePage() {
             .map((s) => s.trim())
             .filter(Boolean)
             .map((s) => (
-              <span key={s} className='rounded-md bg-zinc-100 px-2 py-0.5 text-sm'>
+              <Badge key={s} variant='secondary'>
                 {s}
-              </span>
+              </Badge>
             ))}
         </div>
         {resume.portfolioUrl && (
@@ -152,7 +153,7 @@ export default function MyResumePage() {
             href={resume.portfolioUrl}
             target='_blank'
             rel='noreferrer'
-            className='mt-2 block text-sm text-blue-600 underline'
+            className='mt-2 block text-sm text-primary underline'
           >
             {resume.portfolioUrl}
           </a>
@@ -164,8 +165,8 @@ export default function MyResumePage() {
       </Block>
 
       <div className='mt-8 flex gap-2'>
-        <Link href='/resume/edit'>
-          <Button>수정하기</Button>
+        <Link href='/resume/edit' className={buttonVariants()}>
+          수정하기
         </Link>
         <Button variant='destructive' onClick={handleDelete}>
           삭제
@@ -185,12 +186,14 @@ function period(start: string | null, end: string | null) {
   return `${start ? dot(start) : ''} ~ ${end ? (end === '재직중' ? end : dot(end)) : ''}`;
 }
 
+// "2024-02" → 2024*12+2 (개월 수로 바꿔서 빼기 쉽게)
+function toMonths(ym: string) {
+  const [y, m] = ym.split('-').map(Number);
+  return y * 12 + m;
+}
+
 // 경력 기간 합계 (재직중이면 이번 달까지)
 function totalCareer(r: Resume) {
-  const toMonths = (ym: string) => {
-    const [y, m] = ym.split('-').map(Number);
-    return y * 12 + m;
-  };
   const now = new Date();
   const thisMonth = now.getFullYear() * 12 + now.getMonth() + 1;
   const months = r.careers.reduce((sum, c) => {
@@ -224,7 +227,7 @@ function Block({
   return (
     <section className='mt-8 border-t pt-5'>
       <h3 className='mb-3 font-semibold'>{title}</h3>
-      {empty ? <p className='text-sm text-zinc-400'>등록된 내용이 없어요.</p> : children}
+      {empty ? <p className='text-sm text-muted-foreground'>등록된 내용이 없어요.</p> : children}
     </section>
   );
 }
@@ -232,7 +235,7 @@ function Block({
 function Row({ period, children }: { period: string; children: React.ReactNode }) {
   return (
     <div className='mb-3 grid gap-1 sm:grid-cols-[140px_1fr]'>
-      <p className='text-sm text-zinc-500'>{period}</p>
+      <p className='text-sm text-muted-foreground'>{period}</p>
       <div className='flex flex-col gap-0.5'>{children}</div>
     </div>
   );
@@ -241,7 +244,7 @@ function Row({ period, children }: { period: string; children: React.ReactNode }
 function Item({ label, children }: { label: string; children: React.ReactNode }) {
   return (
     <div>
-      <dt className='text-sm text-zinc-500'>{label}</dt>
+      <dt className='text-sm text-muted-foreground'>{label}</dt>
       <dd className='mt-0.5'>{children}</dd>
     </div>
   );
