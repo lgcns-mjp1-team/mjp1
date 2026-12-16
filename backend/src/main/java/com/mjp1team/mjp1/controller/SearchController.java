@@ -1,9 +1,10 @@
-package com.mjp1team.mjp1.search.controller;
+package com.mjp1team.mjp1.controller;
 
-import com.mjp1team.mjp1.search.dto.JobSummaryResponse;
-import com.mjp1team.mjp1.search.dto.PageResponse;
-import com.mjp1team.mjp1.search.dto.ResumeSummaryResponse;
-import com.mjp1team.mjp1.search.service.SearchService;
+import com.mjp1team.mjp1.dto.search.JobSummaryResponse;
+import com.mjp1team.mjp1.dto.search.PageResponse;
+import com.mjp1team.mjp1.dto.search.ResumeSummaryResponse;
+import com.mjp1team.mjp1.service.SearchService;
+
 import jakarta.validation.constraints.Min;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
