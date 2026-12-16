@@ -1,5 +1,5 @@
 'use client';
-import { navGroups } from '@/config/nav-config';
+import { seekerNavGroups, recruiterNavGroups } from '@/config/nav-config';
 import { KBarAnimator, KBarPortal, KBarPositioner, KBarProvider, KBarSearch } from 'kbar';
 import { Kbd } from '@/components/ui/kbd';
 import { useRouter } from 'next/navigation';
@@ -7,10 +7,13 @@ import { useMemo } from 'react';
 import RenderResults from './render-result';
 import useThemeSwitching from './use-theme-switching';
 import { useFilteredNavGroups } from '@/hooks/use-nav';
+import { useMeStore } from '@/stores/me';
 
 export default function KBar({ children }: { children: React.ReactNode }) {
   const router = useRouter();
-  const filteredGroups = useFilteredNavGroups(navGroups);
+  const me = useMeStore((s) => s.me);
+  const groups = me?.role === 'RECRUITER' ? recruiterNavGroups : seekerNavGroups;
+  const filteredGroups = useFilteredNavGroups(groups);
 
   // These action are for the navigation
   const actions = useMemo(() => {

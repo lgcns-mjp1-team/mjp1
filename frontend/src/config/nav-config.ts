@@ -33,124 +33,80 @@ import { NavGroup } from '@/types';
  * Note: The `visible` function is deprecated but still supported for backward compatibility.
  * Use the `access` property for new items.
  */
-export const navGroups: NavGroup[] = [
+export const seekerNavGroups: NavGroup[] = [
   {
-    label: 'Overview',
+    label: '메뉴',
     items: [
       {
-        title: 'Dashboard',
+        title: '대시보드',
         url: '/dashboard/overview',
         icon: 'dashboard',
         isActive: false,
-        shortcut: ['d', 'd'],
         items: []
       },
-
       {
-        title: 'Product',
-        url: '/dashboard/product',
+        title: '내 이력서',
+        url: '/dashboard/resume',
+        icon: 'forms',
+        isActive: false,
+        items: []
+      },
+      {
+        title: '공고 목록',
+        url: '/dashboard/jobs',
         icon: 'product',
-        shortcut: ['p', 'p'],
         isActive: false,
         items: []
       },
       {
-        title: 'Users',
-        url: '/dashboard/users',
+        title: '내 지원 내역',
+        url: '/dashboard/applications',
         icon: 'teams',
-        shortcut: ['u', 'u'],
         isActive: false,
         items: []
       },
-
       {
-        title: 'Chat',
+        title: '챗봇',
         url: '/dashboard/chat',
         icon: 'chat',
-        shortcut: ['c', 'c'],
         isActive: false,
         items: []
       }
     ]
-  },
-  {
-    label: 'Elements',
-    items: [
-      {
-        title: 'Forms',
-        url: '#',
-        icon: 'forms',
-        isActive: true,
-        items: [
-          {
-            title: 'Basic Form',
-            url: '/dashboard/forms/basic',
-            icon: 'forms',
-            shortcut: ['f', 'f']
-          },
-          {
-            title: 'Multi-Step Form',
-            url: '/dashboard/forms/multi-step',
-            icon: 'forms'
-          },
-          {
-            title: 'Sheet & Dialog',
-            url: '/dashboard/forms/sheet-form',
-            icon: 'forms'
-          },
-          {
-            title: 'Advanced Patterns',
-            url: '/dashboard/forms/advanced',
-            icon: 'forms'
-          }
-        ]
-      },
-      {
-        title: 'React Query',
-        url: '/dashboard/react-query',
-        icon: 'code',
-        isActive: false,
-        items: []
-      },
-      {
-        title: 'Icons',
-        url: '/dashboard/elements/icons',
-        icon: 'palette',
-        isActive: false,
-        items: []
-      },
-      {
-        title: 'Error & Empty States',
-        url: '/dashboard/elements/states',
-        icon: 'warning',
-        isActive: false,
-        items: []
-      }
-    ]
-  },
-  {
-    label: '',
-    items: [
-      {
-        title: 'Account',
-        url: '#',
-        icon: 'account',
-        isActive: true,
-        items: [
-          {
-            title: 'Settings',
-            url: '/dashboard/settings',
-            icon: 'settings',
-            shortcut: ['s', 's']
-          },
+  }
+];
 
-          {
-            title: 'Login',
-            shortcut: ['l', 'l'],
-            url: '/',
-            icon: 'login'
-          }
-        ]
+export const recruiterNavGroups: NavGroup[] = [
+  {
+    label: '메뉴',
+    items: [
+      {
+        title: '대시보드',
+        url: '/dashboard/overview',
+        icon: 'dashboard',
+        isActive: false,
+        items: []
+      },
+      {
+        title: '내 공고',
+        url: '/dashboard/recruiter/jobs',
+        icon: 'product',
+        isActive: false,
+        items: []
+      },
+      {
+        title: '지원자 관리',
+        url: '/dashboard/recruiter/applicants',
+        icon: 'teams',
+        isActive: false,
+        items: []
+      },
+      {
+        title: '이력서 검색',
+        url: '/dashboard/recruiter/resumes',
+        icon: 'forms',
+        isActive: false,
+        items: []
       }
     ]
   }
