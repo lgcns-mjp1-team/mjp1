@@ -1,4 +1,4 @@
-package com.mjp1team.mjp1.search.util;
+package com.mjp1team.mjp1.util;
 
 import java.util.Set;
 import org.springframework.data.domain.PageRequest;

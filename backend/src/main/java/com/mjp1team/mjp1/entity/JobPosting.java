@@ -10,18 +10,19 @@ import java.time.LocalDateTime;
 
 @Entity
 @Table(name = "job_postings")
-@NoArgsConstructor
-@AllArgsConstructor
-@Builder
+@NoArgsConstructor(access = AccessLevel.PROTECTED)
 @Getter
-@Setter
-//TODO: BaseTimeEntity 가 올라오면 extends BaseTimeEntity 추가
-public class JobPosting {
+public class JobPosting extends BaseTimeEntity{
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     @Column(name = "job_posting_id")
     private Long id;
+
+    //N:1 JobPosting(N) - Member(1) : 공고를 등록한 채용담당자
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "member_id", nullable = false)
+    private Member recruiter;
 
     @Column(nullable = false, length = 100)
     private String companyName;
@@ -56,8 +57,46 @@ public class JobPosting {
     @Enumerated(EnumType.STRING)
     @Column(nullable = false, length = 20)
     //빌더로 만들어도 기본값 OPEN 이 유지되도록 한다
-    @Builder.Default
-    private PostingStatus status = PostingStatus.OPEN;
+    private PostingStatus status;
+
+    @Builder
+    private JobPosting(Member recruiter, String companyName, String title, String jobCategory,
+                       String requiredSkills, Integer minCareerYears, String location,
+                       String description, LocalDate deadline) {
+        this.recruiter = recruiter;
+        this.companyName = companyName;
+        this.title = title;
+        this.jobCategory = jobCategory;
+        this.requiredSkills = requiredSkills;
+        this.minCareerYears = minCareerYears;
+        this.location = location;
+        this.description = description;
+        this.deadline = deadline;
+        this.status = PostingStatus.OPEN;
+    }
+
+    //공고 수정
+    public void update(String companyName, String title, String jobCategory, String requiredSkills,
+                       Integer minCareerYears, String location, String description, LocalDate deadline) {
+        this.companyName = companyName;
+        this.title = title;
+        this.jobCategory = jobCategory;
+        this.requiredSkills = requiredSkills;
+        this.minCareerYears = minCareerYears;
+        this.location = location;
+        this.description = description;
+        this.deadline = deadline;
+    }
+
+    //공고 마감
+    public void close() {
+        this.status = PostingStatus.CLOSED;
+    }
+
+    //공고 등록자인지 검증
+    public boolean isOwner(Long memberId) {
+        return recruiter.getId().equals(memberId);
+    }
 
     //지금 지원 가능한 공고인지 (모집 중이고, 마감일이 지나지 않았는지)
     public boolean isOpen() {
