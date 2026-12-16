@@ -4,6 +4,7 @@ import com.mjp1team.mjp1.ai.tool.dto.CompetitionReport;
 import com.mjp1team.mjp1.ai.tool.dto.MyAppliedPosting;
 import com.mjp1team.mjp1.ai.tool.dto.MyResumeSummary;
 import com.mjp1team.mjp1.ai.tool.dto.SkillStat;
+import com.mjp1team.mjp1.repository.ResumeRepository;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.ai.tool.annotation.Tool;
@@ -19,16 +20,11 @@ import java.util.stream.Collectors;
 @RequiredArgsConstructor
 public class ResumeTools {
     private final CurrentUserProvider currentUserProvider;
+    private final ResumeRepository resumeRepository;
+
+
 
     // 가짜 데이터
-    private static final Map<Long, List<MyResumeSummary>> RESUME_DB =
-            Map.of(
-                    1L, List.of(new MyResumeSummary(
-                            10L, "백엔드 신입", 0, List.of("Java", "Spring Boot", "MySQL"))),
-                    2L, List.of(new MyResumeSummary(
-                            20L, "프론트엔드 경력", 3, List.of("React", "TypeScript")))
-            );
-
     private static final Map<Long, List<MyAppliedPosting>> APPLIED_DB =
             Map.of(
                     1L, List.of(
@@ -57,11 +53,14 @@ public class ResumeTools {
                     new ApplicantProfile(7L, 5, List.of("Java", "Kafka")))
     );
 
-    @Tool(description = "현재 로그인한 사용자 본인의 이력서 요약(희망 직무, 경력 연수, 보유 기술)을 조회한다.")
-    public List<MyResumeSummary> getMyResumes() {
+
+    @Tool(description = "현재 로그인한 사용자 본인의 이력서 요약(이력서 제목, 신입/경력, 희망 직무, 경력 연수, 보유 기술)을 조회한다.")
+    public MyResumeSummary getMyResume() {
         Long memberId = currentUserProvider.currentMemberId();
-        log.info("[Tool 호출] getMyResumes - memberId={}", memberId);
-        return RESUME_DB.getOrDefault(memberId, List.of());
+        log.info("[Tool 호출] getMyResume - memberId={}", memberId);
+        return resumeRepository.findByMemberId(memberId)
+                .map(MyResumeSummary::from)
+                .orElseGet(MyResumeSummary::notFound);
     }
 
     @Tool(description = "현재 로그인한 사용자 본인이 지원한 채용공고 목록과 각 지원 상태를 조회한다.")
@@ -134,8 +133,10 @@ public class ResumeTools {
                 .toList();
 
         // 내 이력서와 비교
-        List<String> mySkills = RESUME_DB.getOrDefault(memberId, List.of()).stream()
-                .findFirst().map(MyResumeSummary::skills).orElse(List.of());
+        List<String> mySkills = resumeRepository.findByMemberId(memberId)
+                .map(MyResumeSummary::from)
+                .map(MyResumeSummary::skills)
+                .orElse(List.of());
         List<String> missing = topSkills.stream()
                 .map(SkillStat::skill)
                 .filter(s -> !mySkills.contains(s))
