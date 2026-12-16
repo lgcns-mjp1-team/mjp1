@@ -1,4 +1,4 @@
-package com.mjp1team.mjp1.search.repository;
+package com.mjp1team.mjp1.repository;
 
 import com.mjp1team.mjp1.entity.Resume;
 import org.springframework.data.domain.Page;
