@@ -1,8 +1,11 @@
 package com.mjp1team.mjp1.repository;
 
 import com.mjp1team.mjp1.entity.JobPosting;
+import com.mjp1team.mjp1.entity.Member;
 import com.mjp1team.mjp1.entity.PostingStatus;
+import com.mjp1team.mjp1.entity.Role;
 import jakarta.persistence.EntityManager;
+import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -21,11 +24,28 @@ class JobPostingRepositoryTest {
     JobPostingRepository jobPostingRepository;
 
     @Autowired
+    MemberRepository memberRepository;
+
+    Member recruiter;
+
+    @Autowired
     EntityManager em;
+
+    // 각 테스트 전에 작성자(채용담당자)를 먼저 저장한다 (member_id 가 NOT NULL 이므로)
+    @BeforeEach
+    void setUp() {
+        recruiter = memberRepository.save(Member.builder()
+                .email("recruiter-test@example.com")
+                .password("test-password")
+                .name("테스트 채용담당자")
+                .role(Role.RECRUITER)
+                .build());
+    }
 
     //테스트용 공고를 만드는 메서드
     private JobPosting createJobPosting(LocalDate deadline) {
         return JobPosting.builder()
+                .recruiter(recruiter)
                 .companyName("가나다소프트")
                 .title("Spring Boot 백엔드 개발자")
                 .jobCategory("백엔드")
@@ -49,24 +69,11 @@ class JobPostingRepositoryTest {
         //Then
         assertThat(saved.getId()).isNotNull();
         assertThat(saved.getStatus()).isEqualTo(PostingStatus.OPEN);   //@Builder.Default 확인
+        assertThat(saved.isOwner(recruiter.getId())).isTrue();
+        assertThat(saved.getCreatedAt()).isNotNull();
     }
 
-    @Test
-    @DisplayName("저장한 공고를 id 로 다시 조회할 수 있다")
-    void findById() {
-        //Given
-        JobPosting saved = jobPostingRepository.save(createJobPosting(LocalDate.now().plusDays(30)));
-        //1차 캐시를 비워서 실제 DB 에서 SELECT 하도록 만든다
-        em.flush();
-        em.clear();
 
-        //When
-        JobPosting found = jobPostingRepository.findById(saved.getId()).orElseThrow();
-
-        //Then
-        assertThat(found.getTitle()).isEqualTo("Spring Boot 백엔드 개발자");
-        assertThat(found.getMinCareerYears()).isEqualTo(0);
-    }
 
     @Test
     @DisplayName("setter 로 값을 바꾸면 변경 감지로 UPDATE 된다")
@@ -78,8 +85,8 @@ class JobPostingRepositoryTest {
 
         //When
         JobPosting found = jobPostingRepository.findById(saved.getId()).orElseThrow();
-        found.setTitle("Spring Boot 백엔드 개발자 (경력 1년 이상)");
-        found.setMinCareerYears(1);
+        found.update("가나다소프트", "Spring Boot 백엔드 개발자 (경력 1년 이상)", "백엔드",
+                "Java, Spring Boot, JPA", 1, "서울", "REST API 개발", LocalDate.now().plusDays(40));
         em.flush();    //save() 를 호출하지 않아도 변경된 값이 UPDATE 된다
         em.clear();
 
@@ -98,9 +105,25 @@ class JobPostingRepositoryTest {
         //어제 마감 → 지원 불가
         assertThat(createJobPosting(LocalDate.now().minusDays(1)).isOpen()).isFalse();
 
-        //마감 처리한 공고 → 지원 불가
-        JobPosting closed = createJobPosting(LocalDate.now().plusDays(10));
-        closed.setStatus(PostingStatus.CLOSED);
-        assertThat(closed.isOpen()).isFalse();
+    }
+
+    @Test
+    @DisplayName("close() 하면 상태가 CLOSED 가 되고 지원할 수 없다")
+    void close() {
+        JobPosting saved = jobPostingRepository.save(createJobPosting(LocalDate.now().plusDays(30)));
+
+        saved.close();
+
+        assertThat(saved.getStatus()).isEqualTo(PostingStatus.CLOSED);
+        assertThat(saved.isOpen()).isFalse();
+    }
+
+    @Test
+    @DisplayName("isOwner - 작성자가 아니면 false")
+    void isOwner() {
+        JobPosting saved = jobPostingRepository.save(createJobPosting(LocalDate.now().plusDays(30)));
+
+        assertThat(saved.isOwner(recruiter.getId())).isTrue();
+        assertThat(saved.isOwner(recruiter.getId() + 999)).isFalse();   // 다른 회원
     }
 }
