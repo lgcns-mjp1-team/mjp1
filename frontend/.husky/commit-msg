@@ -1,5 +1,9 @@
 msg=$(head -n1 "$1")
 pattern='^(feat|fix|refactor|style|docs|chore|test)(\([a-z]+\))?: .{1,50}$'
+msg=$(head -n1 "$1")
+case "$msg" in
+  Merge*) exit 0 ;;
+esac
 
 if ! echo "$msg" | grep -Eq "$pattern"; then
   echo "❌ 커밋 메시지 형식이 틀렸어요: $msg"
