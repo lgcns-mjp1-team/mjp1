@@ -1,6 +1,6 @@
-package com.mjp1team.mjp1.search.repository;
+package com.mjp1team.mjp1.repository;
 
-import com.mjp1team.mjp1.job.entity.JobPosting;
+import com.mjp1team.mjp1.entity.JobPosting;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.jpa.repository.JpaRepository;
@@ -18,7 +18,7 @@ public interface JobSearchRepository extends JpaRepository<JobPosting, Long> {
                OR LOWER(j.requiredSkills) LIKE LOWER(CONCAT('%', :skill, '%')) ESCAPE '\\')
           AND (:location IS NULL
                OR LOWER(j.location) LIKE LOWER(CONCAT('%', :location, '%')) ESCAPE '\\')
-          AND (:maxCareer IS NULL OR j.careerYears <= :maxCareer)
+          AND (:maxCareer IS NULL OR j.minCareerYears <= :maxCareer)
         """)
     Page<JobPosting> searchJobs(
             @Param("keyword") String keyword,

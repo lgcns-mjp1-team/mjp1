@@ -1,4 +1,4 @@
-package com.mjp1team.mjp1.search.dto;
+package com.mjp1team.mjp1.dto.search;
 
 import java.util.Collections;
 import java.util.List;

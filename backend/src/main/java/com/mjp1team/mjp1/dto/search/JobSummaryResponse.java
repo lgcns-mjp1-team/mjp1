@@ -1,4 +1,4 @@
-package com.mjp1team.mjp1.search.dto;
+package com.mjp1team.mjp1.dto.search;
 
 import java.time.LocalDate;
 import java.util.List;

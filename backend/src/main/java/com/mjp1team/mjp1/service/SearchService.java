@@ -1,11 +1,11 @@
-package com.mjp1team.mjp1.search.service;
+package com.mjp1team.mjp1.service;
 
-import com.mjp1team.mjp1.search.dto.JobSummaryResponse;
-import com.mjp1team.mjp1.search.dto.PageResponse;
-import com.mjp1team.mjp1.search.dto.ResumeSummaryResponse;
-import com.mjp1team.mjp1.search.repository.JobSearchRepository;
-import com.mjp1team.mjp1.search.repository.ResumeSearchRepository;
-import com.mjp1team.mjp1.search.util.PageableUtils;
+import com.mjp1team.mjp1.dto.search.JobSummaryResponse;
+import com.mjp1team.mjp1.dto.search.PageResponse;
+import com.mjp1team.mjp1.dto.search.ResumeSummaryResponse;
+import com.mjp1team.mjp1.repository.JobSearchRepository;
+import com.mjp1team.mjp1.repository.ResumeSearchRepository;
+import com.mjp1team.mjp1.util.PageableUtils;
 import java.time.LocalDateTime;
 import java.util.Arrays;
 import java.util.List;
@@ -21,7 +21,7 @@ import org.springframework.transaction.annotation.Transactional;
 @Transactional(readOnly = true)
 public class SearchService {
 
-    private static final Set<String> JOB_SORT_FIELDS = Set.of("id", "createdAt", "deadline", "careerYears");
+    private static final Set<String> JOB_SORT_FIELDS = Set.of("id", "createdAt", "deadline", "minCareerYears");
     private static final Set<String> RESUME_SORT_FIELDS = Set.of("id", "createdAt", "updatedAt", "careerYears");
 
     private final JobSearchRepository jobSearchRepository;
@@ -44,7 +44,7 @@ public class SearchService {
                         j.getCompanyName(),
                         j.getTitle(),
                         parseSkills(j.getRequiredSkills()),
-                        j.getCareerYears(),
+                        j.getMinCareerYears(),
                         j.getLocation(),
                         j.getDeadline()
                 ));

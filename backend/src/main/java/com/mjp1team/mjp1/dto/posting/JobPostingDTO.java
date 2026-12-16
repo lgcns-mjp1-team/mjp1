@@ -5,6 +5,7 @@ import com.mjp1team.mjp1.entity.PostingStatus;
 import jakarta.validation.constraints.*;
 
 import java.time.LocalDate;
+import java.time.LocalDateTime;
 
 public class JobPostingDTO {
 
@@ -55,10 +56,12 @@ public class JobPostingDTO {
             String description,
             LocalDate deadline,
             PostingStatus status,
-            boolean open
+            boolean open,
+            LocalDateTime createdAt,
+            LocalDateTime updatedAt
     ) {
         //엔티티 → 응답 DTO 변환
-        public static Response fromEntity(JobPosting jobPosting) {
+        public static Response from(JobPosting jobPosting) {
             return new Response(
                     jobPosting.getId(),
                     jobPosting.getCompanyName(),
@@ -70,7 +73,9 @@ public class JobPostingDTO {
                     jobPosting.getDescription(),
                     jobPosting.getDeadline(),
                     jobPosting.getStatus(),
-                    jobPosting.isOpen()
+                    jobPosting.isOpen(),
+                    jobPosting.getCreatedAt(),
+                    jobPosting.getUpdatedAt()
             );
         }
     }
