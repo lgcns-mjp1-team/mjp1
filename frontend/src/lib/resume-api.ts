@@ -74,42 +74,45 @@ export type Resume = ResumeRequest & {
 };
 
 // 백엔드는 빈 값을 null 로 돌려주므로, 화면에서 쓰기 좋게 "" 로 바꾼다
+function orEmpty(v: string | null | undefined) {
+  return v ?? '';
+}
+
 export function toRequest(r: Resume): ResumeRequest {
-  const s = (v: string | null | undefined) => v ?? '';
   return {
     title: r.title,
     careerType: r.careerType,
     desiredJob: r.desiredJob,
-    desiredLocation: s(r.desiredLocation),
-    employmentType: s(r.employmentType),
-    desiredSalary: s(r.desiredSalary),
+    desiredLocation: orEmpty(r.desiredLocation),
+    employmentType: orEmpty(r.employmentType),
+    desiredSalary: orEmpty(r.desiredSalary),
     skills: r.skills,
-    portfolioUrl: s(r.portfolioUrl),
+    portfolioUrl: orEmpty(r.portfolioUrl),
     educations: (r.educations ?? []).map((e) => ({
       ...e,
-      major: s(e.major),
-      startDate: s(e.startDate),
-      endDate: s(e.endDate),
-      gpa: s(e.gpa)
+      major: orEmpty(e.major),
+      startDate: orEmpty(e.startDate),
+      endDate: orEmpty(e.endDate),
+      gpa: orEmpty(e.gpa)
     })),
     careers: (r.careers ?? []).map((c) => ({
       ...c,
-      department: s(c.department),
-      position: s(c.position),
-      endDate: s(c.endDate),
-      duties: s(c.duties)
+      department: orEmpty(c.department),
+      position: orEmpty(c.position),
+      endDate: orEmpty(c.endDate),
+      duties: orEmpty(c.duties)
     })),
     certificates: (r.certificates ?? []).map((c) => ({
       ...c,
-      issuer: s(c.issuer),
-      score: s(c.score),
-      acquiredDate: s(c.acquiredDate)
+      issuer: orEmpty(c.issuer),
+      score: orEmpty(c.score),
+      acquiredDate: orEmpty(c.acquiredDate)
     })),
     activities: (r.activities ?? []).map((a) => ({
       ...a,
-      startDate: s(a.startDate),
-      endDate: s(a.endDate),
-      description: s(a.description)
+      startDate: orEmpty(a.startDate),
+      endDate: orEmpty(a.endDate),
+      description: orEmpty(a.description)
     })),
     coverLetter: r.coverLetter,
     isPublic: r.isPublic
