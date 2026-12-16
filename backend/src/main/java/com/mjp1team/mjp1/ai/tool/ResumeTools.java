@@ -4,6 +4,7 @@ import com.mjp1team.mjp1.ai.tool.dto.CompetitionReport;
 import com.mjp1team.mjp1.ai.tool.dto.MyAppliedPosting;
 import com.mjp1team.mjp1.ai.tool.dto.MyResumeSummary;
 import com.mjp1team.mjp1.ai.tool.dto.SkillStat;
+import com.mjp1team.mjp1.entity.Role;
 import com.mjp1team.mjp1.repository.ResumeRepository;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
@@ -21,9 +22,6 @@ import java.util.stream.Collectors;
 public class ResumeTools {
     private final CurrentUserProvider currentUserProvider;
     private final ResumeRepository resumeRepository;
-
-
-
     // 가짜 데이터
     private static final Map<Long, List<MyAppliedPosting>> APPLIED_DB =
             Map.of(
@@ -58,6 +56,10 @@ public class ResumeTools {
     public MyResumeSummary getMyResume() {
         Long memberId = currentUserProvider.currentMemberId();
         log.info("[Tool 호출] getMyResume - memberId={}", memberId);
+        if (!currentUserProvider.is(Role.SEEKER)) {
+            log.info("[Tool 거절] getMyResume - 구직자 아님, memberId={}", memberId);
+            return MyResumeSummary.denied("내 이력서 조회는 구직자만 사용할 수 있습니다.");
+        }
         return resumeRepository.findByMemberId(memberId)
                 .map(MyResumeSummary::from)
                 .orElseGet(MyResumeSummary::notFound);
@@ -67,6 +69,10 @@ public class ResumeTools {
     public List<MyAppliedPosting> getMyApplications() {
         Long memberId = currentUserProvider.currentMemberId();
         log.info("[Tool 호출] getMyApplications - memberId={}", memberId);
+        if (!currentUserProvider.is(Role.SEEKER)) {
+            log.info("[Tool 거절] getMyApplications - 구직자 아님, memberId={}", memberId);
+            return List.of();
+        }
         return APPLIED_DB.getOrDefault(memberId, List.of());
     }
 
@@ -75,6 +81,10 @@ public class ResumeTools {
             @ToolParam(description = "조회할 채용공고 ID. 예: 100") Long postingId) {
         Long memberId = currentUserProvider.currentMemberId();
         log.info("[Tool 호출] getMyApplicationStatus(postingId={}) - memberId={}", postingId, memberId);
+        if (!currentUserProvider.is(Role.SEEKER)) {
+            log.info("[Tool 거절] getMyApplicationStatus - 구직자 아님, memberId={}", memberId);
+            return "지원 조회는 구직자만 사용할 수 있습니다.";
+        }
 
         if (postingId == null) {
             return "공고 ID가 비어 있습니다.";
@@ -87,8 +97,6 @@ public class ResumeTools {
                 .orElse("공고 %d번은 본인의 지원 내역에서 찾을 수 없습니다.".formatted(postingId));
     }
 
-
-
     @Tool(description = "본인이 지원한 채용공고의 경쟁 현황을 익명 통계로 분석한다. " +
             "다른 지원자 수, 평균 경력, 지원자들이 많이 보유한 기술과 비율, 본인에게 부족한 기술을 반환한다. " +
             "개별 지원자의 이름이나 이력서 원문은 제공하지 않는다.")
@@ -96,6 +104,10 @@ public class ResumeTools {
             @ToolParam(description = "분석할 채용공고 ID. 예: 100") Long postingId) {
         Long memberId = currentUserProvider.currentMemberId();
         log.info("[Tool 호출] analyzeCompetition(postingId={}) - memberId={}", postingId, memberId);
+        if (!currentUserProvider.is(Role.SEEKER)) {
+            log.info("[Tool 거절] analyzeCompetition - 구직자 아님, memberId={}", memberId);
+            return CompetitionReport.unavailable("경쟁 분석은 구직자만 사용할 수 있습니다.");
+        }
 
         if (postingId == null) {
             return CompetitionReport.unavailable("공고 ID가 비어 있습니다.");
