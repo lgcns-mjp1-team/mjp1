@@ -23,13 +23,14 @@ import {
   SidebarMenuSubItem,
   useSidebar
 } from '@/components/ui/sidebar';
-import { navGroups } from '@/config/nav-config';
+import { seekerNavGroups, recruiterNavGroups } from '@/config/nav-config';
 import { useFilteredNavGroups } from '@/hooks/use-nav';
 import { cn } from '@/lib/utils';
 import type { NavGroup, NavItem } from '@/types';
 import Link from 'next/link';
 import { usePathname, useRouter } from 'next/navigation';
 import { Icons } from '@/components/icons';
+import { useMeStore } from '@/stores/me';
 
 // Nav styling lives here so ui/sidebar.tsx stays identical to upstream.
 // Active = soft pill + medium weight + primary-coloured icon. Hover is the same pill at 30%,
@@ -47,7 +48,9 @@ const railPadding = 'group-data-[collapsible=icon]:px-1';
 
 export default function AppSidebar() {
   const pathname = usePathname();
-  const filteredGroups = useFilteredNavGroups(navGroups);
+  const me = useMeStore((s) => s.me);
+  const groups = me?.role === 'RECRUITER' ? recruiterNavGroups : seekerNavGroups;
+  const filteredGroups = useFilteredNavGroups(groups);
   const activeUrl = getActiveUrl(pathname, filteredGroups);
 
   return (
@@ -241,6 +244,7 @@ function NavMainItem({ item, activeUrl }: { item: NavItem; activeUrl?: string })
 
 function NavUser() {
   const router = useRouter();
+  const me = useMeStore((s) => s.me);
   const { isMobile, state } = useSidebar();
   const railMenu = state === 'collapsed' && !isMobile;
 
@@ -257,7 +261,7 @@ function NavUser() {
             }
           >
             <Icons.account />
-            <span className='truncate'>Account</span>
+            <span className='truncate'>{me?.name}</span>
             <Icons.chevronsUpDown className='text-muted-foreground ml-auto size-4' />
           </DropdownMenuTrigger>
           {/* Desktop: opens to the right, bottom edge aligned with the content panel
@@ -275,6 +279,16 @@ function NavUser() {
               <DropdownMenuItem onClick={() => router.push('/dashboard/settings')}>
                 <Icons.settings />
                 Settings
+              </DropdownMenuItem>
+              <DropdownMenuItem
+                onClick={() => {
+                  useMeStore.getState().setMe(null);
+                  localStorage.removeItem('accessToken');
+                  router.push('/login');
+                }}
+              >
+                <Icons.login />
+                로그아웃
               </DropdownMenuItem>
             </DropdownMenuGroup>
           </DropdownMenuContent>
