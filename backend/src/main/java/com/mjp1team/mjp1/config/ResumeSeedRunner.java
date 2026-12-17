@@ -9,6 +9,7 @@ import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.boot.ApplicationArguments;
 import org.springframework.boot.ApplicationRunner;
+import org.springframework.core.annotation.Order;
 import org.springframework.core.io.ClassPathResource;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Component;
@@ -27,6 +28,7 @@ import java.io.InputStream;
 @Slf4j
 @Component
 @RequiredArgsConstructor
+@Order(2)
 public class ResumeSeedRunner implements ApplicationRunner {
 
     // 로컬 테스트용 공통 비밀번호 (실제 서비스용 아님)

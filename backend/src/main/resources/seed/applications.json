@@ -1,0 +1,52 @@
+{
+  "items": [
+    {"seeker": "seeker01@test.com", "companyName": "가나다소프트", "title": "풀스택 웹 개발자 (신입)", "status": "APPLIED"},
+    {"seeker": "seeker02@test.com", "companyName": "가나다소프트", "title": "풀스택 웹 개발자 (신입)", "status": "PASSED"},
+    {"seeker": "seeker05@test.com", "companyName": "가나다소프트", "title": "풀스택 웹 개발자 (신입)", "status": "APPLIED"},
+    {"seeker": "seeker16@test.com", "companyName": "가나다소프트", "title": "풀스택 웹 개발자 (신입)", "status": "APPLIED"},
+    {"seeker": "seeker22@test.com", "companyName": "가나다소프트", "title": "풀스택 웹 개발자 (신입)", "status": "REJECTED"},
+    {"seeker": "seeker28@test.com", "companyName": "가나다소프트", "title": "풀스택 웹 개발자 (신입)", "status": "APPLIED"},
+    {"seeker": "seeker20@test.com", "companyName": "가나다소프트", "title": "풀스택 웹 개발자 (신입)", "status": "APPLIED"},
+    {"seeker": "seeker06@test.com", "companyName": "가나다소프트", "title": "풀스택 웹 개발자 (신입)", "status": "PASSED"},
+
+    {"seeker": "seeker03@test.com", "companyName": "가나다소프트", "title": "Kotlin 서버 개발자 (경력 1년 이상)", "status": "APPLIED"},
+    {"seeker": "seeker27@test.com", "companyName": "가나다소프트", "title": "Kotlin 서버 개발자 (경력 1년 이상)", "status": "PASSED"},
+    {"seeker": "seeker12@test.com", "companyName": "가나다소프트", "title": "Kotlin 서버 개발자 (경력 1년 이상)", "status": "APPLIED"},
+
+    {"seeker": "seeker01@test.com", "companyName": "가나다소프트", "title": "Node.js 백엔드 개발자 (신입)", "status": "APPLIED"},
+    {"seeker": "seeker16@test.com", "companyName": "가나다소프트", "title": "Node.js 백엔드 개발자 (신입)", "status": "APPLIED"},
+    {"seeker": "seeker22@test.com", "companyName": "가나다소프트", "title": "Node.js 백엔드 개발자 (신입)", "status": "REJECTED"},
+
+    {"seeker": "seeker02@test.com", "companyName": "숲헬스케어", "title": "React 프론트엔드 개발자 (신입)", "status": "APPLIED"},
+    {"seeker": "seeker28@test.com", "companyName": "숲헬스케어", "title": "React 프론트엔드 개발자 (신입)", "status": "APPLIED"},
+    {"seeker": "seeker15@test.com", "companyName": "숲헬스케어", "title": "React 프론트엔드 개발자 (신입)", "status": "PASSED"},
+    {"seeker": "seeker06@test.com", "companyName": "숲헬스케어", "title": "React 프론트엔드 개발자 (신입)", "status": "APPLIED"},
+    {"seeker": "seeker13@test.com", "companyName": "숲헬스케어", "title": "React 프론트엔드 개발자 (신입)", "status": "REJECTED"},
+
+    {"seeker": "seeker05@test.com", "companyName": "파하AI", "title": "AI 서비스 개발자 (LLM) (신입)", "status": "PASSED"},
+    {"seeker": "seeker26@test.com", "companyName": "파하AI", "title": "AI 서비스 개발자 (LLM) (신입)", "status": "APPLIED"},
+    {"seeker": "seeker17@test.com", "companyName": "파하AI", "title": "AI 서비스 개발자 (LLM) (신입)", "status": "APPLIED"},
+    {"seeker": "seeker01@test.com", "companyName": "파하AI", "title": "AI 서비스 개발자 (LLM) (신입)", "status": "APPLIED"},
+    {"seeker": "seeker16@test.com", "companyName": "파하AI", "title": "AI 서비스 개발자 (LLM) (신입)", "status": "REJECTED"},
+
+    {"seeker": "seeker05@test.com", "companyName": "사아자랩스", "title": "AI 서비스 개발자 (LLM) (신입)", "status": "APPLIED"},
+    {"seeker": "seeker17@test.com", "companyName": "사아자랩스", "title": "AI 서비스 개발자 (LLM) (신입)", "status": "APPLIED"},
+
+    {"seeker": "seeker04@test.com", "companyName": "하늘클라우드", "title": "데이터 분석가 (신입)", "status": "PASSED"},
+    {"seeker": "seeker24@test.com", "companyName": "하늘클라우드", "title": "데이터 분석가 (신입)", "status": "APPLIED"},
+    {"seeker": "seeker13@test.com", "companyName": "하늘클라우드", "title": "데이터 분석가 (신입)", "status": "APPLIED"},
+    {"seeker": "seeker11@test.com", "companyName": "하늘클라우드", "title": "데이터 분석가 (신입)", "status": "REJECTED"},
+
+    {"seeker": "seeker11@test.com", "companyName": "차카타데이터", "title": "데이터 엔지니어 (신입)", "status": "APPLIED"},
+    {"seeker": "seeker04@test.com", "companyName": "차카타데이터", "title": "데이터 엔지니어 (신입)", "status": "APPLIED"},
+
+    {"seeker": "seeker03@test.com", "companyName": "바다커머스", "title": "Node.js 백엔드 개발자 (경력 3년 이상)", "status": "APPLIED"},
+    {"seeker": "seeker06@test.com", "companyName": "바다커머스", "title": "Node.js 백엔드 개발자 (경력 3년 이상)", "status": "APPLIED"},
+
+    {"seeker": "seeker12@test.com", "companyName": "사아자랩스", "title": "Spring Boot 백엔드 개발자 (경력 5년 이상)", "status": "PASSED"},
+    {"seeker": "seeker27@test.com", "companyName": "사아자랩스", "title": "Spring Boot 백엔드 개발자 (경력 5년 이상)", "status": "APPLIED"},
+
+    {"seeker": "seeker15@test.com", "companyName": "라마바테크", "title": "React 프론트엔드 개발자 (경력 5년 이상)", "status": "APPLIED"},
+    {"seeker": "seeker08@test.com", "companyName": "차카타데이터", "title": "DevOps 엔지니어 (경력 2년 이상)", "status": "APPLIED"}
+  ]
+}

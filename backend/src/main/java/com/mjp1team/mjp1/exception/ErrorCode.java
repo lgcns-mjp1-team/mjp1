@@ -36,7 +36,9 @@ public enum ErrorCode {
     APPLICATION_ALREADY_EXISTS(HttpStatus.CONFLICT, "이미 지원한 공고입니다."),
     APPLICATION_POSTING_CLOSED(HttpStatus.CONFLICT, "마감된 공고에는 지원할 수 없습니다."),
     APPLICATION_RESUME_REQUIRED(HttpStatus.BAD_REQUEST, "이력서를 먼저 등록해 주세요."),
-    APPLICATION_CANNOT_CANCEL(HttpStatus.CONFLICT, "결과가 나온 지원은 취소할 수 없습니다.");
+    APPLICATION_CANNOT_CANCEL(HttpStatus.CONFLICT, "결과가 나온 지원은 취소할 수 없습니다."),
+    APPLICATION_ALREADY_DECIDED(HttpStatus.CONFLICT, "이미 결과가 나온 지원입니다."),
+    APPLICATION_STATUS_INVALID(HttpStatus.BAD_REQUEST, "서류합격 또는 불합격으로만 변경할 수 있습니다.");
 
     private final HttpStatus status;
     private final String message;
