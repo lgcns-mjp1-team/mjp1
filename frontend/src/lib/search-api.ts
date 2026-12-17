@@ -55,6 +55,17 @@ export interface ResumeSearchParams {
 
 const API_BASE_URL = process.env.NEXT_PUBLIC_API_URL ?? 'http://localhost:8080';
 
+function getStoredAccessToken(): string | null {
+  if (typeof window === 'undefined') {
+    return null;
+  }
+  const token = window.localStorage.getItem('accessToken');
+  if (!token || token === 'undefined' || token === 'null') {
+    return null;
+  }
+  return token;
+}
+
 function buildQuery(params: Record<string, string | number | undefined>): string {
   const sp = new URLSearchParams();
   Object.entries(params).forEach(([key, value]) => {
@@ -67,9 +78,13 @@ function buildQuery(params: Record<string, string | number | undefined>): string
 }
 
 async function requestSearch<T>(path: string, token?: string): Promise<PageResponse<T>> {
-  const headers: HeadersInit = { 'Content-Type': 'application/json' };
-  if (token) {
-    headers.Authorization = `Bearer ${token}`;
+  const headers: Record<string, string> = {
+    'Content-Type': 'application/json'
+  };
+
+  const resolvedToken = token ?? getStoredAccessToken();
+  if (resolvedToken) {
+    headers.Authorization = `Bearer ${resolvedToken}`;
   }
 
   const res = await fetch(`${API_BASE_URL}${path}`, {
