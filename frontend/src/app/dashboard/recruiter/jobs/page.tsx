@@ -4,6 +4,7 @@ import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { Button, buttonVariants } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
+import { Tabs, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import {
   Table,
   TableBody,
@@ -38,8 +39,16 @@ type PageResponse<T> = {
 };
 
 const PAGE_SIZE = 10;
+// 탭: 전체 / 모집 중 / 마감 (백엔드 status 값과 같은 이름)
+type Filter = 'ALL' | 'OPEN' | 'CLOSED';
+const EMPTY_MESSAGE: Record<Filter, string> = {
+  ALL: '아직 등록한 공고가 없어요.',
+  OPEN: '모집 중인 공고가 없어요.',
+  CLOSED: '마감된 공고가 없어요.'
+};
 
 export default function MyJobPostingsPage() {
+  const [filter, setFilter] = useState<Filter>('ALL'); // 지금 선택한 탭
   const [page, setPage] = useState(0); // 지금 보고 있는 페이지 (0부터)
   const [data, setData] = useState<PageResponse<JobPosting> | null>(null);
   const [loading, setLoading] = useState(true);
@@ -50,7 +59,9 @@ export default function MyJobPostingsPage() {
     setLoading(true);
     setError('');
     try {
-      const result = await api(`/api/job-postings/me?page=${pageNumber}&size=${PAGE_SIZE}`);
+      const result = await api(
+        `/api/job-postings/me?status=${filter}&page=${pageNumber}&size=${PAGE_SIZE}`
+      );
       setData(result);
     } catch (err) {
       setError(err instanceof Error ? err.message : '목록을 불러오지 못했어요');
@@ -62,7 +73,13 @@ export default function MyJobPostingsPage() {
   // 처음 열릴 때 + 페이지가 바뀔 때마다 다시 불러온다
   useEffect(() => {
     loadPostings(page);
-  }, [page]);
+  }, [filter, page]);
+
+  // 탭을 바꾸면 1페이지부터 다시 본다
+  function handleFilterChange(value: Filter) {
+    setFilter(value);
+    setPage(0);
+  }
 
   // [마감] 버튼
   async function handleClose(posting: JobPosting) {
@@ -96,15 +113,26 @@ export default function MyJobPostingsPage() {
         </Link>
       </div>
 
+      {/* 탭: 전체 / 모집 중 / 마감 */}
+      <Tabs
+        value={filter}
+        onValueChange={(value) => handleFilterChange(value as Filter)}
+        className='mb-4'
+      >
+        <TabsList>
+          <TabsTrigger value='ALL'>전체</TabsTrigger>
+          <TabsTrigger value='OPEN'>모집 중</TabsTrigger>
+          <TabsTrigger value='CLOSED'>마감</TabsTrigger>
+        </TabsList>
+      </Tabs>
+
       {/* 불러오는 중 / 오류 / 비어 있음 */}
       {loading && <p className='py-10 text-center text-sm text-muted-foreground'>불러오는 중...</p>}
       {error && (
         <p className='rounded-lg bg-destructive/10 px-3 py-2 text-sm text-destructive'>{error}</p>
       )}
       {!loading && !error && data?.content.length === 0 && (
-        <p className='py-10 text-center text-sm text-muted-foreground'>
-          아직 등록한 공고가 없어요.
-        </p>
+        <p className='py-10 text-center text-sm text-muted-foreground'>{EMPTY_MESSAGE[filter]}</p>
       )}
 
       {/* 목록 표 (템플릿 Table) */}
