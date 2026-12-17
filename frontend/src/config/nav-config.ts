@@ -52,20 +52,6 @@ export const seekerNavGroups: NavGroup[] = [
         items: []
       },
       {
-        title: '공고 목록',
-        url: '/dashboard/jobs',
-        icon: 'product',
-        isActive: false,
-        items: []
-      },
-      {
-        title: '내 지원 내역',
-        url: '/dashboard/applications',
-        icon: 'teams',
-        isActive: false,
-        items: []
-      },
-      {
         title: '챗봇',
         url: '/dashboard/chat',
         icon: 'chat',
