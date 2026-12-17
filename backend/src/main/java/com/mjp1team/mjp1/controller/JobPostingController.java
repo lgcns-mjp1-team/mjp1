@@ -38,13 +38,14 @@ public class JobPostingController {
                 .body(ApiResponse.ok(jobPostingService.createJobPosting(memberId, request), "채용공고가 등록되었습니다."));
     }
 
-    // 내 공고 목록 → 200 OK
+    // 내 공고 목록 → 200 OK (status: ALL / OPEN / CLOSED, 기본값 ALL)
     @GetMapping("/me")
     @PreAuthorize("hasRole('RECRUITER')")
     public ResponseEntity<ApiResponse<PageResponse<JobPostingDTO.Response>>> getMyJobPostings(
             @AuthenticationPrincipal Long memberId,
+            @RequestParam(defaultValue = "ALL") String status,
             @PageableDefault(size = 10, sort = "createdAt", direction = Sort.Direction.DESC) Pageable pageable) {
-        return ResponseEntity.ok(ApiResponse.ok(jobPostingService.getMyJobPostings(memberId, pageable)));
+        return ResponseEntity.ok(ApiResponse.ok(jobPostingService.getMyJobPostings(memberId, status, pageable)));
     }
 
     // 상세 조회 → 200 OK (없으면 404)

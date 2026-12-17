@@ -15,6 +15,8 @@ import org.springframework.data.domain.Page;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import java.time.LocalDate;
+
 /**
  * 채용공고 비즈니스 로직
  * - memberId 는 로그인 토큰에서 꺼낸 값 (사용자가 직접 보낸 값을 믿지 않기 위해)
@@ -56,10 +58,17 @@ public class JobPostingService {
     }
 
     // 내 공고 목록 (로그인한 채용담당자가 올린 공고만, 페이징)
-    public PageResponse<JobPostingDTO.Response> getMyJobPostings(Long memberId, Pageable pageable) {
-        Page<JobPostingDTO.Response> page = jobPostingRepository.findByRecruiterId(memberId, pageable)
-                .map(JobPostingDTO.Response::from);   // 엔티티 → 응답 DTO 로 하나씩 변환
-        return PageResponse.from(page);
+    // status: ALL(전체) / OPEN(모집 중) / CLOSED(마감 + 기간 만료)
+    public PageResponse<JobPostingDTO.Response> getMyJobPostings(Long memberId, String status, Pageable pageable) {
+        LocalDate today = LocalDate.now();
+        Page<JobPosting> postings = switch (status) {
+            case "OPEN" -> jobPostingRepository.findByRecruiterIdAndStatusAndDeadlineGreaterThanEqual(
+                    memberId, PostingStatus.OPEN, today, pageable);
+            case "CLOSED" -> jobPostingRepository.findClosedByRecruiterId(
+                    memberId, PostingStatus.CLOSED, today, pageable);
+            default -> jobPostingRepository.findByRecruiterId(memberId, pageable);   // ALL
+        };
+        return PageResponse.from(postings.map(JobPostingDTO.Response::from));   // 엔티티 → 응답 DTO 로 변환
     }
 
     // 수정: 작성자 본인만, 마감된 공고는 수정 불가
