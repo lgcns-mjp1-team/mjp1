@@ -38,7 +38,10 @@ public enum ErrorCode {
     APPLICATION_RESUME_REQUIRED(HttpStatus.BAD_REQUEST, "이력서를 먼저 등록해 주세요."),
     APPLICATION_CANNOT_CANCEL(HttpStatus.CONFLICT, "결과가 나온 지원은 취소할 수 없습니다."),
     APPLICATION_ALREADY_DECIDED(HttpStatus.CONFLICT, "이미 결과가 나온 지원입니다."),
-    APPLICATION_STATUS_INVALID(HttpStatus.BAD_REQUEST, "서류합격 또는 불합격으로만 변경할 수 있습니다.");
+    APPLICATION_STATUS_INVALID(HttpStatus.BAD_REQUEST, "서류합격 또는 불합격으로만 변경할 수 있습니다."),
+
+    // AI
+    AI_CALL_FAILED(HttpStatus.BAD_GATEWAY, "AI 응답을 받지 못했습니다. 잠시 후 다시 시도해 주세요.");
 
     private final HttpStatus status;
     private final String message;

@@ -1,0 +1,30 @@
+package com.mjp1team.mjp1.config;
+
+import com.mjp1team.mjp1.ai.rag.JobDocumentService;
+import lombok.RequiredArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
+import org.springframework.boot.ApplicationArguments;
+import org.springframework.boot.ApplicationRunner;
+import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
+import org.springframework.core.annotation.Order;
+import org.springframework.stereotype.Component;
+
+@Slf4j
+@Component
+@Order(4)
+@RequiredArgsConstructor
+@ConditionalOnProperty(name = "rag.ingest-on-startup", havingValue = "true", matchIfMissing = true)
+public class JobVectorIngestRunner implements ApplicationRunner {
+
+    private final JobDocumentService jobDocumentService;
+
+    @Override
+    public void run(ApplicationArguments args) {
+        try {
+            int chunks = jobDocumentService.ingestJobPostings();
+            log.info("채용공고 벡터 적재 완료: {}개 청크", chunks);
+        } catch (Exception e) {
+            log.warn("채용공고 벡터 적재 실패 - 공고 검색 결과가 비어 있을 수 있습니다", e);
+        }
+    }
+}

@@ -79,6 +79,8 @@ public class ResumeTools {
             "전체 지원자 수(본인 포함), 본인 지원 여부, 본인을 제외한 다른 지원자 수, " +
             "다른 지원자들의 평균 경력, 많이 보유한 기술과 비율, 본인에게 부족한 기술을 반환한다. " +
             "통계는 본인을 제외한 다른 지원자 기준이므로, 답할 때 전체 지원자 수와 통계 기준 인원을 구분해서 말한다. " +
+            "message 가 있으면 평균 경력·보유 기술·부족한 기술은 말하지 말고 message 내용을 전하되, " +
+            "전체 지원자 수와 본인 지원 여부는 함께 알려 준다. " +
             "개별 지원자의 이름이나 이력서 원문은 제공하지 않는다.")
     public CompetitionReport analyzeCompetition(
             @ToolParam(description = "분석할 채용공고 ID. 예: 100") Long postingId) {
@@ -100,9 +102,11 @@ public class ResumeTools {
                 .filter(p -> !p.memberId().equals(memberId))
                 .toList();
 
-        // 인원이 적으면 특정인 추정 위험 → 통계 제공 안 함
+        // 인원이 적으면 특정인 추정 위험 → 통계만 빼고, 인원 수·본인 지원 여부는 실제 값으로 알려준다
+        // (unavailable() 기본값 0/false 를 넘기면 LLM이 "지원자 0명, 지원 안 함"으로 잘못 답한다)
         if (others.size() < MIN_OTHER_APPLICANTS) {
-            return CompetitionReport.unavailable(
+            return new CompetitionReport(postingId, applicants.size(), appliedByMe, others.size(),
+                    0, List.of(), List.of(),
                     "다른 지원자가 %d명 미만이라 통계를 제공하지 않습니다.".formatted(MIN_OTHER_APPLICANTS));
         }
 

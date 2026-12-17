@@ -2,7 +2,9 @@ package com.mjp1team.mjp1.ai.controller;
 
 import com.mjp1team.mjp1.ai.rag.JobRagService;
 import com.mjp1team.mjp1.ai.rag.dto.JobRecommendationResponse;
+import com.mjp1team.mjp1.dto.ApiResponse;
 import com.mjp1team.mjp1.security.SecurityUtil;
+import org.springframework.http.ResponseEntity;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
@@ -23,10 +25,10 @@ public class JobRagController {
     // 구직자 전용 이력서 기반 맞춤형 채용공고 추천
     @PreAuthorize("hasRole('SEEKER')")
     @GetMapping("/recommend")
-    public List<JobRecommendationResponse> recommend() {
+    public ResponseEntity<ApiResponse<List<JobRecommendationResponse>>> recommend() {
 
         Long memberId = SecurityUtil.getCurrentMemberId();
 
-        return jobRagService.recommend(memberId);
+        return ResponseEntity.ok(ApiResponse.ok(jobRagService.recommend(memberId)));
     }
 }

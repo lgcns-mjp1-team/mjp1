@@ -1,5 +1,6 @@
 package com.mjp1team.mjp1.exception;
 
+import com.openai.errors.OpenAIException;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.http.ResponseEntity;
 import org.springframework.http.converter.HttpMessageNotReadableException;
@@ -46,6 +47,13 @@ public class GlobalExceptionHandler {
     @ExceptionHandler(NoResourceFoundException.class)
     public ResponseEntity<ErrorResponse> handleNoResource(NoResourceFoundException e) {
         return ResponseEntity.status(ErrorCode.NOT_FOUND.getStatus()).body(ErrorResponse.of(ErrorCode.NOT_FOUND));
+    }
+
+    // LLM(OpenAI) 호출 실패 → 502 (키 오류, 사용량 한도, 타임아웃 등). 원인은 로그에만 남긴다
+    @ExceptionHandler(OpenAIException.class)
+    public ResponseEntity<ErrorResponse> handleAiCall(OpenAIException e) {
+        log.error("AI call failed", e);
+        return ResponseEntity.status(ErrorCode.AI_CALL_FAILED.getStatus()).body(ErrorResponse.of(ErrorCode.AI_CALL_FAILED));
     }
 
     // 그 외 전부 → 500. 스택트레이스는 로그에만, 응답엔 노출 금지
