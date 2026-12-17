@@ -1,38 +1,88 @@
 'use client';
 
 import Link from 'next/link';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
+import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
-import { applyToJobPosting, ApplicationApiError } from '@/lib/application-api';
+import {
+  applyToJobPosting,
+  ApplicationApiError,
+  getMyApplications,
+  type Application
+} from '@/lib/application-api';
+
+// 내 지원 내역에서 이 공고에 지원한 기록을 찾는다 (없으면 null)
+async function findMyApplication(jobPostingId: number) {
+  const list = await getMyApplications();
+  return list.find((a) => a.jobPostingId === jobPostingId) ?? null;
+}
 
 // 공고 상세 화면에 넣는 "지원하기" 버튼
 // 사용 예) <ApplyButton jobPostingId={posting.id} />
+// 이미 지원한 공고면 버튼 대신 지원 상태와 "지원 내역 보기" 링크를 보여 준다
 export function ApplyButton({ jobPostingId }: { jobPostingId: number }) {
-  const [state, setState] = useState<'idle' | 'loading' | 'done'>('idle');
+  const [state, setState] = useState<'checking' | 'idle' | 'loading'>('checking');
+  const [applied, setApplied] = useState<Application | null>(null);
   const [error, setError] = useState('');
   const [needResume, setNeedResume] = useState(false);
+
+  // 화면이 열릴 때 이미 지원했는지 확인
+  useEffect(() => {
+    let ignore = false;
+    findMyApplication(jobPostingId)
+      .then((found) => {
+        if (!ignore) setApplied(found);
+      })
+      .catch(() => {
+        // 확인에 실패해도 버튼은 보여 준다 (지원할 때 서버가 중복을 막음)
+      })
+      .finally(() => {
+        if (!ignore) setState('idle');
+      });
+    return () => {
+      ignore = true;
+    };
+  }, [jobPostingId]);
 
   async function handleApply() {
     if (!confirm('지금 등록된 이력서로 지원할까요?')) return;
     setState('loading');
     setError('');
+    setNeedResume(false);
     try {
       await applyToJobPosting(jobPostingId);
-      setState('done');
+      setApplied(await findMyApplication(jobPostingId));
     } catch (e) {
-      setState('idle');
-      setError(e instanceof Error ? e.message : '지원하지 못했습니다');
-      // 이력서가 없어서 실패하면 이력서 작성 링크를 보여 준다
-      setNeedResume(e instanceof ApplicationApiError && e.status === 400);
+      // 409 = 이미 지원한 공고 → 지원 상태를 다시 불러와 보여 준다
+      const found =
+        e instanceof ApplicationApiError && e.status === 409
+          ? await findMyApplication(jobPostingId).catch(() => null)
+          : null;
+      if (found) {
+        setApplied(found);
+      } else {
+        setError(e instanceof Error ? e.message : '지원하지 못했습니다');
+        // 이력서가 없어서 실패하면 이력서 작성 링크를 보여 준다
+        setNeedResume(e instanceof ApplicationApiError && e.status === 400);
+      }
     }
+    setState('idle');
   }
 
-  if (state === 'done') {
+  if (state === 'checking') {
+    return (
+      <Button variant='outline' disabled>
+        확인 중...
+      </Button>
+    );
+  }
+
+  if (applied) {
     return (
       <div className='flex items-center gap-3 text-sm'>
-        <span className='font-medium text-primary'>지원이 완료되었습니다.</span>
-        <Link href='/dashboard/applications' className='underline'>
-          내 지원 현황 보기
+        <Badge variant='secondary'>{applied.statusLabel}</Badge>
+        <Link href={`/dashboard/applications/${applied.applicationId}`} className='underline'>
+          지원 내역 보기
         </Link>
       </div>
     );

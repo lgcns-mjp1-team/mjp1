@@ -45,23 +45,9 @@ export const seekerNavGroups: NavGroup[] = [
         items: []
       },
       {
-        title: '내 이력서',
-        url: '/dashboard/resume',
-        icon: 'forms',
-        isActive: false,
-        items: []
-      },
-      {
-        title: '공고 목록',
-        url: '/dashboard/jobs',
-        icon: 'product',
-        isActive: false,
-        items: []
-      },
-      {
-        title: '내 지원 내역',
-        url: '/dashboard/applications',
-        icon: 'teams',
+        title: '마이페이지',
+        url: '/dashboard/mypage',
+        icon: 'user',
         isActive: false,
         items: []
       },
