@@ -2,6 +2,7 @@ package com.mjp1team.mjp1.tool;
 
 import com.mjp1team.mjp1.ai.tool.CurrentUserProvider;
 import com.mjp1team.mjp1.ai.tool.ResumeTools;
+import com.mjp1team.mjp1.ai.tool.dto.CertificateStat;
 import com.mjp1team.mjp1.ai.tool.dto.CompetitionReport;
 import com.mjp1team.mjp1.ai.tool.dto.MyApplications;
 import com.mjp1team.mjp1.ai.tool.dto.MyResumeSummary;
@@ -10,6 +11,7 @@ import com.mjp1team.mjp1.ai.tool.dto.SkillStat;
 import com.mjp1team.mjp1.entity.Application;
 import com.mjp1team.mjp1.entity.ApplicationStatus;
 import com.mjp1team.mjp1.entity.CareerType;
+import com.mjp1team.mjp1.entity.Certificate;
 import com.mjp1team.mjp1.entity.JobPosting;
 import com.mjp1team.mjp1.entity.Member;
 import com.mjp1team.mjp1.entity.Resume;
@@ -26,6 +28,7 @@ import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
 import org.mockito.junit.jupiter.MockitoSettings;
 import org.mockito.quality.Strictness;
+import org.springframework.ai.tool.execution.DefaultToolCallResultConverter;
 
 import java.util.List;
 import java.util.Optional;
@@ -79,6 +82,14 @@ class ResumeToolsTest {
         return resume;
     }
 
+    private static void certificates(Application application, String... names) {
+        List<Certificate> list = java.util.Arrays.stream(names)
+                .map(n -> new Certificate(n, null, null, null))
+                .toList();
+        Resume resume = application.getResume();
+        when(resume.getCertificates()).thenReturn(list);
+    }
+
     private static Application applicant(Long memberId, int careerYears, String skills) {
         Application application = mock(Application.class);
         Resume resume = resume(memberId, careerYears, skills);
@@ -118,10 +129,17 @@ class ResumeToolsTest {
             assertThat(report.totalApplicantCount()).isEqualTo(3);
             assertThat(report.appliedByMe()).isTrue();
             assertThat(report.otherApplicantCount()).isEqualTo(2);
-            assertThat(report.avgCareerYears()).isZero();
-            assertThat(report.topSkills()).isEmpty();
-            assertThat(report.mySkillMissing()).isEmpty();
+            assertThat(report.avgCareerYears()).isNull();
+            assertThat(report.topSkills()).isNull();
+            assertThat(report.mySkillMissing()).isNull();
+            assertThat(report.topCertificates()).isNull();
+            assertThat(report.myCertificateMissing()).isNull();
             assertThat(report.message()).contains("3명 미만");
+
+            // LLM 에 넘어가는 JSON 에는 통계 필드가 아예 없어야 한다 (0·빈 목록을 사실처럼 말하지 않게)
+            String json = new DefaultToolCallResultConverter().convert(report, CompetitionReport.class);
+            assertThat(json).contains("\"totalApplicantCount\":3", "\"appliedByMe\":true")
+                    .doesNotContain("avgCareerYears", "topSkills", "mySkillMissing", "topCertificates", "myCertificateMissing");
         }
 
         @Test
@@ -161,6 +179,28 @@ class ResumeToolsTest {
             assertThat(report.topSkills()).contains(new SkillStat("Spring", 67), new SkillStat("Docker", 33));
             assertThat(report.topSkills()).extracting(SkillStat::skill).doesNotContain("Python");
             assertThat(report.mySkillMissing()).containsExactlyInAnyOrder("Spring", "Docker");
+        }
+
+        @Test
+        @DisplayName("자격증도 본인을 뺀 보유 비율과 본인에게 없는 자격증을 준다 (한 사람 중복은 1번만)")
+        void enoughApplicants_returnsCertificateStats() {
+            Application me = applicant(ME, 0, "Java");
+            Application a2 = applicant(2L, 1, "Java");
+            Application a3 = applicant(3L, 2, "Java");
+            Application a4 = applicant(4L, 3, "Java");
+            certificates(me, "SQLD");
+            certificates(a2, "정보처리기사", "SQLD", "SQLD");
+            certificates(a3, "정보처리기사");
+            certificates(a4, "정보처리기사", "TOEIC");
+            when(applicationRepository.findApplicantsWithResume(POSTING_ID)).thenReturn(List.of(me, a2, a3, a4));
+            Resume mine = me.getResume();
+            when(resumeRepository.findByMemberId(ME)).thenReturn(Optional.of(mine));
+
+            CompetitionReport report = resumeTools.analyzeCompetition(POSTING_ID);
+
+            assertThat(report.topCertificates()).first().isEqualTo(new CertificateStat("정보처리기사", 100));
+            assertThat(report.topCertificates()).contains(new CertificateStat("SQLD", 33), new CertificateStat("TOEIC", 33));
+            assertThat(report.myCertificateMissing()).containsExactlyInAnyOrder("정보처리기사", "TOEIC");
         }
 
         @Test
