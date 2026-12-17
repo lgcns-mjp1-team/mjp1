@@ -1,6 +1,8 @@
 package com.mjp1team.mjp1.repository;
 
 import com.mjp1team.mjp1.entity.Application;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
@@ -30,4 +32,10 @@ public interface ApplicationRepository extends JpaRepository<Application, Long> 
     // 공고별 지원자 + 이력서 (챗봇 경쟁 분석용 익명 통계)
     @Query("SELECT a FROM Application a JOIN FETCH a.resume WHERE a.jobPosting.id = :postingId")
     List<Application> findApplicantsWithResume(@Param("postingId") Long postingId);
+
+    // 채용담당자가 지원서 목록 확인하는 쿼리
+    @Query(value = "select a from Application a join fetch a.resume r join fetch r.member "
+            + "where a.jobPosting.id = :postingId",
+            countQuery = "select count(a) from Application a where a.jobPosting.id = :postingId")
+    Page<Application> findApplicants(@Param("postingId") Long postingId, Pageable pageable);
 }
