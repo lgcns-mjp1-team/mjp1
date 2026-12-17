@@ -11,7 +11,5 @@ public record JobRecommendationResponse(
         Integer minCareerYears,
         String location,
         LocalDate deadline,
-        Double similarityScore,
         String recommendationReason
-) {
-}
+) {}
