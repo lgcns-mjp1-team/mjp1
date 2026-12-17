@@ -48,7 +48,10 @@ export default function MyApplicationsPage() {
 
   return (
     <main className='mx-auto w-full max-w-3xl px-4 py-10'>
-      <h1 className='text-2xl font-semibold'>내 지원 현황</h1>
+      <Link href='/dashboard/mypage' className='text-sm text-muted-foreground hover:underline'>
+        ‹ 마이페이지
+      </Link>
+      <h1 className='mt-2 text-2xl font-semibold'>내 지원 현황</h1>
       <p className='mb-6 text-sm text-muted-foreground'>
         전체 {items.length}건 · 지원완료 {count('APPLIED')} · 서류합격 {count('PASSED')} · 불합격{' '}
         {count('REJECTED')}
