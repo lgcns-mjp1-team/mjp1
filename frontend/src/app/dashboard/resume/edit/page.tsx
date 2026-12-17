@@ -27,7 +27,7 @@ export default function ResumeEditPage() {
   async function handleSubmit(req: ResumeRequest) {
     if (existing) await updateMyResume(req);
     else await createMyResume(req);
-    router.push('/resume');
+    router.push('/dashboard/resume');
   }
 
   return (

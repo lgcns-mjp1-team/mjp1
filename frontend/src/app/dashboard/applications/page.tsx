@@ -73,7 +73,7 @@ export default function MyApplicationsPage() {
                   {!a.postingOpen && <Badge variant='outline'>공고 마감</Badge>}
                 </div>
                 <Link
-                  href={`/applications/${a.applicationId}`}
+                  href={`/dashboard/applications/${a.applicationId}`}
                   className='font-medium hover:underline'
                 >
                   {a.jobTitle}

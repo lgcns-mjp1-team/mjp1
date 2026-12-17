@@ -50,7 +50,7 @@ export default function MyResumePage() {
           <p className='text-sm text-muted-foreground'>
             이력서를 등록하면 AI가 맞는 공고를 추천해 드려요.
           </p>
-          <Link href='/resume/edit' className={buttonVariants({ size: 'lg' })}>
+          <Link href='/dashboard/resume/edit' className={buttonVariants({ size: 'lg' })}>
             이력서 작성하기
           </Link>
         </div>
@@ -165,7 +165,7 @@ export default function MyResumePage() {
       </Block>
 
       <div className='mt-8 flex gap-2'>
-        <Link href='/resume/edit' className={buttonVariants()}>
+        <Link href='/dashboard/resume/edit' className={buttonVariants()}>
           수정하기
         </Link>
         <Button variant='destructive' onClick={handleDelete}>
