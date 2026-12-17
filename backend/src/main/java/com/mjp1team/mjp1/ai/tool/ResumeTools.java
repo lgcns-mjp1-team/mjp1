@@ -2,6 +2,8 @@ package com.mjp1team.mjp1.ai.tool;
 
 import com.mjp1team.mjp1.ai.tool.dto.CompetitionReport;
 import com.mjp1team.mjp1.ai.tool.dto.MyAppliedPosting;
+import com.mjp1team.mjp1.ai.tool.dto.MyApplications;
+import com.mjp1team.mjp1.ai.tool.dto.OwnerNotice;
 import com.mjp1team.mjp1.ai.tool.dto.MyResumeSummary;
 import com.mjp1team.mjp1.ai.tool.dto.SkillStat;
 import com.mjp1team.mjp1.entity.Role;
@@ -42,14 +44,14 @@ public class ResumeTools {
     }
 
     @Tool(description = "현재 로그인한 사용자 본인이 지원한 채용공고 목록과 각 지원 상태를 조회한다.")
-    public List<MyAppliedPosting> getMyApplications() {
+    public MyApplications getMyApplications() {
         Long memberId = currentUserProvider.currentMemberId();
         log.info("[Tool 호출] getMyApplications - memberId={}", memberId);
         if (!currentUserProvider.is(Role.SEEKER)) {
             log.info("[Tool 거절] getMyApplications - 구직자 아님, memberId={}", memberId);
-            return List.of();
+            return MyApplications.denied();
         }
-        return findMyApplied(memberId);
+        return MyApplications.of(findMyApplied(memberId));
     }
 
     @Tool(description = "공고 ID로 본인이 지원한 공고 1건의 지원 상태를 조회한다. 본인이 지원하지 않은 공고는 조회할 수 없다.")
@@ -69,12 +71,14 @@ public class ResumeTools {
         return findMyApplied(memberId).stream()
                 .filter(a -> a.postingId().equals(postingId))
                 .findFirst()
-                .map(a -> "%s %s: %s".formatted(a.company(), a.position(), a.status()))
+                .map(a -> "%s\n%s %s: %s".formatted(OwnerNotice.TEXT, a.company(), a.position(), a.status()))
                 .orElse("공고 %d번은 본인의 지원 내역에서 찾을 수 없습니다.".formatted(postingId));
     }
 
-    @Tool(description = "본인이 지원한 채용공고의 경쟁 현황을 익명 통계로 분석한다. " +
-            "다른 지원자 수, 평균 경력, 지원자들이 많이 보유한 기술과 비율, 본인에게 부족한 기술을 반환한다. " +
+    @Tool(description = "채용공고의 경쟁 현황을 익명 통계로 분석한다. 지원하기 전인 공고도 분석할 수 있다. " +
+            "전체 지원자 수(본인 포함), 본인 지원 여부, 본인을 제외한 다른 지원자 수, " +
+            "다른 지원자들의 평균 경력, 많이 보유한 기술과 비율, 본인에게 부족한 기술을 반환한다. " +
+            "통계는 본인을 제외한 다른 지원자 기준이므로, 답할 때 전체 지원자 수와 통계 기준 인원을 구분해서 말한다. " +
             "개별 지원자의 이름이나 이력서 원문은 제공하지 않는다.")
     public CompetitionReport analyzeCompetition(
             @ToolParam(description = "분석할 채용공고 ID. 예: 100") Long postingId) {
@@ -89,15 +93,10 @@ public class ResumeTools {
             return CompetitionReport.unavailable("공고 ID가 비어 있습니다.");
         }
 
-        // 본인이 지원한 공고인지 검증
-        boolean applied = findMyApplied(memberId).stream()
-                .anyMatch(a -> a.postingId().equals(postingId));
-        if (!applied) {
-            return CompetitionReport.unavailable("본인이 지원한 공고만 분석할 수 있습니다.");
-        }
-
-        // 나를 뺀 지원자
-        List<ApplicantProfile> others = findApplicants(postingId).stream()
+        // 지원 여부와 관계없이 분석 가능. 나를 뺀 지원자 (지원 전이면 전체 지원자)
+        List<ApplicantProfile> applicants = findApplicants(postingId);
+        boolean appliedByMe = applicants.stream().anyMatch(p -> p.memberId().equals(memberId));
+        List<ApplicantProfile> others = applicants.stream()
                 .filter(p -> !p.memberId().equals(memberId))
                 .toList();
 
@@ -130,7 +129,7 @@ public class ResumeTools {
                 .filter(s -> !mySkills.contains(s))
                 .toList();
 
-        return new CompetitionReport(postingId, others.size(),
+        return new CompetitionReport(postingId, applicants.size(), appliedByMe, others.size(),
                 Math.round(avgCareer * 10) / 10.0, topSkills, missing, null);
     }
 
