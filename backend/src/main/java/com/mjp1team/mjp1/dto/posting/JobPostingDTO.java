@@ -47,6 +47,7 @@ public class JobPostingDTO {
     //공고 응답
     public record Response(
             Long id,
+            Long recruiterId,          // 추가: 공고를 올린 채용담당자 id (화면에서 내 공고인지 확인용)
             String companyName,
             String title,
             String jobCategory,
@@ -64,6 +65,7 @@ public class JobPostingDTO {
         public static Response from(JobPosting jobPosting) {
             return new Response(
                     jobPosting.getId(),
+                    jobPosting.getRecruiter().getId(),   // recruiterId
                     jobPosting.getCompanyName(),
                     jobPosting.getTitle(),
                     jobPosting.getJobCategory(),
