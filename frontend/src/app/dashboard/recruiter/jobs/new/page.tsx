@@ -1,7 +1,10 @@
 'use client';
 
 import { useState, type ChangeEvent, type FormEvent } from 'react';
-import { Button } from '@/components/ui/button';
+import Link from 'next/link';
+import { useRouter } from 'next/navigation';
+import { Button, buttonVariants } from '@/components/ui/button';
+import { cn } from '@/lib/utils';
 import { api } from '@/lib/api';
 
 // 입력칸 공통 모양
@@ -19,10 +22,10 @@ const emptyForm = {
 };
 
 export default function NewJobPostingPage() {
+  const router = useRouter(); // 화면 이동용
   const [values, setValues] = useState(emptyForm); // 입력값 8개
   const [submitting, setSubmitting] = useState(false); // 등록 중인지
   const [error, setError] = useState(''); // 실패 메시지
-  const [success, setSuccess] = useState(''); // 성공 메시지
 
   // 칸이 바뀌면 그 칸 값만 바꾼다
   function handleChange(
@@ -36,15 +39,13 @@ export default function NewJobPostingPage() {
   async function handleSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
     setError('');
-    setSuccess('');
     setSubmitting(true);
     try {
-      const created = await api('/api/job-postings', {
+      await api('/api/job-postings', {
         method: 'POST',
         body: JSON.stringify({ ...values, minCareerYears: Number(values.minCareerYears) })
       });
-      setSuccess(`「${created.title}」 공고가 등록되었습니다.`);
-      setValues(emptyForm);
+      router.push('/dashboard/recruiter/jobs'); // 등록되면 내 공고 목록으로 이동
     } catch (err) {
       setError(err instanceof Error ? err.message : '등록에 실패했습니다.');
     } finally {
@@ -54,6 +55,13 @@ export default function NewJobPostingPage() {
 
   return (
     <main className='mx-auto w-full max-w-2xl px-4 py-10'>
+      {/* 내 공고 목록으로 */}
+      <Link
+        href='/dashboard/recruiter/jobs'
+        className={cn(buttonVariants({ variant: 'ghost', size: 'sm' }), 'mb-4 -ml-2')}
+      >
+        ← 내 공고 목록
+      </Link>
       <h1 className='text-2xl font-semibold'>채용공고 등록</h1>
       <p className='mb-8 text-sm text-gray-500'>모집할 포지션의 정보를 입력해 주세요.</p>
 
@@ -189,13 +197,16 @@ export default function NewJobPostingPage() {
 
         {/* 결과 메시지 */}
         {error && <p className='rounded-lg bg-red-50 px-3 py-2 text-sm text-red-600'>{error}</p>}
-        {success && (
-          <p className='rounded-lg bg-green-50 px-3 py-2 text-sm text-green-700'>{success}</p>
-        )}
 
-        <Button type='submit' size='lg' disabled={submitting} className='self-end px-6'>
-          {submitting ? '등록 중...' : '공고 등록'}
-        </Button>
+        {/* 취소(뒤로 가기) / 공고 등록 */}
+        <div className='flex justify-end gap-2'>
+          <Button type='button' variant='outline' size='lg' onClick={() => router.back()}>
+            취소
+          </Button>
+          <Button type='submit' size='lg' disabled={submitting} className='px-6'>
+            {submitting ? '등록 중...' : '공고 등록'}
+          </Button>
+        </div>
       </form>
     </main>
   );
