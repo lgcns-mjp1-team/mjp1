@@ -31,7 +31,7 @@ export function ApplyButton({ jobPostingId }: { jobPostingId: number }) {
     return (
       <div className='flex items-center gap-3 text-sm'>
         <span className='font-medium text-primary'>지원이 완료되었습니다.</span>
-        <Link href='/applications' className='underline'>
+        <Link href='/dashboard/applications' className='underline'>
           내 지원 현황 보기
         </Link>
       </div>
@@ -47,7 +47,7 @@ export function ApplyButton({ jobPostingId }: { jobPostingId: number }) {
         <p className='text-sm text-destructive'>
           {error}{' '}
           {needResume && (
-            <Link href='/resume/edit' className='underline'>
+            <Link href='/dashboard/resume/edit' className='underline'>
               이력서 작성하기
             </Link>
           )}
