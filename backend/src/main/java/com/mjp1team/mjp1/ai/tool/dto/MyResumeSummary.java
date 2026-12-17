@@ -7,6 +7,7 @@ import java.util.Arrays;
 import java.util.List;
 
 public record MyResumeSummary(
+        String notice,
         String title,
         String careerType,
         String desiredJob,
@@ -17,6 +18,7 @@ public record MyResumeSummary(
 {
     public static MyResumeSummary from(Resume resume) {
         return new MyResumeSummary(
+                OwnerNotice.TEXT,
                 resume.getTitle(),
                 resume.getCareerType() == CareerType.NEW ? "신입" : "경력",
                 resume.getDesiredJob(),
@@ -26,12 +28,12 @@ public record MyResumeSummary(
     }
 
     public static MyResumeSummary notFound() {
-        return new MyResumeSummary(null, null,
-                null,0,List.of(),"등록된 이력서가 없습니다.");
+        return new MyResumeSummary(OwnerNotice.TEXT, null, null,
+                null, 0, List.of(), "등록된 이력서가 없습니다.");
     }
 
     public static MyResumeSummary denied(String message) {
-        return new MyResumeSummary(null, null,
+        return new MyResumeSummary(null, null, null,
                 null, 0, List.of(), message);
     }
 
