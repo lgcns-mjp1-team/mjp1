@@ -233,7 +233,7 @@
         "jobCategory": "프론트엔드",
         "requiredSkills": "Vue.js, TypeScript, Pinia",
         "minCareerYears": 2,
-        "location": "기타 지역",
+        "location": "대전",
         "description": "[담당 업무]\n- Vue.js 기반 관리자 화면 개발\n- 공통 컴포넌트 개발 및 유지보수\n\n[자격 요건]\n- Vue.js 사용 경험\n- REST API 연동 경험\n- 관련 경력 2년 이상\n\n[우대 사항]\n- 차트 라이브러리 사용 경험\n- 반응형 웹 개발 경험\n\n[근무 조건]\n- 근무 형태: 정규직\n- 근무 시간: 주 5일, 09:00~18:00",
         "deadline": "2027-03-31"
       },
@@ -284,7 +284,7 @@
         "jobCategory": "AI",
         "requiredSkills": "Python, PyTorch, MLOps",
         "minCareerYears": 3,
-        "location": "기타 지역",
+        "location": "대구",
         "description": "[담당 업무]\n- 추천·분류 모델 개발 및 학습\n- 모델 배포 및 서빙 자동화\n\n[자격 요건]\n- 머신러닝 기초 이론 이해\n- PyTorch 또는 TensorFlow 사용 경험\n- 관련 경력 3년 이상\n\n[우대 사항]\n- MLOps 도구 경험\n- 논문 구현 경험\n\n[근무 조건]\n- 근무 형태: 정규직\n- 근무 시간: 주 5일, 09:00~18:00",
         "deadline": "2027-03-15"
       },
@@ -401,9 +401,9 @@
         "companyName": "숲헬스케어",
         "title": "QA 엔지니어 (경력 3년 이상)",
         "jobCategory": "기타",
-        "requiredSkills": "Selenium, Playwright, Jira",
+        "requiredSkills": "Selenium, Playwright, JIRA",
         "minCareerYears": 3,
-        "location": "기타 지역",
+        "location": "충북",
         "description": "[담당 업무]\n- 웹 서비스 테스트 설계 및 수행\n- 테스트 자동화 스크립트 작성\n\n[자격 요건]\n- 소프트웨어 테스트 기본 지식\n- 꼼꼼한 문서화 능력\n- 관련 경력 3년 이상\n\n[우대 사항]\n- 테스트 자동화 경험\n- API 테스트 도구(Postman) 경험\n\n[근무 조건]\n- 근무 형태: 정규직\n- 근무 시간: 주 5일, 09:00~18:00",
         "deadline": "2027-03-15"
       },
@@ -488,7 +488,7 @@
         "jobCategory": "AI",
         "requiredSkills": "Python, PyTorch, MLOps",
         "minCareerYears": 5,
-        "location": "기타 지역",
+        "location": "울산",
         "description": "[담당 업무]\n- 추천·분류 모델 개발 및 학습\n- 모델 배포 및 서빙 자동화\n\n[자격 요건]\n- 머신러닝 기초 이론 이해\n- PyTorch 또는 TensorFlow 사용 경험\n- 관련 경력 5년 이상\n\n[우대 사항]\n- MLOps 도구 경험\n- 논문 구현 경험\n\n[근무 조건]\n- 근무 형태: 정규직\n- 근무 시간: 주 5일, 09:00~18:00",
         "deadline": "2027-01-31"
       },
@@ -675,7 +675,7 @@
         "jobCategory": "프론트엔드",
         "requiredSkills": "React, TypeScript, Next.js",
         "minCareerYears": 0,
-        "location": "기타 지역",
+        "location": "강원",
         "description": "[담당 업무]\n- React/Next.js 기반 웹 화면 개발\n- 디자인 시스템 컴포넌트 개발\n- 백엔드 API 연동 및 상태 관리\n\n[자격 요건]\n- React와 TypeScript 사용 경험\n- HTML/CSS 기본기\n- 신입 지원 가능\n\n[우대 사항]\n- 웹 접근성·성능 최적화 경험\n- 테스트 도구(Jest, Playwright) 경험\n\n[근무 조건]\n- 근무 형태: 정규직\n- 근무 시간: 주 5일, 09:00~18:00",
         "deadline": "2027-02-14"
       },

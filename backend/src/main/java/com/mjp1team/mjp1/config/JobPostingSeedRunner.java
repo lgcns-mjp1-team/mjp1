@@ -19,6 +19,7 @@ import tools.jackson.databind.JsonNode;
 import tools.jackson.databind.json.JsonMapper;
 
 import java.io.InputStream;
+import java.util.Optional;
 
 /**
  * 초기 데이터: 서버가 켜질 때 샘플 채용담당자 8명 + 채용공고 40개를 넣는다
@@ -51,12 +52,20 @@ public class JobPostingSeedRunner implements ApplicationRunner {
         try (InputStream in = file.getInputStream()) {
             JsonNode items = mapper.readTree(in).get("items");
             int added = 0;
+            int updated = 0;
             for (JsonNode item : items) {
                 Member recruiter = findOrCreateRecruiter(item.get("recruiter"));
                 JobPostingDTO.Request request = mapper.treeToValue(item.get("posting"), JobPostingDTO.Request.class);
 
-                // 이미 넣은 공고면 건너뛴다
-                if (jobPostingRepository.existsByRecruiterIdAndTitle(recruiter.getId(), request.title())) {
+                // 이미 넣은 공고면 새로 넣지 않고, 지역만 seed 파일과 맞춘다 (지역 선택지 변경 반영)
+                Optional<JobPosting> existing =
+                        jobPostingRepository.findByRecruiterIdAndTitle(recruiter.getId(), request.title());
+                if (existing.isPresent()) {
+                    JobPosting saved = existing.get();
+                    if (!saved.getLocation().equals(request.location())) {
+                        saved.changeLocation(request.location());   // @Transactional 안이라 변경 감지로 UPDATE
+                        updated++;
+                    }
                     continue;
                 }
 
@@ -82,6 +91,9 @@ public class JobPostingSeedRunner implements ApplicationRunner {
             }
             if (added > 0) {
                 log.info("샘플 채용담당자·채용공고 {}개를 넣었습니다", added);
+            }
+            if (updated > 0) {
+                log.info("샘플 채용공고 {}개의 근무 지역을 공통 선택지에 맞게 고쳤습니다", updated);
             }
         }
     }

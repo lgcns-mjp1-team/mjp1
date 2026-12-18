@@ -88,6 +88,11 @@ public class JobPosting extends BaseTimeEntity{
         this.deadline = deadline;
     }
 
+    // 샘플 데이터 정리용: 근무 지역만 바꾼다 (지역 선택지가 바뀌었을 때 seed 와 맞추기)
+    public void changeLocation(String location) {
+        this.location = location;
+    }
+
     //공고 마감
     public void close() {
         this.status = PostingStatus.CLOSED;

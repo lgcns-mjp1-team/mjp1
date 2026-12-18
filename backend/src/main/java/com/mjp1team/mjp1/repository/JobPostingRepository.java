@@ -32,4 +32,7 @@ public interface JobPostingRepository extends JpaRepository<JobPosting, Long> {
     boolean existsByRecruiterIdAndTitle(Long recruiterId, String title);
 
     Optional<JobPosting> findByCompanyNameAndTitle(String companyName, String title);
+
+    // 샘플 데이터 정리용: 같은 담당자가 올린 같은 제목의 공고 찾기
+    Optional<JobPosting> findByRecruiterIdAndTitle(Long recruiterId, String title);
 }
