@@ -1,5 +1,8 @@
 'use client';
 
+import ReactMarkdown from 'react-markdown';
+import remarkGfm from 'remark-gfm';
+
 import { useEffect, useRef, useState } from 'react';
 import type { ReactElement } from 'react';
 import { useMutation } from '@tanstack/react-query';
@@ -192,9 +195,34 @@ export function AiChat(): ReactElement {
                   )}
                 >
                   {/* 메시지 내용 */}
-                  <div className='text-base leading-relaxed whitespace-pre-wrap wrap-break-word'>
-                    {message.content}
-                  </div>
+                  {message.role === 'assistant' ? (
+                    <div
+                      className='space-y-3 text-base leading-relaxed wrap-break-word
+    [&_h1]:text-2xl [&_h1]:font-bold
+    [&_h2]:text-xl [&_h2]:font-semibold
+    [&_h3]:text-lg [&_h3]:font-semibold
+    [&_strong]:font-semibold
+    [&_ul]:list-disc [&_ul]:pl-6
+    [&_ol]:list-decimal [&_ol]:pl-6
+    [&_li]:my-1
+    [&_table]:w-full
+    [&_th]:border [&_th]:bg-muted [&_th]:p-2
+    [&_td]:border [&_td]:p-2
+    [&_a]:underline'
+                    >
+                      <ReactMarkdown
+                        remarkPlugins={[remarkGfm]}
+                        skipHtml
+                        disallowedElements={['img']}
+                      >
+                        {message.content}
+                      </ReactMarkdown>
+                    </div>
+                  ) : (
+                    <div className='text-base leading-relaxed whitespace-pre-wrap wrap-break-word'>
+                      {message.content}
+                    </div>
+                  )}
 
                   {/* 추천 채용공고 링크 */}
                   {message.jobPostings && message.jobPostings.length > 0 && (
