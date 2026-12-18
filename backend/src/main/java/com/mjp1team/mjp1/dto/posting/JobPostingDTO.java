@@ -32,6 +32,7 @@ public class JobPostingDTO {
             @Min(value = 0, message = "최소 경력은 0년 이상이어야 합니다")
             Integer minCareerYears,
 
+            @NotBlank(message = "근무 지역은 필수 입력 항목입니다")
             @Size(max = 50, message = "근무 지역은 50자를 넘을 수 없습니다")
             String location,
 
@@ -39,6 +40,7 @@ public class JobPostingDTO {
             @Size(max = 5000, message = "상세 설명은 5000자를 넘을 수 없습니다")
             String description,
 
+            @NotNull(message = "마감일은 필수 입력 항목입니다")
             @FutureOrPresent(message = "마감일은 오늘 이후 날짜여야 합니다")
             LocalDate deadline
     ) {
@@ -47,7 +49,7 @@ public class JobPostingDTO {
     //공고 응답
     public record Response(
             Long id,
-            Long recruiterId,          // 추가: 공고를 올린 채용담당자 id (화면에서 내 공고인지 확인용)
+            Long recruiterId,
             String companyName,
             String title,
             String jobCategory,
@@ -71,7 +73,7 @@ public class JobPostingDTO {
         public static Response from(JobPosting jobPosting, Long applicantCount) {
             return new Response(
                     jobPosting.getId(),
-                    jobPosting.getRecruiter().getId(),   // recruiterId
+                    jobPosting.getRecruiter().getId(),
                     jobPosting.getCompanyName(),
                     jobPosting.getTitle(),
                     jobPosting.getJobCategory(),
