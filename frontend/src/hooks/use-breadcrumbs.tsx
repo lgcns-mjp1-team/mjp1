@@ -3,6 +3,7 @@
 import { usePathname } from 'next/navigation';
 import { useMemo } from 'react';
 import { useBreadcrumbStore } from '@/stores/breadcrumb';
+import { useMeStore } from '@/stores/me';
 
 type BreadcrumbItem = {
   title: string;
@@ -14,12 +15,11 @@ const segmentTitles: Record<string, string> = {
   dashboard: '홈',
   overview: '홈',
   mypage: '마이페이지',
-  chat: '챗봇',
+  chat: 'AI 채용 도우미',
   jobs: '공고',
   recruiter: '채용담당자',
   applicants: '지원자',
   applications: '지원',
-  candidates: '인재 추천',
   resumes: '이력서',
   edit: '수정',
   new: '등록'
@@ -30,27 +30,58 @@ const linkOverrides: Record<string, string> = {
   '/dashboard/recruiter': '/dashboard/recruiter/jobs'
 };
 
+const RECRUITER_HOME = '/dashboard/recruiter/jobs';
+
 export function useBreadcrumbs() {
   const pathname = usePathname();
   const detailTitle = useBreadcrumbStore((s) => s.title);
+  const role = useMeStore((s) => s.me?.role);
+
   return useMemo(() => {
+    const isRecruiter = role === 'RECRUITER';
+    // 역할별 홈: 채용담당자는 내 공고, 구직자는 공고 검색
+    const homeLink = isRecruiter ? RECRUITER_HOME : '/dashboard';
+    // 채용담당자 전용 화면(/dashboard/recruiter/...)인지
+    const inRecruiterArea =
+      isRecruiter &&
+      (pathname.startsWith('/dashboard/recruiter') || pathname.startsWith('/dashboard/resumes'));
+
+    // 챗봇 화면은 "홈 /" 없이 제목만 보여 준다
+    if (pathname.startsWith('/dashboard/chat')) {
+      return [{ title: 'AI 채용 도우미', link: '/dashboard/chat' }];
+    }
     // 홈 화면은 "홈" 하나만 보여 준다
     if (pathname === '/dashboard' || pathname === '/dashboard/overview') {
-      return [{ title: '홈', link: '/dashboard' }];
+      return [{ title: '홈', link: homeLink }];
+    }
+    // 채용담당자의 홈(내 공고)은 "내 공고" 하나만
+    if (isRecruiter && pathname === RECRUITER_HOME) {
+      return [{ title: '내 공고', link: RECRUITER_HOME }];
     }
 
     const segments = pathname.split('/').filter(Boolean);
     const items: BreadcrumbItem[] = [];
 
     segments.forEach((segment, index) => {
+      // 채용담당자 화면은 "홈 / 채용담당자"를 빼고 "내 공고"부터 시작
+      if (inRecruiterArea && (segment === 'dashboard' || segment === 'recruiter')) return;
+
       const path = `/${segments.slice(0, index + 1).join('/')}`;
-      // 숫자(공고 id 등)는 번호 대신 "상세"로 표시
-      const title = /^\d+$/.test(segment)
-        ? (detailTitle ?? '상세')
-        : (segmentTitles[segment] ?? segment);
-      items.push({ title, link: linkOverrides[path] ?? path });
+      let title: string;
+      if (/^\d+$/.test(segment)) {
+        // 숫자(공고 id 등)는 번호 대신 상세 제목, 없으면 "상세"
+        title = detailTitle ?? '상세';
+      } else if (inRecruiterArea && segment === 'jobs') {
+        title = '내 공고';
+      } else if (inRecruiterArea && segment === 'resumes') {
+        title = '이력서 검색';
+      } else {
+        title = segmentTitles[segment] ?? segment;
+      }
+      const link = segment === 'dashboard' ? homeLink : (linkOverrides[path] ?? path);
+      items.push({ title, link });
     });
 
     return items;
-  }, [pathname, detailTitle]);
+  }, [pathname, detailTitle, role]);
 }
