@@ -52,7 +52,7 @@ export const seekerNavGroups: NavGroup[] = [
         items: []
       },
       {
-        title: '챗봇',
+        title: 'AI 채용 도우미',
         url: '/dashboard/chat',
         icon: 'chat',
         isActive: false,
@@ -81,13 +81,6 @@ export const recruiterNavGroups: NavGroup[] = [
         items: []
       },
       {
-        title: '인재 추천',
-        url: '/dashboard/recruiter/talents',
-        icon: 'user',
-        isActive: false,
-        items: []
-      },
-      {
         title: '이력서 검색',
         url: '/dashboard/resumes',
         icon: 'search',
@@ -95,7 +88,7 @@ export const recruiterNavGroups: NavGroup[] = [
         items: []
       },
       {
-        title: '챗봇',
+        title: 'AI 채용 도우미',
         url: '/dashboard/chat',
         icon: 'chat',
         isActive: false,

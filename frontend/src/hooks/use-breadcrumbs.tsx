@@ -15,12 +15,11 @@ const segmentTitles: Record<string, string> = {
   dashboard: '홈',
   overview: '홈',
   mypage: '마이페이지',
-  chat: '챗봇',
+  chat: 'AI 채용 도우미',
   jobs: '공고',
   recruiter: '채용담당자',
   applicants: '지원자',
   applications: '지원',
-  talents: '인재 추천',
   resumes: '이력서',
   edit: '수정',
   new: '등록'
