@@ -101,22 +101,42 @@ export default function JobPostingDetailPage() {
               <p className='text-sm text-gray-500'>{posting.companyName}</p>
             </div>
 
-            {/* 채용담당자 본인 + 모집 중: 수정 · 마감 (백엔드도 403 / 409 로 막음) */}
-            {isOwner && posting.status === 'OPEN' && (
-              <div className='flex shrink-0 gap-2'>
-                <Link
-                  href={`/dashboard/recruiter/jobs/${posting.id}/edit`}
-                  className={cn(buttonVariants({ variant: 'outline', size: 'sm' }))}
-                >
-                  수정
-                </Link>
-                <Button variant='outline' size='sm' onClick={handleClose}>
-                  마감
-                </Button>
+            {/* 채용담당자 본인: 지원자 보기 · 인재 추천 받기 (마감된 공고도 볼 수 있음) */}
+            {isOwner && (
+              <div className='flex shrink-0 flex-col items-end gap-2'>
+                <div className='flex gap-2'>
+                  <Link
+                    href={`/dashboard/recruiter/jobs/${posting.id}/applicants`}
+                    className={cn(buttonVariants({ size: 'sm' }))}
+                  >
+                    지원자 보기
+                  </Link>
+                  <Link
+                    href={`/dashboard/recruiter/talents?jobPostingId=${posting.id}`}
+                    className={cn(buttonVariants({ variant: 'secondary', size: 'sm' }))}
+                  >
+                    인재 추천 받기
+                  </Link>
+                </div>
+
+                {/* 모집 중일 때만: 수정 · 마감 (백엔드도 403 / 409 로 막음) */}
+                {posting.status === 'OPEN' && (
+                  <div className='flex gap-2'>
+                    <Link
+                      href={`/dashboard/recruiter/jobs/${posting.id}/edit`}
+                      className={cn(buttonVariants({ variant: 'outline', size: 'sm' }))}
+                    >
+                      수정
+                    </Link>
+                    <Button variant='outline' size='sm' onClick={handleClose}>
+                      마감
+                    </Button>
+                  </div>
+                )}
               </div>
             )}
 
-            {/* 구직자 + 지원 가능: 지원하기 (도경님 컴포넌트) */}
+            {/* 구직자 + 지원 가능: 지원하기 */}
             {isSeeker && posting.open && (
               <div className='shrink-0'>
                 <ApplyButton jobPostingId={posting.id} />
