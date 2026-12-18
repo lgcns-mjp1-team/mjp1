@@ -3,7 +3,7 @@ package com.mjp1team.mjp1.ai.tool;
 import com.mjp1team.mjp1.ai.rag.JobRagService;
 import com.mjp1team.mjp1.ai.rag.dto.JobRecommendationResponse;
 import com.mjp1team.mjp1.ai.tool.dto.JobPostingSummary;
-import com.mjp1team.mjp1.ai.tool.dto.JobSearchResult;
+import com.mjp1team.mjp1.ai.tool.dto.ToolResult;
 import com.mjp1team.mjp1.entity.JobPosting;
 import com.mjp1team.mjp1.entity.Role;
 import com.mjp1team.mjp1.repository.JobPostingRepository;
@@ -40,7 +40,7 @@ public class JobSearchTools {
 
     @Tool(description = "채용공고를 자연어 조건으로 검색한다. 직무, 기술, 회사, 지역, 경력 등 공고를 찾는 질문에 사용한다. "
             + "모집 중인 공고만 최대 5개 반환한다. 결과가 없으면 message 를 전한다.")
-    public JobSearchResult searchJobPostings(
+    public ToolResult<JobPostingSummary> searchJobPostings(
             @ToolParam(description = "검색할 내용. 예: 백엔드 Java Spring 개발자") String query,
             @ToolParam(description = "근무 지역. 서울, 경기, 인천, 부산, 원격, 기타 지역 중 하나. 사용자가 지역을 말하지 않았으면 비운다",
                     required = false) String location,
@@ -54,10 +54,10 @@ public class JobSearchTools {
                 query, location, jobCategory, maxCareerYears, memberId);
         if (!currentUserProvider.is(Role.SEEKER)) {
             log.info("[Tool 거절] searchJobPostings - 구직자 아님, memberId={}", memberId);
-            return JobSearchResult.message("채용공고 검색은 구직자만 사용할 수 있습니다.");
+            return ToolResult.message("채용공고 검색은 구직자만 사용할 수 있습니다.");
         }
         if (query == null || query.isBlank()) {
-            return JobSearchResult.message("검색할 내용이 비어 있습니다.");
+            return ToolResult.message("검색할 내용이 비어 있습니다.");
         }
 
         List<Document> documents = jobRagService.search(
@@ -70,23 +70,23 @@ public class JobSearchTools {
                 .toList();
 
         if (postings.isEmpty()) {
-            return JobSearchResult.message("조건에 맞는 모집 중인 채용공고가 없습니다.");
+            return ToolResult.message("조건에 맞는 모집 중인 채용공고가 없습니다.");
         }
         collect(toolContext, postings);
-        return JobSearchResult.of(postings);
+        return ToolResult.of(postings);
     }
 
     @Tool(description = "현재 로그인한 구직자의 이력서(희망 직무, 보유 기술, 경력, 희망 지역)에 맞는 모집 중인 채용공고를 최대 4개 추천한다. "
             + "각 공고에 추천 이유가 포함된다. 결과가 없거나 이력서가 없으면 message 를 전한다.")
-    public JobSearchResult recommendJobsForMe(ToolContext toolContext) {
+    public ToolResult<JobPostingSummary> recommendJobsForMe(ToolContext toolContext) {
         Long memberId = currentUserProvider.currentMemberId();
         log.info("[Tool 호출] recommendJobsForMe - memberId={}", memberId);
         if (!currentUserProvider.is(Role.SEEKER)) {
             log.info("[Tool 거절] recommendJobsForMe - 구직자 아님, memberId={}", memberId);
-            return JobSearchResult.message("공고 추천은 구직자만 사용할 수 있습니다.");
+            return ToolResult.message("공고 추천은 구직자만 사용할 수 있습니다.");
         }
         if (!resumeRepository.existsByMemberId(memberId)) {
-            return JobSearchResult.message("등록된 이력서가 없습니다. 이력서를 등록하면 맞춤 공고를 추천받을 수 있어요.");
+            return ToolResult.message("등록된 이력서가 없습니다. 이력서를 등록하면 맞춤 공고를 추천받을 수 있어요.");
         }
 
         List<JobPostingSummary> postings = jobRagService.recommend(memberId).stream()
@@ -94,10 +94,10 @@ public class JobSearchTools {
                 .toList();
 
         if (postings.isEmpty()) {
-            return JobSearchResult.message("추천할 수 있는 모집 중인 채용공고가 없습니다.");
+            return ToolResult.message("추천할 수 있는 모집 중인 채용공고가 없습니다.");
         }
         collect(toolContext, postings);
-        return JobSearchResult.of(postings);
+        return ToolResult.of(postings);
     }
 
     private List<JobPosting> toOpenPostings(List<Document> documents) {

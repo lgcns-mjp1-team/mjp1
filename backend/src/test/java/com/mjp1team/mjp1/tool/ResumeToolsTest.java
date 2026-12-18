@@ -2,12 +2,11 @@ package com.mjp1team.mjp1.tool;
 
 import com.mjp1team.mjp1.ai.tool.CurrentUserProvider;
 import com.mjp1team.mjp1.ai.tool.ResumeTools;
-import com.mjp1team.mjp1.ai.tool.dto.CertificateStat;
+import com.mjp1team.mjp1.ai.tool.dto.NameStat;
 import com.mjp1team.mjp1.ai.tool.dto.CompetitionReport;
 import com.mjp1team.mjp1.ai.tool.dto.MyApplications;
 import com.mjp1team.mjp1.ai.tool.dto.MyResumeSummary;
 import com.mjp1team.mjp1.ai.tool.dto.OwnerNotice;
-import com.mjp1team.mjp1.ai.tool.dto.SkillStat;
 import com.mjp1team.mjp1.entity.Application;
 import com.mjp1team.mjp1.entity.ApplicationStatus;
 import com.mjp1team.mjp1.entity.CareerType;
@@ -175,15 +174,15 @@ class ResumeToolsTest {
             assertThat(report.appliedByMe()).isTrue();
             assertThat(report.otherApplicantCount()).isEqualTo(3);
             assertThat(report.avgCareerYears()).isEqualTo(2.0);          // (1+2+3)/3, 본인 10년 제외
-            assertThat(report.topSkills()).first().isEqualTo(new SkillStat("Java", 100));
-            assertThat(report.topSkills()).contains(new SkillStat("Spring", 67), new SkillStat("Docker", 33));
-            assertThat(report.topSkills()).extracting(SkillStat::skill).doesNotContain("Python");
+            assertThat(report.topSkills()).first().isEqualTo(new NameStat("Java", 100));
+            assertThat(report.topSkills()).contains(new NameStat("Spring", 67), new NameStat("Docker", 33));
+            assertThat(report.topSkills()).extracting(NameStat::name).doesNotContain("Python");
             assertThat(report.mySkillMissing()).containsExactlyInAnyOrder("Spring", "Docker");
         }
 
         @Test
         @DisplayName("자격증도 본인을 뺀 보유 비율과 본인에게 없는 자격증을 준다 (한 사람 중복은 1번만)")
-        void enoughApplicants_returnsCertificateStats() {
+        void enoughApplicants_returnsNameStats() {
             Application me = applicant(ME, 0, "Java");
             Application a2 = applicant(2L, 1, "Java");
             Application a3 = applicant(3L, 2, "Java");
@@ -198,8 +197,8 @@ class ResumeToolsTest {
 
             CompetitionReport report = resumeTools.analyzeCompetition(POSTING_ID);
 
-            assertThat(report.topCertificates()).first().isEqualTo(new CertificateStat("정보처리기사", 100));
-            assertThat(report.topCertificates()).contains(new CertificateStat("SQLD", 33), new CertificateStat("TOEIC", 33));
+            assertThat(report.topCertificates()).first().isEqualTo(new NameStat("정보처리기사", 100));
+            assertThat(report.topCertificates()).contains(new NameStat("SQLD", 33), new NameStat("TOEIC", 33));
             assertThat(report.myCertificateMissing()).containsExactlyInAnyOrder("정보처리기사", "TOEIC");
         }
 
