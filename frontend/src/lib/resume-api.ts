@@ -207,3 +207,22 @@ export async function deleteMyResume(): Promise<void> {
   }
   return request<void>('DELETE');
 }
+
+// ===== 채용담당자용: 공개 이력서 보기 =====
+
+export type PublicResume = {
+  ownerName: string; // 이력서 작성자 이름
+  resume: Resume;
+};
+
+// 공개 이력서 하나 조회 (비공개거나 없으면 404)
+export async function getPublicResume(resumeId: number): Promise<PublicResume> {
+  const res = await fetch(`${API_URL}/api/resumes/${resumeId}`, {
+    headers: { 'Content-Type': 'application/json', ...authHeader() }
+  });
+  const json = await res.json().catch(() => null);
+  if (!res.ok) {
+    throw new ApiError(res.status, json?.error?.message ?? '이력서를 불러오지 못했습니다');
+  }
+  return json.data as PublicResume;
+}
