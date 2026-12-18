@@ -29,6 +29,17 @@ public interface ApplicationRepository extends JpaRepository<Application, Long> 
     // 공고별 지원자 수 (공고 화면·챗봇 경쟁 현황용)
     long countByJobPostingId(Long jobPostingId);
 
+    // 지원자 수 조회 결과 한 줄 (공고 id, 지원자 수)
+    interface ApplicantCount {
+        Long getJobPostingId();
+        Long getApplicantCount();
+    }
+
+    // 여러 공고의 지원자 수를 쿼리 한 번에 센다 (내 공고 목록용)
+    @Query("SELECT a.jobPosting.id AS jobPostingId, COUNT(a) AS applicantCount "
+            + "FROM Application a WHERE a.jobPosting.id IN :ids GROUP BY a.jobPosting.id")
+    List<ApplicantCount> countApplicantsByJobPostingIds(@Param("ids") List<Long> ids);
+
     // 공고별 지원자 + 이력서 (챗봇 경쟁 분석용 익명 통계)
     @Query("SELECT a FROM Application a JOIN FETCH a.resume WHERE a.jobPosting.id = :postingId")
     List<Application> findApplicantsWithResume(@Param("postingId") Long postingId);

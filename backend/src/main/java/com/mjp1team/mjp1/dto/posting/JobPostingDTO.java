@@ -59,10 +59,16 @@ public class JobPostingDTO {
             PostingStatus status,
             boolean open,
             LocalDateTime createdAt,
-            LocalDateTime updatedAt
+            LocalDateTime updatedAt,
+            Long applicantCount
     ) {
-        //엔티티 → 응답 DTO 변환
+
+        // 엔티티 → 응답 DTO 변환 (지원자 수 없는 것)
         public static Response from(JobPosting jobPosting) {
+            return from(jobPosting, null);
+        }
+        // 엔티티 → 응답 DTO 변환 (지원자 수 포함 하는 것 -> 내 공고 목록)
+        public static Response from(JobPosting jobPosting, Long applicantCount) {
             return new Response(
                     jobPosting.getId(),
                     jobPosting.getRecruiter().getId(),   // recruiterId
@@ -77,7 +83,8 @@ public class JobPostingDTO {
                     jobPosting.getStatus(),
                     jobPosting.isOpen(),
                     jobPosting.getCreatedAt(),
-                    jobPosting.getUpdatedAt()
+                    jobPosting.getUpdatedAt(),
+                    applicantCount
             );
         }
     }
