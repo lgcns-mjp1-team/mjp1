@@ -25,16 +25,14 @@ public record TalentSummary(
                 splitSkills(r.getSkills()));
     }
 
-    // "김영섭" → "김**"
-    private static String mask(String name) {
+    static String mask(String name) {
         if (name == null || name.isBlank()) {
             return "익명";
         }
         return name.charAt(0) + "*".repeat(name.length() - 1);
     }
 
-    // "Java, Spring Boot" → ["Java", "Spring Boot"]
-    private static List<String> splitSkills(String skills) {
+    static List<String> splitSkills(String skills) {
         if (skills == null || skills.isBlank()) {
             return List.of();
         }
