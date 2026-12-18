@@ -1,6 +1,7 @@
 'use client';
 
 import { useCallback, useEffect, useState } from 'react';
+import Link from 'next/link';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
@@ -194,36 +195,39 @@ export function SearchExplorer({ accessToken }: SearchExplorerProps) {
             </Card>
           ) : (
             jobPage.content.map((job) => (
-              <Card key={job.id}>
-                <CardHeader className='pb-2'>
-                  <div className='flex items-center justify-between gap-2'>
-                    <CardTitle className='text-lg'>{job.title}</CardTitle>
-                    <span className='text-sm text-muted-foreground'>{job.companyName}</span>
-                  </div>
-                </CardHeader>
-                <CardContent className='space-y-2 text-sm'>
-                  <div className='flex flex-wrap gap-2 text-muted-foreground'>
-                    <span>지역: {job.location || '-'}</span>
-                    <span>·</span>
-                    <span>
-                      경력: {job.careerYears !== null ? `${job.careerYears}년 이하` : '무관/미기재'}
-                    </span>
-                    {job.deadline && (
-                      <>
-                        <span>·</span>
-                        <span>마감일: {job.deadline}</span>
-                      </>
-                    )}
-                  </div>
-                  <div className='flex flex-wrap gap-1.5'>
-                    {job.requiredSkills?.map((s) => (
-                      <Badge key={s} variant='secondary'>
-                        {s}
-                      </Badge>
-                    ))}
-                  </div>
-                </CardContent>
-              </Card>
+              <Link key={job.id} href={`/dashboard/jobs/${job.id}`} className='block'>
+                <Card className='transition-colors hover:bg-muted/50'>
+                  <CardHeader className='pb-2'>
+                    <div className='flex items-center justify-between gap-2'>
+                      <CardTitle className='text-lg'>{job.title}</CardTitle>
+                      <span className='text-sm text-muted-foreground'>{job.companyName}</span>
+                    </div>
+                  </CardHeader>
+                  <CardContent className='space-y-2 text-sm'>
+                    <div className='flex flex-wrap gap-2 text-muted-foreground'>
+                      <span>지역: {job.location || '-'}</span>
+                      <span>·</span>
+                      <span>
+                        경력:{' '}
+                        {job.careerYears !== null ? `${job.careerYears}년 이하` : '무관/미기재'}
+                      </span>
+                      {job.deadline && (
+                        <>
+                          <span>·</span>
+                          <span>마감일: {job.deadline}</span>
+                        </>
+                      )}
+                    </div>
+                    <div className='flex flex-wrap gap-1.5'>
+                      {job.requiredSkills?.map((s) => (
+                        <Badge key={s} variant='secondary'>
+                          {s}
+                        </Badge>
+                      ))}
+                    </div>
+                  </CardContent>
+                </Card>
+              </Link>
             ))
           )}
         </div>
@@ -239,31 +243,35 @@ export function SearchExplorer({ accessToken }: SearchExplorerProps) {
             </Card>
           ) : (
             resumePage.content.map((resume) => (
-              <Card key={resume.id}>
-                <CardHeader className='pb-2'>
-                  <div className='flex items-center justify-between gap-2'>
-                    <CardTitle className='text-lg'>{resume.title}</CardTitle>
-                    <span className='text-sm text-muted-foreground'>{resume.candidateName}</span>
-                  </div>
-                </CardHeader>
-                <CardContent className='space-y-2 text-sm'>
-                  <div className='flex flex-wrap gap-2 text-muted-foreground'>
-                    <span>지역: {resume.location || '-'}</span>
-                    <span>·</span>
-                    <span>
-                      경력:{' '}
-                      {resume.careerYears !== null ? `${resume.careerYears}년 이상` : '신입/미기재'}
-                    </span>
-                  </div>
-                  <div className='flex flex-wrap gap-1.5'>
-                    {resume.skills?.map((s) => (
-                      <Badge key={s} variant='secondary'>
-                        {s}
-                      </Badge>
-                    ))}
-                  </div>
-                </CardContent>
-              </Card>
+              <Link key={resume.id} href={`/dashboard/resume/${resume.id}`} className='block'>
+                <Card className='transition-colors hover:bg-muted/50'>
+                  <CardHeader className='pb-2'>
+                    <div className='flex items-center justify-between gap-2'>
+                      <CardTitle className='text-lg'>{resume.title}</CardTitle>
+                      <span className='text-sm text-muted-foreground'>{resume.candidateName}</span>
+                    </div>
+                  </CardHeader>
+                  <CardContent className='space-y-2 text-sm'>
+                    <div className='flex flex-wrap gap-2 text-muted-foreground'>
+                      <span>지역: {resume.location || '-'}</span>
+                      <span>·</span>
+                      <span>
+                        경력:{' '}
+                        {resume.careerYears !== null
+                          ? `${resume.careerYears}년 이상`
+                          : '신입/미기재'}
+                      </span>
+                    </div>
+                    <div className='flex flex-wrap gap-1.5'>
+                      {resume.skills?.map((s) => (
+                        <Badge key={s} variant='secondary'>
+                          {s}
+                        </Badge>
+                      ))}
+                    </div>
+                  </CardContent>
+                </Card>
+              </Link>
             ))
           )}
         </div>
