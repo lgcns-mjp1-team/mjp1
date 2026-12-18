@@ -60,6 +60,11 @@ export function useBreadcrumbs() {
       return [{ title: '내 공고', link: RECRUITER_HOME }];
     }
 
+    // 공고 상세는 "홈 / 공고 /"를 빼고 기업명 하나만 보여 준다
+    if (/^\/dashboard\/jobs\/\d+/.test(pathname)) {
+      return [{ title: detailTitle ?? '공고', link: pathname }];
+    }
+
     const segments = pathname.split('/').filter(Boolean);
     const items: BreadcrumbItem[] = [];
 
@@ -67,11 +72,14 @@ export function useBreadcrumbs() {
       // 채용담당자 화면은 "홈 / 채용담당자"를 빼고 "내 공고"부터 시작
       if (inRecruiterArea && (segment === 'dashboard' || segment === 'recruiter')) return;
 
+      // 지원 이력서 상세는 "지원 / 상세" 대신 "이력서 상세" 하나만
+      if (segment === 'applications' && /^\d+$/.test(segments[index + 1] ?? '')) return;
+
       const path = `/${segments.slice(0, index + 1).join('/')}`;
       let title: string;
       if (/^\d+$/.test(segment)) {
         // 숫자(공고 id 등)는 번호 대신 상세 제목, 없으면 "상세"
-        title = detailTitle ?? '상세';
+        title = segments[index - 1] === 'applications' ? '이력서 상세' : (detailTitle ?? '상세');
       } else if (inRecruiterArea && segment === 'jobs') {
         title = '내 공고';
       } else if (inRecruiterArea && segment === 'resumes') {

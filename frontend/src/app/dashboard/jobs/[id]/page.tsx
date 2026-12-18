@@ -46,7 +46,7 @@ export default function JobPostingDetailPage() {
 
   // 공고를 불러오면 브레드크럼 제목으로 넘긴다 (새로 추가)
   useEffect(() => {
-    if (posting) setTitle(`${posting.companyName} - ${posting.title}`);
+    if (posting) setTitle(posting.companyName);
     return () => setTitle(null);
   }, [posting, setTitle]);
   // 공고 불러오기
