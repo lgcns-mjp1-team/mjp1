@@ -1,5 +1,6 @@
 package com.mjp1team.mjp1.service;
 
+import com.mjp1team.mjp1.dto.application.ApplicantResumeResponse;
 import com.mjp1team.mjp1.dto.application.ApplicationDTO;
 import com.mjp1team.mjp1.dto.resume.ResumeDTO;
 import com.mjp1team.mjp1.entity.Application;
@@ -68,6 +69,27 @@ public class ApplicationService {
         ResumeDTO.Response snapshot =
                 jsonMapper.readValue(application.getResumeSnapshot(), ResumeDTO.Response.class);
         return new ApplicationDTO.DetailResponse(ApplicationDTO.Response.from(application), snapshot);
+    }
+
+    // 지원자 이력서 조회 (채용담당자용): 내 공고에 들어온 지원만, 지원 당시 이력서로
+    public ApplicantResumeResponse getApplicantResume(Long recruiterId, Long applicationId) {
+        Application application = applicationRepository.findById(applicationId)
+                .orElseThrow(() -> new BusinessException(ErrorCode.APPLICATION_NOT_FOUND));
+        JobPosting posting = application.getJobPosting();
+        if (!posting.isOwner(recruiterId)) {
+            throw new BusinessException(ErrorCode.JOB_POSTING_FORBIDDEN);                    // 403
+        }
+        ResumeDTO.Response snapshot =
+                jsonMapper.readValue(application.getResumeSnapshot(), ResumeDTO.Response.class);
+        return new ApplicantResumeResponse(
+                application.getId(),
+                posting.getId(),
+                posting.getTitle(),
+                application.getResume().getMember().getName(),
+                application.getStatus(),
+                application.getStatus().getLabel(),
+                application.getCreatedAt(),
+                snapshot);
     }
 
     // 지원 취소 (결과가 나오기 전까지만)
