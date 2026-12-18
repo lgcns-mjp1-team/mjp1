@@ -1,5 +1,5 @@
 {
-  "description": "샘플 채용공고 40개 (가상 회사·가상 데이터). 채용담당자 recruiter01~08@test.com, 비밀번호 test1234!",
+  "description": "샘플 채용공고 80개 (가상 회사·가상 데이터). 채용담당자 recruiter01~12@test.com, 비밀번호 test1234!",
   "items": [
     {
       "recruiter": {
@@ -678,6 +678,686 @@
         "location": "기타 지역",
         "description": "[담당 업무]\n- React/Next.js 기반 웹 화면 개발\n- 디자인 시스템 컴포넌트 개발\n- 백엔드 API 연동 및 상태 관리\n\n[자격 요건]\n- React와 TypeScript 사용 경험\n- HTML/CSS 기본기\n- 신입 지원 가능\n\n[우대 사항]\n- 웹 접근성·성능 최적화 경험\n- 테스트 도구(Jest, Playwright) 경험\n\n[근무 조건]\n- 근무 형태: 정규직\n- 근무 시간: 주 5일, 09:00~18:00",
         "deadline": "2027-02-14"
+      },
+      "closed": false
+    },
+    {
+      "recruiter": {
+        "email": "recruiter01@test.com",
+        "name": "김채용"
+      },
+      "posting": {
+        "companyName": "가나다소프트",
+        "title": "Spring Boot 백엔드 개발자 (신입)",
+        "jobCategory": "백엔드",
+        "requiredSkills": "Java, Spring Boot, JPA, MySQL",
+        "minCareerYears": 0,
+        "location": "서울",
+        "description": "[담당 업무]\n- Spring Boot 기반 REST API 설계 및 개발\n- JPA를 활용한 도메인 모델링과 쿼리 최적화\n- 서비스 운영 중 장애 대응과 성능 개선\n\n[자격 요건]\n- Java와 Spring Boot 개발 경험\n- 관계형 DB와 SQL에 대한 이해\n- Git을 이용한 협업 경험\n- 학교·부트캠프 프로젝트 경험도 인정\n- 신입 지원 가능\n\n[우대 사항]\n- Spring Security, JWT 인증 구현 경험\n- 테스트 코드 작성 경험\n- AWS 배포 경험\n\n[근무 조건]\n- 근무 형태: 정규직 (수습 3개월)\n- 근무지: 서울 사무실 근무 (주 1회 재택 가능)\n- 근무 시간: 주 5일, 10:00~19:00 (유연 근무)",
+        "deadline": "2027-02-28"
+      },
+      "closed": false
+    },
+    {
+      "recruiter": {
+        "email": "recruiter01@test.com",
+        "name": "김채용"
+      },
+      "posting": {
+        "companyName": "가나다소프트",
+        "title": "Spring Boot 백엔드 개발자 (경력 3년 이상)",
+        "jobCategory": "백엔드",
+        "requiredSkills": "Java, Spring Boot, JPA, MySQL",
+        "minCareerYears": 3,
+        "location": "서울",
+        "description": "[담당 업무]\n- Spring Boot 기반 REST API 설계 및 개발\n- JPA를 활용한 도메인 모델링과 쿼리 최적화\n- 서비스 운영 중 장애 대응과 성능 개선\n\n[자격 요건]\n- Java와 Spring Boot 개발 경험\n- 관계형 DB와 SQL에 대한 이해\n- Git을 이용한 협업 경험\n- 관련 분야 실무 경력 3년 이상\n\n[우대 사항]\n- Spring Security, JWT 인증 구현 경험\n- 테스트 코드 작성 경험\n- AWS 배포 경험\n\n[근무 조건]\n- 근무 형태: 정규직\n- 근무지: 서울 사무실 근무 (주 1회 재택 가능)\n- 근무 시간: 주 5일, 10:00~19:00 (유연 근무)",
+        "deadline": "2027-03-31"
+      },
+      "closed": false
+    },
+    {
+      "recruiter": {
+        "email": "recruiter01@test.com",
+        "name": "김채용"
+      },
+      "posting": {
+        "companyName": "가나다소프트",
+        "title": "React 프론트엔드 개발자 (경력 1년 이상)",
+        "jobCategory": "프론트엔드",
+        "requiredSkills": "TypeScript, React, Redux, Tailwind CSS",
+        "minCareerYears": 1,
+        "location": "서울",
+        "description": "[담당 업무]\n- React 기반 웹 서비스 화면 개발\n- 공통 UI 컴포넌트 설계 및 관리\n- 백엔드 API 연동과 상태 관리\n\n[자격 요건]\n- React와 TypeScript 개발 경험\n- HTML, CSS 기본기\n- REST API 연동 경험\n- 관련 분야 실무 경력 1년 이상\n\n[우대 사항]\n- 디자인 시스템 구축 경험\n- 웹 접근성에 대한 이해\n- Jest 테스트 작성 경험\n\n[근무 조건]\n- 근무 형태: 정규직\n- 근무지: 서울 사무실 근무 (주 1회 재택 가능)\n- 근무 시간: 주 5일, 10:00~19:00 (유연 근무)",
+        "deadline": "2027-01-31"
+      },
+      "closed": false
+    },
+    {
+      "recruiter": {
+        "email": "recruiter01@test.com",
+        "name": "김채용"
+      },
+      "posting": {
+        "companyName": "가나다소프트",
+        "title": "DevOps 엔지니어 (경력 3년 이상)",
+        "jobCategory": "기타",
+        "requiredSkills": "AWS, Docker, Kubernetes, Terraform, GitHub Actions",
+        "minCareerYears": 3,
+        "location": "경기",
+        "description": "[담당 업무]\n- 클라우드 인프라 설계 및 운영\n- CI/CD 파이프라인 구축\n- 모니터링과 장애 대응 체계 구축\n\n[자격 요건]\n- AWS 또는 GCP 운영 경험\n- Linux 서버 운영 경험\n- Docker 사용 경험\n- 관련 분야 실무 경력 3년 이상\n\n[우대 사항]\n- Terraform 등 IaC 경험\n- Kubernetes 운영 경험\n- 보안 관련 지식\n\n[근무 조건]\n- 근무 형태: 정규직\n- 근무지: 경기 사무실 근무 (주 1회 재택 가능)\n- 근무 시간: 주 5일, 10:00~19:00 (유연 근무)",
+        "deadline": "2027-02-15"
+      },
+      "closed": false
+    },
+    {
+      "recruiter": {
+        "email": "recruiter01@test.com",
+        "name": "김채용"
+      },
+      "posting": {
+        "companyName": "가나다소프트",
+        "title": "QA 엔지니어 (경력 1년 이상)",
+        "jobCategory": "기타",
+        "requiredSkills": "Selenium, Postman, JIRA, Python",
+        "minCareerYears": 1,
+        "location": "원격",
+        "description": "[담당 업무]\n- 웹·앱 기능 테스트 설계와 수행\n- 테스트 자동화 스크립트 작성\n- 결함 관리와 품질 지표 관리\n\n[자격 요건]\n- 소프트웨어 테스트 경험\n- 테스트 케이스 작성 능력\n- JIRA 등 이슈 관리 도구 사용 경험\n- 관련 분야 실무 경력 1년 이상\n\n[우대 사항]\n- Selenium 자동화 경험\n- API 테스트 경험\n- 애자일 환경 경험\n\n[근무 조건]\n- 근무 형태: 정규직\n- 근무지: 원격 근무 (월 1회 오프라인 모임)\n- 근무 시간: 주 5일, 10:00~19:00 (유연 근무)",
+        "deadline": "2027-01-20"
+      },
+      "closed": false
+    },
+    {
+      "recruiter": {
+        "email": "recruiter01@test.com",
+        "name": "김채용"
+      },
+      "posting": {
+        "companyName": "가나다소프트",
+        "title": "데이터 분석가 (경력 2년 이상)",
+        "jobCategory": "데이터",
+        "requiredSkills": "SQL, Python, Pandas, Tableau",
+        "minCareerYears": 2,
+        "location": "서울",
+        "description": "[담당 업무]\n- 서비스 지표 정의와 대시보드 구축\n- A/B 테스트 설계 및 결과 분석\n- 분석 결과를 바탕으로 개선안 제안\n\n[자격 요건]\n- SQL을 이용한 데이터 추출 능력\n- Python 또는 R 분석 경험\n- 통계 기초 지식\n- 관련 분야 실무 경력 2년 이상\n\n[우대 사항]\n- Tableau 등 BI 도구 경험\n- 제품 분석 경험\n- 데이터 기반 의사결정 경험\n\n[근무 조건]\n- 근무 형태: 정규직\n- 근무지: 서울 사무실 근무 (주 1회 재택 가능)\n- 근무 시간: 주 5일, 10:00~19:00 (유연 근무)",
+        "deadline": "2026-12-10"
+      },
+      "closed": false
+    },
+    {
+      "recruiter": {
+        "email": "recruiter01@test.com",
+        "name": "김채용"
+      },
+      "posting": {
+        "companyName": "가나다소프트",
+        "title": "서비스 기획자 (경력 3년 이상)",
+        "jobCategory": "기타",
+        "requiredSkills": "서비스 기획, 요구사항 정의, Figma, Notion",
+        "minCareerYears": 3,
+        "location": "서울",
+        "description": "[담당 업무]\n- 신규 기능 기획과 요구사항 정의\n- 화면 설계서·정책 문서 작성\n- 개발·디자인 팀과 일정 조율\n\n[자격 요건]\n- IT 서비스 기획 경험\n- 문서 작성 능력\n- 데이터를 보고 판단하는 능력\n- 관련 분야 실무 경력 3년 이상\n\n[우대 사항]\n- Figma 사용 경험\n- 애자일 환경 경험\n- 채용·HR 도메인 경험\n\n[근무 조건]\n- 근무 형태: 정규직\n- 근무지: 서울 사무실 근무 (주 1회 재택 가능)\n- 근무 시간: 주 5일, 10:00~19:00 (유연 근무)",
+        "deadline": "2027-01-10"
+      },
+      "closed": true
+    },
+    {
+      "recruiter": {
+        "email": "recruiter01@test.com",
+        "name": "김채용"
+      },
+      "posting": {
+        "companyName": "가나다소프트",
+        "title": "AI 서비스 백엔드 개발자 (Spring AI) (경력 1년 이상)",
+        "jobCategory": "AI",
+        "requiredSkills": "Java, Spring Boot, Spring AI, PostgreSQL",
+        "minCareerYears": 1,
+        "location": "서울",
+        "description": "[담당 업무]\n- Spring AI 기반 챗봇 API 개발\n- Tool 호출과 RAG를 활용한 기능 개발\n- AI 기능의 응답 품질과 비용 관리\n\n[자격 요건]\n- Spring Boot 개발 경험\n- LLM API 연동 경험\n- 관계형 DB 사용 경험\n- 관련 분야 실무 경력 1년 이상\n\n[우대 사항]\n- PGvector 등 벡터 DB 경험\n- 프롬프트 설계 경험\n- AI 서비스 운영 경험\n\n[근무 조건]\n- 근무 형태: 정규직\n- 근무지: 서울 사무실 근무 (주 1회 재택 가능)\n- 근무 시간: 주 5일, 10:00~19:00 (유연 근무)",
+        "deadline": "2026-12-24"
+      },
+      "closed": false
+    },
+    {
+      "recruiter": {
+        "email": "recruiter02@test.com",
+        "name": "이인사"
+      },
+      "posting": {
+        "companyName": "라마바테크",
+        "title": "Next.js 프론트엔드 개발자 (경력 2년 이상)",
+        "jobCategory": "프론트엔드",
+        "requiredSkills": "TypeScript, Next.js, React, Tailwind CSS",
+        "minCareerYears": 2,
+        "location": "경기",
+        "description": "[담당 업무]\n- Next.js App Router 기반 서비스 개발\n- 서버 컴포넌트와 렌더링 성능 최적화\n- SEO와 웹 성능 지표 개선\n\n[자격 요건]\n- Next.js 또는 React 개발 경험\n- TypeScript 사용 경험\n- 반응형 웹 구현 경험\n- 관련 분야 실무 경력 2년 이상\n\n[우대 사항]\n- SSR, SSG에 대한 이해\n- Vercel, AWS 배포 경험\n- 프론트엔드 테스트 경험\n\n[근무 조건]\n- 근무 형태: 정규직\n- 근무지: 경기 사무실 근무 (주 1회 재택 가능)\n- 근무 시간: 주 5일, 10:00~19:00 (유연 근무)",
+        "deadline": "2027-02-28"
+      },
+      "closed": false
+    },
+    {
+      "recruiter": {
+        "email": "recruiter02@test.com",
+        "name": "이인사"
+      },
+      "posting": {
+        "companyName": "라마바테크",
+        "title": "Go 백엔드 개발자 (경력 3년 이상)",
+        "jobCategory": "백엔드",
+        "requiredSkills": "Go, gRPC, PostgreSQL, Redis",
+        "minCareerYears": 3,
+        "location": "서울",
+        "description": "[담당 업무]\n- Go 기반 고성능 API 서버 개발\n- gRPC 서비스 설계 및 구현\n- 캐시 전략 수립과 응답 속도 개선\n\n[자격 요건]\n- Go 또는 다른 서버 언어로 백엔드 개발 경험\n- REST, gRPC 등 API 설계 경험\n- PostgreSQL 사용 경험\n- 관련 분야 실무 경력 3년 이상\n\n[우대 사항]\n- Redis 캐시 설계 경험\n- 오픈소스 기여 경험\n- Linux 서버 운영 경험\n\n[근무 조건]\n- 근무 형태: 정규직\n- 근무지: 서울 사무실 근무 (주 1회 재택 가능)\n- 근무 시간: 주 5일, 10:00~19:00 (유연 근무)",
+        "deadline": "2027-03-15"
+      },
+      "closed": false
+    },
+    {
+      "recruiter": {
+        "email": "recruiter02@test.com",
+        "name": "이인사"
+      },
+      "posting": {
+        "companyName": "라마바테크",
+        "title": "QA 엔지니어 (신입)",
+        "jobCategory": "기타",
+        "requiredSkills": "Selenium, Postman, JIRA, Python",
+        "minCareerYears": 0,
+        "location": "경기",
+        "description": "[담당 업무]\n- 웹·앱 기능 테스트 설계와 수행\n- 테스트 자동화 스크립트 작성\n- 결함 관리와 품질 지표 관리\n\n[자격 요건]\n- 소프트웨어 테스트 경험\n- 테스트 케이스 작성 능력\n- JIRA 등 이슈 관리 도구 사용 경험\n- 학교·부트캠프 프로젝트 경험도 인정\n- 신입 지원 가능\n\n[우대 사항]\n- Selenium 자동화 경험\n- API 테스트 경험\n- 애자일 환경 경험\n\n[근무 조건]\n- 근무 형태: 정규직 (수습 3개월)\n- 근무지: 경기 사무실 근무 (주 1회 재택 가능)\n- 근무 시간: 주 5일, 10:00~19:00 (유연 근무)",
+        "deadline": "2026-12-15"
+      },
+      "closed": false
+    },
+    {
+      "recruiter": {
+        "email": "recruiter03@test.com",
+        "name": "박담당"
+      },
+      "posting": {
+        "companyName": "사아자랩스",
+        "title": "LLM 애플리케이션 개발자 (경력 2년 이상)",
+        "jobCategory": "AI",
+        "requiredSkills": "Python, LangChain, RAG, FastAPI",
+        "minCareerYears": 2,
+        "location": "대전",
+        "description": "[담당 업무]\n- LLM 기반 챗봇·검색 기능 개발\n- RAG 파이프라인 설계 및 품질 개선\n- 프롬프트 설계와 평가 체계 구축\n\n[자격 요건]\n- Python 개발 경험\n- LLM API 사용 경험\n- 벡터 검색에 대한 이해\n- 관련 분야 실무 경력 2년 이상\n\n[우대 사항]\n- LangChain 또는 Spring AI 경험\n- RAG 성능 평가 경험\n- FastAPI 서버 개발 경험\n\n[근무 조건]\n- 근무 형태: 정규직\n- 근무지: 대전 사무실 근무 (주 1회 재택 가능)\n- 근무 시간: 주 5일, 10:00~19:00 (유연 근무)",
+        "deadline": "2027-02-20"
+      },
+      "closed": false
+    },
+    {
+      "recruiter": {
+        "email": "recruiter03@test.com",
+        "name": "박담당"
+      },
+      "posting": {
+        "companyName": "사아자랩스",
+        "title": "Python 백엔드 개발자 (FastAPI) (경력 1년 이상)",
+        "jobCategory": "백엔드",
+        "requiredSkills": "Python, FastAPI, PostgreSQL, Docker",
+        "minCareerYears": 1,
+        "location": "대전",
+        "description": "[담당 업무]\n- FastAPI 기반 API 서버 개발\n- 데이터 처리 배치 작업 개발\n- 내부 관리자 도구 개발\n\n[자격 요건]\n- Python 개발 경험\n- 비동기 프로그래밍에 대한 이해\n- SQL 작성 능력\n- 관련 분야 실무 경력 1년 이상\n\n[우대 사항]\n- Docker 기반 개발 환경 구성 경험\n- API 문서화 경험\n- 데이터 파이프라인 경험\n\n[근무 조건]\n- 근무 형태: 정규직\n- 근무지: 대전 사무실 근무 (주 1회 재택 가능)\n- 근무 시간: 주 5일, 10:00~19:00 (유연 근무)",
+        "deadline": "2027-01-31"
+      },
+      "closed": false
+    },
+    {
+      "recruiter": {
+        "email": "recruiter03@test.com",
+        "name": "박담당"
+      },
+      "posting": {
+        "companyName": "사아자랩스",
+        "title": "머신러닝 엔지니어 (신입)",
+        "jobCategory": "AI",
+        "requiredSkills": "Python, PyTorch, MLflow, Docker",
+        "minCareerYears": 0,
+        "location": "세종",
+        "description": "[담당 업무]\n- 추천·예측 모델 개발 및 성능 개선\n- 모델 학습·배포 파이프라인 구축\n- 실험 결과 관리와 모델 모니터링\n\n[자격 요건]\n- Python과 머신러닝 라이브러리 사용 경험\n- 모델 학습과 평가 경험\n- Git 협업 경험\n- 학교·부트캠프 프로젝트 경험도 인정\n- 신입 지원 가능\n\n[우대 사항]\n- MLflow 등 MLOps 도구 경험\n- 서비스에 모델을 배포한 경험\n- 논문 구현 경험\n\n[근무 조건]\n- 근무 형태: 정규직 (수습 3개월)\n- 근무지: 세종 사무실 근무 (주 1회 재택 가능)\n- 근무 시간: 주 5일, 10:00~19:00 (유연 근무)",
+        "deadline": "2027-03-10"
+      },
+      "closed": false
+    },
+    {
+      "recruiter": {
+        "email": "recruiter04@test.com",
+        "name": "최리크"
+      },
+      "posting": {
+        "companyName": "차카타데이터",
+        "title": "데이터 엔지니어 (경력 5년 이상)",
+        "jobCategory": "데이터",
+        "requiredSkills": "Python, Spark, Airflow, BigQuery",
+        "minCareerYears": 5,
+        "location": "서울",
+        "description": "[담당 업무]\n- 데이터 수집·적재 파이프라인 구축\n- Airflow 워크플로 개발 및 운영\n- 데이터 웨어하우스 모델링\n\n[자격 요건]\n- Python과 SQL 사용 경험\n- 데이터 파이프라인 개발 경험\n- 클라우드 환경에 대한 이해\n- 관련 분야 실무 경력 5년 이상\n\n[우대 사항]\n- Spark 처리 경험\n- BigQuery 사용 경험\n- 데이터 품질 관리 경험\n\n[근무 조건]\n- 근무 형태: 정규직\n- 근무지: 서울 사무실 근무 (주 1회 재택 가능)\n- 근무 시간: 주 5일, 10:00~19:00 (유연 근무)",
+        "deadline": "2027-02-28"
+      },
+      "closed": false
+    },
+    {
+      "recruiter": {
+        "email": "recruiter04@test.com",
+        "name": "최리크"
+      },
+      "posting": {
+        "companyName": "차카타데이터",
+        "title": "데이터 분석가 (신입)",
+        "jobCategory": "데이터",
+        "requiredSkills": "SQL, Python, Pandas, Tableau",
+        "minCareerYears": 0,
+        "location": "대구",
+        "description": "[담당 업무]\n- 서비스 지표 정의와 대시보드 구축\n- A/B 테스트 설계 및 결과 분석\n- 분석 결과를 바탕으로 개선안 제안\n\n[자격 요건]\n- SQL을 이용한 데이터 추출 능력\n- Python 또는 R 분석 경험\n- 통계 기초 지식\n- 학교·부트캠프 프로젝트 경험도 인정\n- 신입 지원 가능\n\n[우대 사항]\n- Tableau 등 BI 도구 경험\n- 제품 분석 경험\n- 데이터 기반 의사결정 경험\n\n[근무 조건]\n- 근무 형태: 정규직 (수습 3개월)\n- 근무지: 대구 사무실 근무 (주 1회 재택 가능)\n- 근무 시간: 주 5일, 10:00~19:00 (유연 근무)",
+        "deadline": "2027-01-25"
+      },
+      "closed": false
+    },
+    {
+      "recruiter": {
+        "email": "recruiter04@test.com",
+        "name": "최리크"
+      },
+      "posting": {
+        "companyName": "차카타데이터",
+        "title": "데이터 엔지니어 (경력 1년 이상)",
+        "jobCategory": "데이터",
+        "requiredSkills": "Python, Spark, Airflow, BigQuery",
+        "minCareerYears": 1,
+        "location": "원격",
+        "description": "[담당 업무]\n- 데이터 수집·적재 파이프라인 구축\n- Airflow 워크플로 개발 및 운영\n- 데이터 웨어하우스 모델링\n\n[자격 요건]\n- Python과 SQL 사용 경험\n- 데이터 파이프라인 개발 경험\n- 클라우드 환경에 대한 이해\n- 관련 분야 실무 경력 1년 이상\n\n[우대 사항]\n- Spark 처리 경험\n- BigQuery 사용 경험\n- 데이터 품질 관리 경험\n\n[근무 조건]\n- 근무 형태: 정규직\n- 근무지: 원격 근무 (월 1회 오프라인 모임)\n- 근무 시간: 주 5일, 10:00~19:00 (유연 근무)",
+        "deadline": "2027-03-31"
+      },
+      "closed": true
+    },
+    {
+      "recruiter": {
+        "email": "recruiter05@test.com",
+        "name": "정채용"
+      },
+      "posting": {
+        "companyName": "파하AI",
+        "title": "LLM 애플리케이션 개발자 (신입)",
+        "jobCategory": "AI",
+        "requiredSkills": "Python, LangChain, RAG, FastAPI",
+        "minCareerYears": 0,
+        "location": "서울",
+        "description": "[담당 업무]\n- LLM 기반 챗봇·검색 기능 개발\n- RAG 파이프라인 설계 및 품질 개선\n- 프롬프트 설계와 평가 체계 구축\n\n[자격 요건]\n- Python 개발 경험\n- LLM API 사용 경험\n- 벡터 검색에 대한 이해\n- 학교·부트캠프 프로젝트 경험도 인정\n- 신입 지원 가능\n\n[우대 사항]\n- LangChain 또는 Spring AI 경험\n- RAG 성능 평가 경험\n- FastAPI 서버 개발 경험\n\n[근무 조건]\n- 근무 형태: 정규직 (수습 3개월)\n- 근무지: 서울 사무실 근무 (주 1회 재택 가능)\n- 근무 시간: 주 5일, 10:00~19:00 (유연 근무)",
+        "deadline": "2027-02-14"
+      },
+      "closed": false
+    },
+    {
+      "recruiter": {
+        "email": "recruiter05@test.com",
+        "name": "정채용"
+      },
+      "posting": {
+        "companyName": "파하AI",
+        "title": "AI 서비스 백엔드 개발자 (Spring AI) (경력 3년 이상)",
+        "jobCategory": "AI",
+        "requiredSkills": "Java, Spring Boot, Spring AI, PostgreSQL",
+        "minCareerYears": 3,
+        "location": "경기",
+        "description": "[담당 업무]\n- Spring AI 기반 챗봇 API 개발\n- Tool 호출과 RAG를 활용한 기능 개발\n- AI 기능의 응답 품질과 비용 관리\n\n[자격 요건]\n- Spring Boot 개발 경험\n- LLM API 연동 경험\n- 관계형 DB 사용 경험\n- 관련 분야 실무 경력 3년 이상\n\n[우대 사항]\n- PGvector 등 벡터 DB 경험\n- 프롬프트 설계 경험\n- AI 서비스 운영 경험\n\n[근무 조건]\n- 근무 형태: 정규직\n- 근무지: 경기 사무실 근무 (주 1회 재택 가능)\n- 근무 시간: 주 5일, 10:00~19:00 (유연 근무)",
+        "deadline": "2027-03-20"
+      },
+      "closed": false
+    },
+    {
+      "recruiter": {
+        "email": "recruiter05@test.com",
+        "name": "정채용"
+      },
+      "posting": {
+        "companyName": "파하AI",
+        "title": "머신러닝 엔지니어 (경력 2년 이상)",
+        "jobCategory": "AI",
+        "requiredSkills": "Python, PyTorch, MLflow, Docker",
+        "minCareerYears": 2,
+        "location": "서울",
+        "description": "[담당 업무]\n- 추천·예측 모델 개발 및 성능 개선\n- 모델 학습·배포 파이프라인 구축\n- 실험 결과 관리와 모델 모니터링\n\n[자격 요건]\n- Python과 머신러닝 라이브러리 사용 경험\n- 모델 학습과 평가 경험\n- Git 협업 경험\n- 관련 분야 실무 경력 2년 이상\n\n[우대 사항]\n- MLflow 등 MLOps 도구 경험\n- 서비스에 모델을 배포한 경험\n- 논문 구현 경험\n\n[근무 조건]\n- 근무 형태: 정규직\n- 근무지: 서울 사무실 근무 (주 1회 재택 가능)\n- 근무 시간: 주 5일, 10:00~19:00 (유연 근무)",
+        "deadline": "2027-04-15"
+      },
+      "closed": false
+    },
+    {
+      "recruiter": {
+        "email": "recruiter06@test.com",
+        "name": "한인사"
+      },
+      "posting": {
+        "companyName": "하늘클라우드",
+        "title": "DevOps 엔지니어 (경력 2년 이상)",
+        "jobCategory": "기타",
+        "requiredSkills": "AWS, Docker, Kubernetes, Terraform, GitHub Actions",
+        "minCareerYears": 2,
+        "location": "서울",
+        "description": "[담당 업무]\n- 클라우드 인프라 설계 및 운영\n- CI/CD 파이프라인 구축\n- 모니터링과 장애 대응 체계 구축\n\n[자격 요건]\n- AWS 또는 GCP 운영 경험\n- Linux 서버 운영 경험\n- Docker 사용 경험\n- 관련 분야 실무 경력 2년 이상\n\n[우대 사항]\n- Terraform 등 IaC 경험\n- Kubernetes 운영 경험\n- 보안 관련 지식\n\n[근무 조건]\n- 근무 형태: 정규직\n- 근무지: 서울 사무실 근무 (주 1회 재택 가능)\n- 근무 시간: 주 5일, 10:00~19:00 (유연 근무)",
+        "deadline": "2027-03-31"
+      },
+      "closed": false
+    },
+    {
+      "recruiter": {
+        "email": "recruiter06@test.com",
+        "name": "한인사"
+      },
+      "posting": {
+        "companyName": "하늘클라우드",
+        "title": "MSA 백엔드 엔지니어 (경력 3년 이상)",
+        "jobCategory": "백엔드",
+        "requiredSkills": "Java, Spring Boot, Kafka, Docker, Kubernetes",
+        "minCareerYears": 3,
+        "location": "경기",
+        "description": "[담당 업무]\n- 마이크로서비스 설계 및 서비스 간 통신 구조 개선\n- Kafka 기반 이벤트 처리 파이프라인 개발\n- 컨테이너 기반 배포 환경 운영\n\n[자격 요건]\n- Spring Boot 기반 서비스 운영 경험\n- 메시지 큐 사용 경험\n- 분산 시스템에 대한 기본 이해\n- 관련 분야 실무 경력 3년 이상\n\n[우대 사항]\n- Kubernetes 운영 경험\n- 대용량 트래픽 처리 경험\n- 모니터링 도구 구축 경험\n\n[근무 조건]\n- 근무 형태: 정규직\n- 근무지: 경기 사무실 근무 (주 1회 재택 가능)\n- 근무 시간: 주 5일, 10:00~19:00 (유연 근무)",
+        "deadline": "2027-02-28"
+      },
+      "closed": false
+    },
+    {
+      "recruiter": {
+        "email": "recruiter06@test.com",
+        "name": "한인사"
+      },
+      "posting": {
+        "companyName": "하늘클라우드",
+        "title": "Go 백엔드 개발자 (경력 1년 이상)",
+        "jobCategory": "백엔드",
+        "requiredSkills": "Go, gRPC, PostgreSQL, Redis",
+        "minCareerYears": 1,
+        "location": "원격",
+        "description": "[담당 업무]\n- Go 기반 고성능 API 서버 개발\n- gRPC 서비스 설계 및 구현\n- 캐시 전략 수립과 응답 속도 개선\n\n[자격 요건]\n- Go 또는 다른 서버 언어로 백엔드 개발 경험\n- REST, gRPC 등 API 설계 경험\n- PostgreSQL 사용 경험\n- 관련 분야 실무 경력 1년 이상\n\n[우대 사항]\n- Redis 캐시 설계 경험\n- 오픈소스 기여 경험\n- Linux 서버 운영 경험\n\n[근무 조건]\n- 근무 형태: 정규직\n- 근무지: 원격 근무 (월 1회 오프라인 모임)\n- 근무 시간: 주 5일, 10:00~19:00 (유연 근무)",
+        "deadline": "2027-01-31"
+      },
+      "closed": false
+    },
+    {
+      "recruiter": {
+        "email": "recruiter07@test.com",
+        "name": "윤담당"
+      },
+      "posting": {
+        "companyName": "바다커머스",
+        "title": "풀스택 개발자 (Node + Next.js) (경력 1년 이상)",
+        "jobCategory": "풀스택",
+        "requiredSkills": "TypeScript, Node.js, Next.js, MongoDB",
+        "minCareerYears": 1,
+        "location": "부산",
+        "description": "[담당 업무]\n- Node.js API와 Next.js 화면 개발\n- 서비스 데이터 모델 설계\n- 배포 자동화 개선\n\n[자격 요건]\n- TypeScript 기반 개발 경험\n- Node.js 또는 Next.js 경험\n- Git 협업 경험\n- 관련 분야 실무 경력 1년 이상\n\n[우대 사항]\n- GitHub Actions 경험\n- MongoDB 설계 경험\n- 스타트업 경험\n\n[근무 조건]\n- 근무 형태: 정규직\n- 근무지: 부산 사무실 근무 (주 1회 재택 가능)\n- 근무 시간: 주 5일, 10:00~19:00 (유연 근무)",
+        "deadline": "2027-02-10"
+      },
+      "closed": false
+    },
+    {
+      "recruiter": {
+        "email": "recruiter07@test.com",
+        "name": "윤담당"
+      },
+      "posting": {
+        "companyName": "바다커머스",
+        "title": "Vue.js 프론트엔드 개발자 (신입)",
+        "jobCategory": "프론트엔드",
+        "requiredSkills": "JavaScript, Vue.js, HTML, CSS",
+        "minCareerYears": 0,
+        "location": "부산",
+        "description": "[담당 업무]\n- Vue.js 기반 관리자 화면 개발\n- 차트·대시보드 화면 구현\n- 레거시 화면 개선\n\n[자격 요건]\n- Vue.js 또는 React 개발 경험\n- JavaScript 기본기\n- HTML, CSS 퍼블리싱 경험\n- 학교·부트캠프 프로젝트 경험도 인정\n- 신입 지원 가능\n\n[우대 사항]\n- TypeScript 경험\n- 데이터 시각화 라이브러리 경험\n- 디자이너와의 협업 경험\n\n[근무 조건]\n- 근무 형태: 정규직 (수습 3개월)\n- 근무지: 부산 사무실 근무 (주 1회 재택 가능)\n- 근무 시간: 주 5일, 10:00~19:00 (유연 근무)",
+        "deadline": "2027-01-15"
+      },
+      "closed": false
+    },
+    {
+      "recruiter": {
+        "email": "recruiter07@test.com",
+        "name": "윤담당"
+      },
+      "posting": {
+        "companyName": "바다커머스",
+        "title": "Android 앱 개발자 (경력 2년 이상)",
+        "jobCategory": "기타",
+        "requiredSkills": "Kotlin, Android, Jetpack Compose, Firebase",
+        "minCareerYears": 2,
+        "location": "부산",
+        "description": "[담당 업무]\n- Kotlin 기반 Android 앱 개발\n- Jetpack Compose로 화면 구현\n- 앱 성능 개선과 배포 관리\n\n[자격 요건]\n- Android 앱 개발 경험\n- Kotlin 사용 경험\n- REST API 연동 경험\n- 관련 분야 실무 경력 2년 이상\n\n[우대 사항]\n- Jetpack Compose 경험\n- 앱 출시 경험\n- Firebase 활용 경험\n\n[근무 조건]\n- 근무 형태: 정규직\n- 근무지: 부산 사무실 근무 (주 1회 재택 가능)\n- 근무 시간: 주 5일, 10:00~19:00 (유연 근무)",
+        "deadline": "2027-03-05"
+      },
+      "closed": false
+    },
+    {
+      "recruiter": {
+        "email": "recruiter08@test.com",
+        "name": "장채용"
+      },
+      "posting": {
+        "companyName": "숲헬스케어",
+        "title": "iOS 앱 개발자 (경력 3년 이상)",
+        "jobCategory": "기타",
+        "requiredSkills": "Swift, SwiftUI, UIKit, Firebase",
+        "minCareerYears": 3,
+        "location": "서울",
+        "description": "[담당 업무]\n- Swift 기반 iOS 앱 개발\n- SwiftUI로 신규 화면 구현\n- 앱 안정성 개선\n\n[자격 요건]\n- iOS 앱 개발 경험\n- Swift 사용 경험\n- Git 협업 경험\n- 관련 분야 실무 경력 3년 이상\n\n[우대 사항]\n- SwiftUI 경험\n- 앱스토어 출시 경험\n- 테스트 자동화 경험\n\n[근무 조건]\n- 근무 형태: 정규직\n- 근무지: 서울 사무실 근무 (주 1회 재택 가능)\n- 근무 시간: 주 5일, 10:00~19:00 (유연 근무)",
+        "deadline": "2027-02-28"
+      },
+      "closed": false
+    },
+    {
+      "recruiter": {
+        "email": "recruiter08@test.com",
+        "name": "장채용"
+      },
+      "posting": {
+        "companyName": "숲헬스케어",
+        "title": "풀스택 개발자 (Spring + React) (경력 2년 이상)",
+        "jobCategory": "풀스택",
+        "requiredSkills": "Java, Spring Boot, React, MySQL",
+        "minCareerYears": 2,
+        "location": "경기",
+        "description": "[담당 업무]\n- Spring Boot API와 React 화면을 함께 개발\n- 신규 기능 기획부터 배포까지 참여\n- 사내 서비스 유지보수\n\n[자격 요건]\n- 백엔드와 프론트엔드 개발 경험\n- 관계형 DB 사용 경험\n- REST API 설계 경험\n- 관련 분야 실무 경력 2년 이상\n\n[우대 사항]\n- AWS 배포 경험\n- TypeScript 경험\n- 작은 팀에서의 제품 개발 경험\n\n[근무 조건]\n- 근무 형태: 정규직\n- 근무지: 경기 사무실 근무 (주 1회 재택 가능)\n- 근무 시간: 주 5일, 10:00~19:00 (유연 근무)",
+        "deadline": "2027-03-15"
+      },
+      "closed": false
+    },
+    {
+      "recruiter": {
+        "email": "recruiter08@test.com",
+        "name": "장채용"
+      },
+      "posting": {
+        "companyName": "숲헬스케어",
+        "title": "데이터 분석가 (경력 1년 이상)",
+        "jobCategory": "데이터",
+        "requiredSkills": "SQL, Python, Pandas, Tableau",
+        "minCareerYears": 1,
+        "location": "충남",
+        "description": "[담당 업무]\n- 서비스 지표 정의와 대시보드 구축\n- A/B 테스트 설계 및 결과 분석\n- 분석 결과를 바탕으로 개선안 제안\n\n[자격 요건]\n- SQL을 이용한 데이터 추출 능력\n- Python 또는 R 분석 경험\n- 통계 기초 지식\n- 관련 분야 실무 경력 1년 이상\n\n[우대 사항]\n- Tableau 등 BI 도구 경험\n- 제품 분석 경험\n- 데이터 기반 의사결정 경험\n\n[근무 조건]\n- 근무 형태: 정규직\n- 근무지: 충남 사무실 근무 (주 1회 재택 가능)\n- 근무 시간: 주 5일, 10:00~19:00 (유연 근무)",
+        "deadline": "2026-12-05"
+      },
+      "closed": false
+    },
+    {
+      "recruiter": {
+        "email": "recruiter09@test.com",
+        "name": "오채용"
+      },
+      "posting": {
+        "companyName": "별빛모빌리티",
+        "title": "Android 앱 개발자 (경력 1년 이상)",
+        "jobCategory": "기타",
+        "requiredSkills": "Kotlin, Android, Jetpack Compose, Firebase",
+        "minCareerYears": 1,
+        "location": "대구",
+        "description": "[담당 업무]\n- Kotlin 기반 Android 앱 개발\n- Jetpack Compose로 화면 구현\n- 앱 성능 개선과 배포 관리\n\n[자격 요건]\n- Android 앱 개발 경험\n- Kotlin 사용 경험\n- REST API 연동 경험\n- 관련 분야 실무 경력 1년 이상\n\n[우대 사항]\n- Jetpack Compose 경험\n- 앱 출시 경험\n- Firebase 활용 경험\n\n[근무 조건]\n- 근무 형태: 정규직\n- 근무지: 대구 사무실 근무 (주 1회 재택 가능)\n- 근무 시간: 주 5일, 10:00~19:00 (유연 근무)",
+        "deadline": "2027-02-15"
+      },
+      "closed": false
+    },
+    {
+      "recruiter": {
+        "email": "recruiter09@test.com",
+        "name": "오채용"
+      },
+      "posting": {
+        "companyName": "별빛모빌리티",
+        "title": "MSA 백엔드 엔지니어 (경력 5년 이상)",
+        "jobCategory": "백엔드",
+        "requiredSkills": "Java, Spring Boot, Kafka, Docker, Kubernetes",
+        "minCareerYears": 5,
+        "location": "대구",
+        "description": "[담당 업무]\n- 마이크로서비스 설계 및 서비스 간 통신 구조 개선\n- Kafka 기반 이벤트 처리 파이프라인 개발\n- 컨테이너 기반 배포 환경 운영\n\n[자격 요건]\n- Spring Boot 기반 서비스 운영 경험\n- 메시지 큐 사용 경험\n- 분산 시스템에 대한 기본 이해\n- 관련 분야 실무 경력 5년 이상\n\n[우대 사항]\n- Kubernetes 운영 경험\n- 대용량 트래픽 처리 경험\n- 모니터링 도구 구축 경험\n\n[근무 조건]\n- 근무 형태: 정규직\n- 근무지: 대구 사무실 근무 (주 1회 재택 가능)\n- 근무 시간: 주 5일, 10:00~19:00 (유연 근무)",
+        "deadline": "2027-03-31"
+      },
+      "closed": false
+    },
+    {
+      "recruiter": {
+        "email": "recruiter09@test.com",
+        "name": "오채용"
+      },
+      "posting": {
+        "companyName": "별빛모빌리티",
+        "title": "데이터 엔지니어 (경력 2년 이상)",
+        "jobCategory": "데이터",
+        "requiredSkills": "Python, Spark, Airflow, BigQuery",
+        "minCareerYears": 2,
+        "location": "경북",
+        "description": "[담당 업무]\n- 데이터 수집·적재 파이프라인 구축\n- Airflow 워크플로 개발 및 운영\n- 데이터 웨어하우스 모델링\n\n[자격 요건]\n- Python과 SQL 사용 경험\n- 데이터 파이프라인 개발 경험\n- 클라우드 환경에 대한 이해\n- 관련 분야 실무 경력 2년 이상\n\n[우대 사항]\n- Spark 처리 경험\n- BigQuery 사용 경험\n- 데이터 품질 관리 경험\n\n[근무 조건]\n- 근무 형태: 정규직\n- 근무지: 경북 사무실 근무 (주 1회 재택 가능)\n- 근무 시간: 주 5일, 10:00~19:00 (유연 근무)",
+        "deadline": "2027-02-28"
+      },
+      "closed": false
+    },
+    {
+      "recruiter": {
+        "email": "recruiter10@test.com",
+        "name": "서인사"
+      },
+      "posting": {
+        "companyName": "구름에듀",
+        "title": "Next.js 프론트엔드 개발자 (신입)",
+        "jobCategory": "프론트엔드",
+        "requiredSkills": "TypeScript, Next.js, React, Tailwind CSS",
+        "minCareerYears": 0,
+        "location": "서울",
+        "description": "[담당 업무]\n- Next.js App Router 기반 서비스 개발\n- 서버 컴포넌트와 렌더링 성능 최적화\n- SEO와 웹 성능 지표 개선\n\n[자격 요건]\n- Next.js 또는 React 개발 경험\n- TypeScript 사용 경험\n- 반응형 웹 구현 경험\n- 학교·부트캠프 프로젝트 경험도 인정\n- 신입 지원 가능\n\n[우대 사항]\n- SSR, SSG에 대한 이해\n- Vercel, AWS 배포 경험\n- 프론트엔드 테스트 경험\n\n[근무 조건]\n- 근무 형태: 정규직 (수습 3개월)\n- 근무지: 서울 사무실 근무 (주 1회 재택 가능)\n- 근무 시간: 주 5일, 10:00~19:00 (유연 근무)",
+        "deadline": "2027-01-31"
+      },
+      "closed": false
+    },
+    {
+      "recruiter": {
+        "email": "recruiter10@test.com",
+        "name": "서인사"
+      },
+      "posting": {
+        "companyName": "구름에듀",
+        "title": "풀스택 개발자 (Spring + React) (신입)",
+        "jobCategory": "풀스택",
+        "requiredSkills": "Java, Spring Boot, React, MySQL",
+        "minCareerYears": 0,
+        "location": "원격",
+        "description": "[담당 업무]\n- Spring Boot API와 React 화면을 함께 개발\n- 신규 기능 기획부터 배포까지 참여\n- 사내 서비스 유지보수\n\n[자격 요건]\n- 백엔드와 프론트엔드 개발 경험\n- 관계형 DB 사용 경험\n- REST API 설계 경험\n- 학교·부트캠프 프로젝트 경험도 인정\n- 신입 지원 가능\n\n[우대 사항]\n- AWS 배포 경험\n- TypeScript 경험\n- 작은 팀에서의 제품 개발 경험\n\n[근무 조건]\n- 근무 형태: 정규직 (수습 3개월)\n- 근무지: 원격 근무 (월 1회 오프라인 모임)\n- 근무 시간: 주 5일, 10:00~19:00 (유연 근무)",
+        "deadline": "2027-02-28"
+      },
+      "closed": false
+    },
+    {
+      "recruiter": {
+        "email": "recruiter10@test.com",
+        "name": "서인사"
+      },
+      "posting": {
+        "companyName": "구름에듀",
+        "title": "서비스 기획자 (경력 1년 이상)",
+        "jobCategory": "기타",
+        "requiredSkills": "서비스 기획, 요구사항 정의, Figma, Notion",
+        "minCareerYears": 1,
+        "location": "서울",
+        "description": "[담당 업무]\n- 신규 기능 기획과 요구사항 정의\n- 화면 설계서·정책 문서 작성\n- 개발·디자인 팀과 일정 조율\n\n[자격 요건]\n- IT 서비스 기획 경험\n- 문서 작성 능력\n- 데이터를 보고 판단하는 능력\n- 관련 분야 실무 경력 1년 이상\n\n[우대 사항]\n- Figma 사용 경험\n- 애자일 환경 경험\n- 채용·HR 도메인 경험\n\n[근무 조건]\n- 근무 형태: 정규직\n- 근무지: 서울 사무실 근무 (주 1회 재택 가능)\n- 근무 시간: 주 5일, 10:00~19:00 (유연 근무)",
+        "deadline": "2027-03-15"
+      },
+      "closed": false
+    },
+    {
+      "recruiter": {
+        "email": "recruiter11@test.com",
+        "name": "문담당"
+      },
+      "posting": {
+        "companyName": "들판핀테크",
+        "title": "Spring Boot 백엔드 개발자 (경력 5년 이상)",
+        "jobCategory": "백엔드",
+        "requiredSkills": "Java, Spring Boot, JPA, MySQL",
+        "minCareerYears": 5,
+        "location": "서울",
+        "description": "[담당 업무]\n- Spring Boot 기반 REST API 설계 및 개발\n- JPA를 활용한 도메인 모델링과 쿼리 최적화\n- 서비스 운영 중 장애 대응과 성능 개선\n\n[자격 요건]\n- Java와 Spring Boot 개발 경험\n- 관계형 DB와 SQL에 대한 이해\n- Git을 이용한 협업 경험\n- 관련 분야 실무 경력 5년 이상\n\n[우대 사항]\n- Spring Security, JWT 인증 구현 경험\n- 테스트 코드 작성 경험\n- AWS 배포 경험\n\n[근무 조건]\n- 근무 형태: 정규직\n- 근무지: 서울 사무실 근무 (주 1회 재택 가능)\n- 근무 시간: 주 5일, 10:00~19:00 (유연 근무)",
+        "deadline": "2027-03-31"
+      },
+      "closed": false
+    },
+    {
+      "recruiter": {
+        "email": "recruiter11@test.com",
+        "name": "문담당"
+      },
+      "posting": {
+        "companyName": "들판핀테크",
+        "title": "React 프론트엔드 개발자 (경력 3년 이상)",
+        "jobCategory": "프론트엔드",
+        "requiredSkills": "TypeScript, React, Redux, Tailwind CSS",
+        "minCareerYears": 3,
+        "location": "서울",
+        "description": "[담당 업무]\n- React 기반 웹 서비스 화면 개발\n- 공통 UI 컴포넌트 설계 및 관리\n- 백엔드 API 연동과 상태 관리\n\n[자격 요건]\n- React와 TypeScript 개발 경험\n- HTML, CSS 기본기\n- REST API 연동 경험\n- 관련 분야 실무 경력 3년 이상\n\n[우대 사항]\n- 디자인 시스템 구축 경험\n- 웹 접근성에 대한 이해\n- Jest 테스트 작성 경험\n\n[근무 조건]\n- 근무 형태: 정규직\n- 근무지: 서울 사무실 근무 (주 1회 재택 가능)\n- 근무 시간: 주 5일, 10:00~19:00 (유연 근무)",
+        "deadline": "2027-02-20"
+      },
+      "closed": false
+    },
+    {
+      "recruiter": {
+        "email": "recruiter11@test.com",
+        "name": "문담당"
+      },
+      "posting": {
+        "companyName": "들판핀테크",
+        "title": "QA 엔지니어 (경력 2년 이상)",
+        "jobCategory": "기타",
+        "requiredSkills": "Selenium, Postman, JIRA, Python",
+        "minCareerYears": 2,
+        "location": "세종",
+        "description": "[담당 업무]\n- 웹·앱 기능 테스트 설계와 수행\n- 테스트 자동화 스크립트 작성\n- 결함 관리와 품질 지표 관리\n\n[자격 요건]\n- 소프트웨어 테스트 경험\n- 테스트 케이스 작성 능력\n- JIRA 등 이슈 관리 도구 사용 경험\n- 관련 분야 실무 경력 2년 이상\n\n[우대 사항]\n- Selenium 자동화 경험\n- API 테스트 경험\n- 애자일 환경 경험\n\n[근무 조건]\n- 근무 형태: 정규직\n- 근무지: 세종 사무실 근무 (주 1회 재택 가능)\n- 근무 시간: 주 5일, 10:00~19:00 (유연 근무)",
+        "deadline": "2027-01-31"
+      },
+      "closed": true
+    },
+    {
+      "recruiter": {
+        "email": "recruiter12@test.com",
+        "name": "강리크"
+      },
+      "posting": {
+        "companyName": "노을게임즈",
+        "title": "Vue.js 프론트엔드 개발자 (경력 1년 이상)",
+        "jobCategory": "프론트엔드",
+        "requiredSkills": "JavaScript, Vue.js, HTML, CSS",
+        "minCareerYears": 1,
+        "location": "제주",
+        "description": "[담당 업무]\n- Vue.js 기반 관리자 화면 개발\n- 차트·대시보드 화면 구현\n- 레거시 화면 개선\n\n[자격 요건]\n- Vue.js 또는 React 개발 경험\n- JavaScript 기본기\n- HTML, CSS 퍼블리싱 경험\n- 관련 분야 실무 경력 1년 이상\n\n[우대 사항]\n- TypeScript 경험\n- 데이터 시각화 라이브러리 경험\n- 디자이너와의 협업 경험\n\n[근무 조건]\n- 근무 형태: 정규직\n- 근무지: 제주 사무실 근무 (주 1회 재택 가능)\n- 근무 시간: 주 5일, 10:00~19:00 (유연 근무)",
+        "deadline": "2027-02-28"
+      },
+      "closed": false
+    },
+    {
+      "recruiter": {
+        "email": "recruiter12@test.com",
+        "name": "강리크"
+      },
+      "posting": {
+        "companyName": "노을게임즈",
+        "title": "iOS 앱 개발자 (신입)",
+        "jobCategory": "기타",
+        "requiredSkills": "Swift, SwiftUI, UIKit, Firebase",
+        "minCareerYears": 0,
+        "location": "제주",
+        "description": "[담당 업무]\n- Swift 기반 iOS 앱 개발\n- SwiftUI로 신규 화면 구현\n- 앱 안정성 개선\n\n[자격 요건]\n- iOS 앱 개발 경험\n- Swift 사용 경험\n- Git 협업 경험\n- 학교·부트캠프 프로젝트 경험도 인정\n- 신입 지원 가능\n\n[우대 사항]\n- SwiftUI 경험\n- 앱스토어 출시 경험\n- 테스트 자동화 경험\n\n[근무 조건]\n- 근무 형태: 정규직 (수습 3개월)\n- 근무지: 제주 사무실 근무 (주 1회 재택 가능)\n- 근무 시간: 주 5일, 10:00~19:00 (유연 근무)",
+        "deadline": "2027-03-10"
       },
       "closed": false
     }
