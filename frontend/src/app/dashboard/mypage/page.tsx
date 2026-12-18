@@ -210,7 +210,7 @@ export default function MyPage() {
           </div>
           <div className='flex gap-2'>
             <Link
-              href='/dashboard/jobs'
+              href='/dashboard/overview'
               className={buttonVariants({ variant: 'outline', size: 'sm' })}
             >
               공고 목록
