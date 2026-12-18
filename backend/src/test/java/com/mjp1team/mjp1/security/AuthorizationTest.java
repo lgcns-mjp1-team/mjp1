@@ -220,7 +220,7 @@ class AuthorizationTest {
                 .isEqualTo(ApplicationStatus.PASSED);
     }
 
-    // ---------- 헬퍼 ----------
+
 
     private Member saveMember(String prefix, Role role) {
         // 이메일을 매번 고유값으로 만들어 테스트끼리·시드 데이터와 충돌하지 않게 한다
