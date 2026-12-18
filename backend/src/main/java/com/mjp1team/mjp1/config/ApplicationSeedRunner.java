@@ -4,6 +4,7 @@ import com.mjp1team.mjp1.entity.ApplicationStatus;
 import com.mjp1team.mjp1.entity.JobPosting;
 import com.mjp1team.mjp1.entity.Member;
 import com.mjp1team.mjp1.entity.Resume;
+import com.mjp1team.mjp1.exception.BusinessException;
 import com.mjp1team.mjp1.repository.ApplicationRepository;
 import com.mjp1team.mjp1.repository.JobPostingRepository;
 import com.mjp1team.mjp1.repository.MemberRepository;
@@ -44,6 +45,7 @@ public class ApplicationSeedRunner implements ApplicationRunner {
         JsonMapper mapper = JsonMapper.builder().build();
         try (InputStream in = file.getInputStream()) {
             int added = 0;
+            int skipped = 0;
             for (JsonNode item : mapper.readTree(in).get("items")) {
                 Member seeker = memberRepository.findByEmail(item.get("seeker").asString()).orElse(null);
                 JobPosting posting = jobPostingRepository
@@ -58,19 +60,28 @@ public class ApplicationSeedRunner implements ApplicationRunner {
                     continue;   // 이미 넣은 지원
                 }
 
-                var created = applicationService.apply(seeker.getId(), posting.getId());
+                try {
+                    var created = applicationService.apply(seeker.getId(), posting.getId());
 
-                ApplicationStatus status = ApplicationStatus.valueOf(item.get("status").asString());
-                if (status != ApplicationStatus.APPLIED) {
-                    applicationRepository.findById(created.applicationId()).ifPresent(a -> {
-                        a.changeStatus(status);
-                        applicationRepository.save(a);
-                    });
+                    ApplicationStatus status = ApplicationStatus.valueOf(item.get("status").asString());
+                    if (status != ApplicationStatus.APPLIED) {
+                        applicationRepository.findById(created.applicationId()).ifPresent(a -> {
+                            a.changeStatus(status);
+                            applicationRepository.save(a);
+                        });
+                    }
+                    added++;
+                } catch (BusinessException e) {
+                    // 마감된 공고 등 시드가 맞지 않으면 서버를 죽이지 않고 건너뜀
+                    log.warn("지원 시드를 건너뜁니다: {} ({})", posting.getTitle(), e.getMessage());
+                    skipped++;
                 }
-                added++;
             }
             if (added > 0) {
                 log.info("샘플 지원 {}건을 넣었습니다", added);
+            }
+            if (skipped > 0) {
+                log.warn("샘플 지원 {}건을 건너뛰었어요(마감된 공고 등)", skipped);
             }
         }
     }
