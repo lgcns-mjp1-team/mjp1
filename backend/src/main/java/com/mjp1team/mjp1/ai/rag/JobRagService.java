@@ -20,16 +20,10 @@ import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.HashSet;
 import java.util.List;
-import java.util.Locale;
 import java.util.Set;
 
 @Service
 public class JobRagService {
-
-    // 추천 가중치
-    private static final double SKILL_WEIGHT = 0.85;
-    private static final double CAREER_WEIGHT = 0.10;
-    private static final double LOCATION_WEIGHT = 0.05;
 
     // 추천 개수 및 챗봇 검색 범위
     private static final int RECOMMENDATION_LIMIT = 4;
@@ -264,7 +258,7 @@ public class JobRagService {
             }
 
             // 종합 추천 점수 계산
-            double score = calculateScore(
+            double score = MatchScorer.score(
                     resume,
                     posting,
                     document.getScore()
@@ -304,110 +298,6 @@ public class JobRagService {
                     );
                 })
                 .toList();
-    }
-
-    // 추천 종합 점수 계산
-    private double calculateScore(
-            Resume resume,
-            JobPosting posting,
-            Double similarityScore
-    ) {
-
-        // 1. 벡터 유사도
-        double vectorScore = similarityScore == null
-                ? 0.0
-                : Math.max(0.0, Math.min(1.0, similarityScore));
-
-        // 2. 희망 직무와 공고의 직무 카테고리 비교
-        String desiredJob = resume.getDesiredJob()
-                .replaceAll("\\s+", "")
-                .toLowerCase(Locale.ROOT);
-
-        String jobCategory = posting.getJobCategory()
-                .replaceAll("\\s+", "")
-                .toLowerCase(Locale.ROOT);
-
-        boolean categoryMatch =
-                !jobCategory.isBlank()
-                        && !"기타".equals(jobCategory)
-                        && desiredJob.contains(jobCategory);
-
-        double categoryScore = categoryMatch ? 1.0 : 0.0;
-
-        // 3. 이력서 보유 기술과 공고 요구 기술 비교
-        Set<String> resumeSkills = toSkillSet(
-                resume.getSkills()
-        );
-
-        Set<String> requiredSkills = toSkillSet(
-                posting.getRequiredSkills()
-        );
-
-        long matchedSkills = requiredSkills.stream()
-                .filter(resumeSkills::contains)
-                .count();
-
-        double skillMatchScore = requiredSkills.isEmpty()
-                ? 0.0
-                : (double) matchedSkills / requiredSkills.size();
-
-        // 4. 직무 및 기술 종합 적합도
-        double jobScore = categoryScore * 0.4
-                + skillMatchScore * 0.3
-                + vectorScore * 0.3;
-
-        // 5. 경력 적합도
-        // 요구 경력이 사용자 경력 이하라면 만점
-        // 경력이 부족한 경우 부족한 연차에 따라 감점
-        int careerGap = Math.max(
-                0,
-                posting.getMinCareerYears()
-                        - resume.getCareerYears()
-        );
-
-        double careerScore = 1.0 / (1.0 + careerGap);
-
-        // 6. 지역 적합도
-        String desiredLocation = resume.getDesiredLocation();
-
-        double locationScore =
-                desiredLocation == null
-                        || desiredLocation.isBlank()
-                        || "무관".equals(desiredLocation)
-                        || desiredLocation.equals(posting.getLocation())
-                        ? 1.0 : 0.0;
-
-        // 7. 관련 직무 또는 일치하는 기술이 있는 공고 우선
-        double relevanceBonus =
-                categoryMatch || matchedSkills > 0 ? 1.0 : 0.0;
-
-        // 최종 종합 점수
-        return relevanceBonus
-                + jobScore * SKILL_WEIGHT
-                + careerScore * CAREER_WEIGHT
-                + locationScore * LOCATION_WEIGHT;
-    }
-
-    // 쉼표로 구분된 기술 스택을 Set으로 변환
-    private Set<String> toSkillSet(String skills) {
-
-        Set<String> result = new HashSet<>();
-
-        if (skills == null || skills.isBlank()) {
-            return result;
-        }
-
-        for (String skill : skills.split(",")) {
-
-            String normalized = skill.trim()
-                    .toLowerCase(Locale.ROOT);
-
-            if (!normalized.isBlank()) {
-                result.add(normalized);
-            }
-        }
-
-        return result;
     }
 
     // 내부 추천 순위 계산용 record

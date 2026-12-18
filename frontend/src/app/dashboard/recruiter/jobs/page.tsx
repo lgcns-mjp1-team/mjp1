@@ -26,6 +26,7 @@ type JobPosting = {
   deadline: string;
   status: 'OPEN' | 'CLOSED';
   open: boolean; // 지금 지원 가능한지 (모집 중 + 마감일 안 지남)
+  applicantCount: number;
 };
 
 // 백엔드 PageResponse 와 같은 모양
@@ -144,6 +145,7 @@ export default function MyJobPostingsPage() {
               <TableHead>직무</TableHead>
               <TableHead>지역</TableHead>
               <TableHead>마감일</TableHead>
+              <TableHead>지원자</TableHead>
               <TableHead>상태</TableHead>
               <TableHead />
             </TableRow>
@@ -163,6 +165,15 @@ export default function MyJobPostingsPage() {
                 <TableCell>{posting.jobCategory}</TableCell>
                 <TableCell>{posting.location}</TableCell>
                 <TableCell>{posting.deadline}</TableCell>
+                <TableCell>
+                  {/* 누르면 이 공고의 지원자 화면으로 */}
+                  <Link
+                    href={`/dashboard/recruiter/jobs/${posting.id}/applicants`}
+                    className='hover:underline'
+                  >
+                    {posting.applicantCount}명
+                  </Link>
+                </TableCell>
                 <TableCell>{statusBadge(posting)}</TableCell>
                 <TableCell className='text-right'>
                   {/* 마감된 공고는 수정·마감 버튼을 보여 주지 않는다 (백엔드도 409 로 막음) */}

@@ -1,12 +1,11 @@
 package com.mjp1team.mjp1.ai.tool;
 
-import com.mjp1team.mjp1.ai.tool.dto.CertificateStat;
+import com.mjp1team.mjp1.ai.tool.dto.NameStat;
 import com.mjp1team.mjp1.ai.tool.dto.CompetitionReport;
 import com.mjp1team.mjp1.ai.tool.dto.MyAppliedPosting;
 import com.mjp1team.mjp1.ai.tool.dto.MyApplications;
 import com.mjp1team.mjp1.ai.tool.dto.OwnerNotice;
 import com.mjp1team.mjp1.ai.tool.dto.MyResumeSummary;
-import com.mjp1team.mjp1.ai.tool.dto.SkillStat;
 import com.mjp1team.mjp1.entity.Certificate;
 import com.mjp1team.mjp1.entity.Resume;
 import com.mjp1team.mjp1.entity.Role;
@@ -120,20 +119,20 @@ public class ResumeTools {
         Map<String, Long> skillCounts = others.stream()
                 .flatMap(p -> p.skills().stream())
                 .collect(Collectors.groupingBy(s -> s, Collectors.counting()));
-        List<SkillStat> topSkills = skillCounts.entrySet().stream()
+        List<NameStat> topSkills = skillCounts.entrySet().stream()
                 .sorted(Map.Entry.<String, Long>comparingByValue().reversed())
                 .limit(5)
-                .map(e -> new SkillStat(e.getKey(), (int) Math.round(e.getValue() * 100.0 / others.size())))
+                .map(e -> new NameStat(e.getKey(), (int) Math.round(e.getValue() * 100.0 / others.size())))
                 .toList();
 
         // 집계: 자격증별 보유 비율 Top 5 (한 사람이 같은 자격증을 여러 줄 적어도 1번만 센다)
         Map<String, Long> certificateCounts = others.stream()
                 .flatMap(p -> p.certificates().stream().distinct())
                 .collect(Collectors.groupingBy(c -> c, Collectors.counting()));
-        List<CertificateStat> topCertificates = certificateCounts.entrySet().stream()
+        List<NameStat> topCertificates = certificateCounts.entrySet().stream()
                 .sorted(Map.Entry.<String, Long>comparingByValue().reversed())
                 .limit(5)
-                .map(e -> new CertificateStat(e.getKey(), (int) Math.round(e.getValue() * 100.0 / others.size())))
+                .map(e -> new NameStat(e.getKey(), (int) Math.round(e.getValue() * 100.0 / others.size())))
                 .toList();
 
         // 내 이력서와 비교
@@ -141,11 +140,11 @@ public class ResumeTools {
         List<String> mySkills = myResume == null ? List.of() : MyResumeSummary.from(myResume).skills();
         List<String> myCertificates = myResume == null ? List.of() : certificateNames(myResume);
         List<String> missing = topSkills.stream()
-                .map(SkillStat::skill)
+                .map(NameStat::name)
                 .filter(s -> !mySkills.contains(s))
                 .toList();
         List<String> missingCertificates = topCertificates.stream()
-                .map(CertificateStat::certificate)
+                .map(NameStat::name)
                 .filter(c -> !myCertificates.contains(c))
                 .toList();
 

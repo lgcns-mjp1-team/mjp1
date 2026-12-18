@@ -2,6 +2,7 @@ package com.mjp1team.mjp1.service;
 
 import com.mjp1team.mjp1.dto.posting.JobPostingDTO;
 import com.mjp1team.mjp1.dto.search.PageResponse;
+import com.mjp1team.mjp1.repository.ApplicationRepository;
 import org.springframework.data.domain.Pageable;
 import com.mjp1team.mjp1.entity.JobPosting;
 import com.mjp1team.mjp1.entity.Member;
@@ -16,6 +17,9 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.time.LocalDate;
+import java.util.List;
+import java.util.Map;
+import java.util.stream.Collectors;
 
 /**
  * 채용공고 비즈니스 로직
@@ -28,6 +32,7 @@ import java.time.LocalDate;
 public class JobPostingService {
 
     private final JobPostingRepository jobPostingRepository;
+    private final ApplicationRepository applicationRepository;
     private final MemberRepository memberRepository;
 
     // 등록: 로그인한 채용담당자를 작성자로 넣어 저장한다
@@ -52,9 +57,13 @@ public class JobPostingService {
         return JobPostingDTO.Response.from(saved);
     }
 
-    // 조회
-    public JobPostingDTO.Response getJobPosting(Long jobPostingId) {
-        return JobPostingDTO.Response.from(findJobPosting(jobPostingId));
+    // 조회: 공고 작성자가 볼 때만 지원자 수를 함께 준다
+    public JobPostingDTO.Response getJobPosting(Long memberId, Long jobPostingId) {
+        JobPosting jobPosting = findJobPosting(jobPostingId);
+        Long applicantCount = jobPosting.isOwner(memberId)
+                ? applicationRepository.countByJobPostingId(jobPostingId)
+                : null;
+        return JobPostingDTO.Response.from(jobPosting, applicantCount);
     }
 
     // 내 공고 목록 (로그인한 채용담당자가 올린 공고만, 페이징)
@@ -68,7 +77,9 @@ public class JobPostingService {
                     memberId, PostingStatus.CLOSED, today, pageable);
             default -> jobPostingRepository.findByRecruiterId(memberId, pageable);   // ALL
         };
-        return PageResponse.from(postings.map(JobPostingDTO.Response::from));   // 엔티티 → 응답 DTO 로 변환
+        Map<Long, Long> counts = countApplicants(postings.getContent());   // 이 페이지 공고들의 지원자 수
+        return PageResponse.from(postings.map(
+                posting -> JobPostingDTO.Response.from(posting, counts.getOrDefault(posting.getId(), 0L))));
     }
 
     // 수정: 작성자 본인만, 마감된 공고는 수정 불가
@@ -109,6 +120,18 @@ public class JobPostingService {
 
         jobPosting.close();                                             // 변경 감지로 UPDATE
         return JobPostingDTO.Response.from(jobPosting);
+    }
+
+    // 공고 여러 개의 지원자 수를 { 공고id → 지원자 수 } 로 만든다
+    private Map<Long, Long> countApplicants(List<JobPosting> postings) {
+        if (postings.isEmpty()) {
+            return Map.of();   // 공고가 없으면 쿼리를 보내지 않는다
+        }
+        List<Long> ids = postings.stream().map(JobPosting::getId).toList();
+        return applicationRepository.countApplicantsByJobPostingIds(ids).stream()
+                .collect(Collectors.toMap(
+                        ApplicationRepository.ApplicantCount::getJobPostingId,
+                        ApplicationRepository.ApplicantCount::getApplicantCount));
     }
 
     // 공고 찾기 (없으면 404)

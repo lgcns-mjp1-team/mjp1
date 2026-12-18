@@ -12,9 +12,9 @@ public record CompetitionReport(
         Boolean appliedByMe,          // 본인이 이미 지원했는지
         Integer otherApplicantCount,  // 통계에 쓴 본인 제외 지원자 수
         Double avgCareerYears,
-        List<SkillStat> topSkills,
+        List<NameStat> topSkills,
         List<String> mySkillMissing,
-        List<CertificateStat> topCertificates,
+        List<NameStat> topCertificates,
         List<String> myCertificateMissing,
         String message
 ) {

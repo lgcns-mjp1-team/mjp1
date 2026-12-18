@@ -48,10 +48,12 @@ public class JobPostingController {
         return ResponseEntity.ok(ApiResponse.ok(jobPostingService.getMyJobPostings(memberId, status, pageable)));
     }
 
-    // 상세 조회 → 200 OK (없으면 404)
+    // 상세 조회 → 200 OK (없으면 404). 작성자가 보면 지원자 수도 함께
     @GetMapping("/{jobPostingId}")
-    public ResponseEntity<ApiResponse<JobPostingDTO.Response>> get(@PathVariable Long jobPostingId) {
-        return ResponseEntity.ok(ApiResponse.ok(jobPostingService.getJobPosting(jobPostingId)));
+    public ResponseEntity<ApiResponse<JobPostingDTO.Response>> get(
+            @AuthenticationPrincipal Long memberId,
+            @PathVariable Long jobPostingId) {
+        return ResponseEntity.ok(ApiResponse.ok(jobPostingService.getJobPosting(memberId, jobPostingId)));
     }
 
     // 수정 → 200 OK (남의 공고 403, 마감된 공고 409)
@@ -74,4 +76,5 @@ public class JobPostingController {
         return ResponseEntity.ok(ApiResponse.ok(
                 jobPostingService.closeJobPosting(memberId, jobPostingId), "채용공고가 마감되었습니다."));
     }
+
 }
