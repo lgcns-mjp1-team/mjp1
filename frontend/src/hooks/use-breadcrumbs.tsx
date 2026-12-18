@@ -20,6 +20,7 @@ const segmentTitles: Record<string, string> = {
   recruiter: '채용담당자',
   applicants: '지원자',
   applications: '지원',
+  resume: '이력서',
   resumes: '이력서',
   edit: '수정',
   new: '등록'
