@@ -67,7 +67,7 @@ export const recruiterNavGroups: NavGroup[] = [
     label: '메뉴',
     items: [
       {
-        title: '홈',
+        title: '내 공고',
         url: '/dashboard/recruiter/jobs',
         icon: 'product',
         isActive: false,
@@ -84,6 +84,20 @@ export const recruiterNavGroups: NavGroup[] = [
         title: '인재 추천',
         url: '/dashboard/recruiter/candidates',
         icon: 'user',
+        isActive: false,
+        items: []
+      },
+      {
+        title: '이력서 검색',
+        url: '/dashboard',
+        icon: 'search',
+        isActive: false,
+        items: []
+      },
+      {
+        title: '챗봇',
+        url: '/dashboard/chat',
+        icon: 'chat',
         isActive: false,
         items: []
       }
