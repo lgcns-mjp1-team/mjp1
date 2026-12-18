@@ -5,7 +5,7 @@ import com.mjp1team.mjp1.ai.rag.dto.JobRecommendationResponse;
 import com.mjp1team.mjp1.ai.tool.CurrentUserProvider;
 import com.mjp1team.mjp1.ai.tool.JobSearchTools;
 import com.mjp1team.mjp1.ai.tool.dto.JobPostingSummary;
-import com.mjp1team.mjp1.ai.tool.dto.JobSearchResult;
+import com.mjp1team.mjp1.ai.tool.dto.ToolResult;
 import com.mjp1team.mjp1.entity.JobPosting;
 import com.mjp1team.mjp1.entity.Role;
 import com.mjp1team.mjp1.repository.JobPostingRepository;
@@ -99,10 +99,10 @@ class JobSearchToolsTest {
             List<JobPosting> postings = List.of(posting(1L, 0, true), posting(2L, 0, false), posting(3L, 0, true));
             when(jobPostingRepository.findAllById(any())).thenReturn(postings);
 
-            JobSearchResult result = jobSearchTools.searchJobPostings("백엔드", null, null, null, toolContext);
+            ToolResult<JobPostingSummary> result = jobSearchTools.searchJobPostings("백엔드", null, null, null, toolContext);
 
             assertThat(result.message()).isNull();
-            assertThat(result.postings()).extracting(JobPostingSummary::jobPostingId).containsExactly(3L, 1L);
+            assertThat(result.items()).extracting(JobPostingSummary::jobPostingId).containsExactly(3L, 1L);
             assertThat(found).extracting(JobPostingSummary::jobPostingId).containsExactly(3L, 1L);
         }
 
@@ -114,9 +114,9 @@ class JobSearchToolsTest {
             List<JobPosting> postings = List.of(posting(1L, 3, true), posting(2L, 0, true));
             when(jobPostingRepository.findAllById(any())).thenReturn(postings);
 
-            JobSearchResult result = jobSearchTools.searchJobPostings("백엔드 신입", null, null, 0, toolContext);
+            ToolResult<JobPostingSummary> result = jobSearchTools.searchJobPostings("백엔드 신입", null, null, 0, toolContext);
 
-            assertThat(result.postings()).extracting(JobPostingSummary::jobPostingId).containsExactly(2L);
+            assertThat(result.items()).extracting(JobPostingSummary::jobPostingId).containsExactly(2L);
         }
 
         @Test
@@ -134,9 +134,9 @@ class JobSearchToolsTest {
         void noResult() {
             when(jobRagService.search(anyString(), anyInt(), any(), any())).thenReturn(List.of());
 
-            JobSearchResult result = jobSearchTools.searchJobPostings("없는 직무", "부산", null, null, toolContext);
+            ToolResult<JobPostingSummary> result = jobSearchTools.searchJobPostings("없는 직무", "부산", null, null, toolContext);
 
-            assertThat(result.postings()).isEmpty();
+            assertThat(result.items()).isEmpty();
             assertThat(result.message()).isNotBlank();
             assertThat(found).isEmpty();
         }
@@ -146,9 +146,9 @@ class JobSearchToolsTest {
         void recruiterDenied() {
             loginAsRecruiter();
 
-            JobSearchResult result = jobSearchTools.searchJobPostings("백엔드", null, null, null, toolContext);
+            ToolResult<JobPostingSummary> result = jobSearchTools.searchJobPostings("백엔드", null, null, null, toolContext);
 
-            assertThat(result.postings()).isEmpty();
+            assertThat(result.items()).isEmpty();
             assertThat(result.message()).contains("구직자만");
             verifyNoInteractions(jobRagService);
         }
@@ -165,9 +165,9 @@ class JobSearchToolsTest {
             when(jobRagService.recommend(ME)).thenReturn(List.of(new JobRecommendationResponse(
                     7L, "회사7", "백엔드 개발자", "백엔드", "Java", 0, "서울", LocalDate.of(2027, 1, 31), "Java 경험이 맞습니다.")));
 
-            JobSearchResult result = jobSearchTools.recommendJobsForMe(toolContext);
+            ToolResult<JobPostingSummary> result = jobSearchTools.recommendJobsForMe(toolContext);
 
-            assertThat(result.postings()).singleElement()
+            assertThat(result.items()).singleElement()
                     .satisfies(p -> {
                         assertThat(p.jobPostingId()).isEqualTo(7L);
                         assertThat(p.recommendationReason()).isEqualTo("Java 경험이 맞습니다.");
@@ -180,7 +180,7 @@ class JobSearchToolsTest {
         void noResume() {
             when(resumeRepository.existsByMemberId(ME)).thenReturn(false);
 
-            JobSearchResult result = jobSearchTools.recommendJobsForMe(toolContext);
+            ToolResult<JobPostingSummary> result = jobSearchTools.recommendJobsForMe(toolContext);
 
             assertThat(result.message()).contains("이력서");
             verifyNoInteractions(jobRagService);
@@ -191,7 +191,7 @@ class JobSearchToolsTest {
         void recruiterDenied() {
             loginAsRecruiter();
 
-            JobSearchResult result = jobSearchTools.recommendJobsForMe(toolContext);
+            ToolResult<JobPostingSummary> result = jobSearchTools.recommendJobsForMe(toolContext);
 
             assertThat(result.message()).contains("구직자만");
             verifyNoInteractions(jobRagService);

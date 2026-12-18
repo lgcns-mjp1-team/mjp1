@@ -5,8 +5,10 @@ import com.mjp1team.mjp1.ai.chat.dto.ChatResponse;
 import com.mjp1team.mjp1.ai.tool.CurrentUserProvider;
 import com.mjp1team.mjp1.ai.tool.JobSearchTools;
 import com.mjp1team.mjp1.ai.tool.ResumeTools;
+import com.mjp1team.mjp1.ai.tool.TalentRecommendTools;
 import com.mjp1team.mjp1.ai.tool.TalentSearchTools;
 import com.mjp1team.mjp1.ai.tool.dto.JobPostingSummary;
+import com.mjp1team.mjp1.ai.tool.dto.TalentCard;
 import com.mjp1team.mjp1.entity.Role;
 import org.springframework.ai.chat.client.ChatClient;
 import org.springframework.beans.factory.annotation.Value;
@@ -30,6 +32,7 @@ public class AiChatService {
                          ResumeTools resumeTools,
                          JobSearchTools jobSearchTools,
                          TalentSearchTools talentSearchTools,
+                         TalentRecommendTools talentRecommendTools,
                          CurrentUserProvider currentUserProvider,
                          @Value("classpath:/prompts/tool-system.st") Resource seekerPrompt,
                          @Value("classpath:/prompts/recruiter-system.st") Resource recruiterPrompt) {
@@ -39,7 +42,7 @@ public class AiChatService {
                 .build();
         this.recruiterClient = builder.clone()
                 .defaultSystem(recruiterPrompt)
-                .defaultTools(talentSearchTools)
+                .defaultTools(talentSearchTools, talentRecommendTools)
                 .build();
         this.currentUserProvider = currentUserProvider;
     }
@@ -50,14 +53,17 @@ public class AiChatService {
                 : UUID.randomUUID().toString();
 
         List<JobPostingSummary> found = new ArrayList<>();
+        List<TalentCard> talents = new ArrayList<>();
         ChatClient client = currentUserProvider.is(Role.RECRUITER) ? recruiterClient : seekerClient;
         String answer = client.prompt()
                 .user(request.message())
-                .toolContext(Map.of(JobSearchTools.FOUND_POSTINGS, found))
+                .toolContext(Map.of(
+                        JobSearchTools.FOUND_POSTINGS, found,
+                        TalentRecommendTools.FOUND_TALENTS, talents))
                 .call()
                 .content();
 
-        return new ChatResponse(conversationId, String.valueOf(answer), toRefs(found));
+        return new ChatResponse(conversationId, String.valueOf(answer), toRefs(found), uniqueTalents(talents));
     }
 
     private static List<ChatResponse.JobPostingRef> toRefs(List<JobPostingSummary> found) {
@@ -66,6 +72,12 @@ public class AiChatService {
             unique.putIfAbsent(p.jobPostingId(),
                     new ChatResponse.JobPostingRef(p.jobPostingId(), p.companyName(), p.title()));
         }
+        return List.copyOf(unique.values());
+    }
+
+    private static List<TalentCard> uniqueTalents(List<TalentCard> talents) {
+        Map<Long, TalentCard> unique = new LinkedHashMap<>();
+        talents.forEach(t -> unique.putIfAbsent(t.resumeId(), t));
         return List.copyOf(unique.values());
     }
 }

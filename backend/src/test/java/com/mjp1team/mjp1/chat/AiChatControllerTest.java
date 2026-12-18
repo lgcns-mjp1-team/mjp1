@@ -45,7 +45,7 @@ class AiChatControllerTest {
     @DisplayName("정상 질문 → 200, data 에 conversationId·answer·jobPostings")
     void chat_ok() throws Exception {
         when(aiChatService.chat(any())).thenReturn(
-                new ChatResponse(CONVERSATION_ID, "답변입니다.", List.of()));
+                new ChatResponse(CONVERSATION_ID, "답변입니다.", List.of(), List.of()));
 
         mockMvc.perform(post("/api/ai/chat")
                         .contentType(MediaType.APPLICATION_JSON)
