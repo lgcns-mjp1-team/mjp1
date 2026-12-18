@@ -1,6 +1,7 @@
 'use client';
 
 import { useCallback, useEffect, useState } from 'react';
+import Link from 'next/link';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
@@ -19,7 +20,22 @@ interface SearchExplorerProps {
   accessToken?: string;
 }
 
+function getRoleFromToken(token?: string): string | null {
+  try {
+    const raw =
+      token ?? (typeof window !== 'undefined' ? localStorage.getItem('accessToken') : null);
+    if (!raw) return null;
+    const payload = raw.split('.')[1];
+    if (!payload) return null;
+    const decoded = JSON.parse(atob(payload.replace(/-/g, '+').replace(/_/g, '/')));
+    return typeof decoded.role === 'string' ? decoded.role.toUpperCase() : null;
+  } catch {
+    return null;
+  }
+}
+
 export function SearchExplorer({ accessToken }: SearchExplorerProps) {
+  const [role, setRole] = useState<string | null>(null);
   const [tab, setTab] = useState<SearchTab>('jobs');
   const [keyword, setKeyword] = useState('');
   const [skill, setSkill] = useState('');
@@ -32,6 +48,12 @@ export function SearchExplorer({ accessToken }: SearchExplorerProps) {
   const [resumePage, setResumePage] = useState<PageResponse<ResumeSummaryResponse> | null>(null);
   const [loading, setLoading] = useState(true);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
+
+  const canSearchResumes = role === 'RECRUITER' || role === 'ROLE_RECRUITER';
+
+  useEffect(() => {
+    setRole(getRoleFromToken(accessToken));
+  }, [accessToken]);
 
   const executeSearch = useCallback(
     async (targetTab: SearchTab, targetPage: number) => {
@@ -103,6 +125,7 @@ export function SearchExplorer({ accessToken }: SearchExplorerProps) {
   };
 
   const handleTabChange = (nextTab: SearchTab) => {
+    if (nextTab === 'resumes' && !canSearchResumes) return;
     setTab(nextTab);
     setPage(0);
     void triggerSearch(nextTab, 0);
@@ -133,13 +156,15 @@ export function SearchExplorer({ accessToken }: SearchExplorerProps) {
           >
             채용공고 검색
           </Button>
-          <Button
-            type='button'
-            variant={tab === 'resumes' ? 'default' : 'outline'}
-            onClick={() => handleTabChange('resumes')}
-          >
-            공개 이력서 검색
-          </Button>
+          {canSearchResumes && (
+            <Button
+              type='button'
+              variant={tab === 'resumes' ? 'default' : 'outline'}
+              onClick={() => handleTabChange('resumes')}
+            >
+              공개 이력서 검색
+            </Button>
+          )}
         </div>
       </div>
 
@@ -194,42 +219,45 @@ export function SearchExplorer({ accessToken }: SearchExplorerProps) {
             </Card>
           ) : (
             jobPage.content.map((job) => (
-              <Card key={job.id}>
-                <CardHeader className='pb-2'>
-                  <div className='flex items-center justify-between gap-2'>
-                    <CardTitle className='text-lg'>{job.title}</CardTitle>
-                    <span className='text-sm text-muted-foreground'>{job.companyName}</span>
-                  </div>
-                </CardHeader>
-                <CardContent className='space-y-2 text-sm'>
-                  <div className='flex flex-wrap gap-2 text-muted-foreground'>
-                    <span>지역: {job.location || '-'}</span>
-                    <span>·</span>
-                    <span>
-                      경력: {job.careerYears !== null ? `${job.careerYears}년 이하` : '무관/미기재'}
-                    </span>
-                    {job.deadline && (
-                      <>
-                        <span>·</span>
-                        <span>마감일: {job.deadline}</span>
-                      </>
-                    )}
-                  </div>
-                  <div className='flex flex-wrap gap-1.5'>
-                    {job.requiredSkills?.map((s) => (
-                      <Badge key={s} variant='secondary'>
-                        {s}
-                      </Badge>
-                    ))}
-                  </div>
-                </CardContent>
-              </Card>
+              <Link key={job.id} href={`/dashboard/jobs/${job.id}`} className='block'>
+                <Card className='transition-colors hover:bg-muted/50'>
+                  <CardHeader className='pb-2'>
+                    <div className='flex items-center justify-between gap-2'>
+                      <CardTitle className='text-lg'>{job.title}</CardTitle>
+                      <span className='text-sm text-muted-foreground'>{job.companyName}</span>
+                    </div>
+                  </CardHeader>
+                  <CardContent className='space-y-2 text-sm'>
+                    <div className='flex flex-wrap gap-2 text-muted-foreground'>
+                      <span>지역: {job.location || '-'}</span>
+                      <span>·</span>
+                      <span>
+                        경력:{' '}
+                        {job.careerYears !== null ? `${job.careerYears}년 이하` : '무관/미기재'}
+                      </span>
+                      {job.deadline && (
+                        <>
+                          <span>·</span>
+                          <span>마감일: {job.deadline}</span>
+                        </>
+                      )}
+                    </div>
+                    <div className='flex flex-wrap gap-1.5'>
+                      {job.requiredSkills?.map((s) => (
+                        <Badge key={s} variant='secondary'>
+                          {s}
+                        </Badge>
+                      ))}
+                    </div>
+                  </CardContent>
+                </Card>
+              </Link>
             ))
           )}
         </div>
       )}
 
-      {tab === 'resumes' && resumePage && (
+      {canSearchResumes && tab === 'resumes' && resumePage && (
         <div className='space-y-3'>
           {resumePage.content.length === 0 ? (
             <Card>
@@ -239,31 +267,35 @@ export function SearchExplorer({ accessToken }: SearchExplorerProps) {
             </Card>
           ) : (
             resumePage.content.map((resume) => (
-              <Card key={resume.id}>
-                <CardHeader className='pb-2'>
-                  <div className='flex items-center justify-between gap-2'>
-                    <CardTitle className='text-lg'>{resume.title}</CardTitle>
-                    <span className='text-sm text-muted-foreground'>{resume.candidateName}</span>
-                  </div>
-                </CardHeader>
-                <CardContent className='space-y-2 text-sm'>
-                  <div className='flex flex-wrap gap-2 text-muted-foreground'>
-                    <span>지역: {resume.location || '-'}</span>
-                    <span>·</span>
-                    <span>
-                      경력:{' '}
-                      {resume.careerYears !== null ? `${resume.careerYears}년 이상` : '신입/미기재'}
-                    </span>
-                  </div>
-                  <div className='flex flex-wrap gap-1.5'>
-                    {resume.skills?.map((s) => (
-                      <Badge key={s} variant='secondary'>
-                        {s}
-                      </Badge>
-                    ))}
-                  </div>
-                </CardContent>
-              </Card>
+              <Link key={resume.id} href={`/dashboard/resumes/${resume.id}`} className='block'>
+                <Card className='transition-colors hover:bg-muted/50'>
+                  <CardHeader className='pb-2'>
+                    <div className='flex items-center justify-between gap-2'>
+                      <CardTitle className='text-lg'>{resume.title}</CardTitle>
+                      <span className='text-sm text-muted-foreground'>{resume.candidateName}</span>
+                    </div>
+                  </CardHeader>
+                  <CardContent className='space-y-2 text-sm'>
+                    <div className='flex flex-wrap gap-2 text-muted-foreground'>
+                      <span>지역: {resume.location || '-'}</span>
+                      <span>·</span>
+                      <span>
+                        경력:{' '}
+                        {resume.careerYears !== null
+                          ? `${resume.careerYears}년 이상`
+                          : '신입/미기재'}
+                      </span>
+                    </div>
+                    <div className='flex flex-wrap gap-1.5'>
+                      {resume.skills?.map((s) => (
+                        <Badge key={s} variant='secondary'>
+                          {s}
+                        </Badge>
+                      ))}
+                    </div>
+                  </CardContent>
+                </Card>
+              </Link>
             ))
           )}
         </div>
