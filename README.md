@@ -1,8 +1,8 @@
 <div align="center">
 
-# 서비스 이름 (미정)
+# Career Catcher (캐리어캐처)
 
-AI 기반 구인·구직 양방향 매칭 서비스
+이력서와 채용공고를 양방향으로 이어 주는 AI 매칭 서비스
 
 LG CNS AM Inspire Camp 7기 미니프로젝트 5조 (6명 · 12/15 ~ 12/21)
 
@@ -10,36 +10,46 @@ LG CNS AM Inspire Camp 7기 미니프로젝트 5조 (6명 · 12/15 ~ 12/21)
 
 ## 팀원
 
-| 이름   | GitHub                                           | 역할             | 담당 기능            |
-| ------ | ------------------------------------------------ | ---------------- | -------------------- |
-| 김지윤 | [@jiyun1006](https://github.com/jiyun1006)       | 팀장 · 공통 설정 | 회원·인증, 지원 관리 |
-| 이도경 | [@didrodldk](https://github.com/didrodldk)       | BE · FE          | 구직자 관리          |
-| 신예진 | [@angella4724](https://github.com/angella4724)   | BE · FE          | 채용담당자 관리      |
-| 백지원 | [@jiwon-lab](https://github.com/jiwon-lab)       | BE · FE · AI     | AI 채용공고 RAG      |
-| 김영섭 | [@yskim6559](https://github.com/yskim6559)       | BE · FE · AI     | AI 이력서 Tool       |
-| 함세현 | [@tpgusfpwjsem](https://github.com/tpgusfpwjsem) | BE · FE          | 목록·검색            |
+| 이름   | GitHub                                           | 역할             | 담당 기능                                                                                         |
+| ------ | ------------------------------------------------ | ---------------- | ------------------------------------------------------------------------------------------------- |
+| 김지윤 | [@jiyun1006](https://github.com/jiyun1006)       | 팀장 · 공통 설정 | 회원가입·로그인(JWT), 역할 구분, 채용담당자 지원자 관리(목록·합격/불합격), 공통 레이아웃·사이드바 |
+| 이도경 | [@didrodldk](https://github.com/didrodldk)       | BE · FE          | 이력서 등록·수정·공개 설정, 마이페이지, 공고 지원·취소·내 지원 내역, 지원자 이력서 상세 보기      |
+| 신예진 | [@angella4724](https://github.com/angella4724)   | BE · FE          | 채용공고 등록·수정·삭제, 내 공고 목록, 공고 상세(지원자 수·소유자 버튼), 시드 공고                |
+| 백지원 | [@jiwon-lab](https://github.com/jiwon-lab)       | BE · FE · AI     | 공고 RAG, 이력서·공고 매칭 점수, 맞춤 공고 추천                                                   |
+| 김영섭 | [@yskim6559](https://github.com/yskim6559)       | BE · FE · AI     | AI 채용 도우미(챗봇), 이력서·지원 조회 Tool, 인재 추천                                            |
+| 함세현 | [@tpgusfpwjsem](https://github.com/tpgusfpwjsem) | BE · FE          | 공고 조건 검색(기술·경력·지역)·페이징, 채용담당자 이력서 검색                                     |
 
-> 1인 1기능 원칙, 각자 맡은 기능의 BE·FE를 함께 개발합니다. 세부 기능은 확정 후 업데이트합니다.
+> 1인 1기능 원칙, 각자 맡은 기능의 BE·FE를 함께 개발합니다.
 
 ## 서비스 소개
 
 구직자는 이력서를 등록하면 나에게 맞는 채용공고를 추천받고, 채용담당자는 공고를 등록하면 잘 맞는 인재를 추천받는 양방향 매칭 서비스입니다.
 
-| 사용자     | 할 수 있는 일                                              |
-| ---------- | ---------------------------------------------------------- |
-| 구직자     | 이력서 등록 → 맞춤 공고 추천 → 지원 → 지원 결과 확인       |
-| 채용담당자 | 공고 등록 → 추천 인재 확인 → 지원자 관리 (서류합격/불합격) |
+| 사용자     | 할 수 있는 일                                                                        |
+| ---------- | ------------------------------------------------------------------------------------ |
+| 구직자     | 이력서 등록 → 공고 검색 → AI 채용 도우미로 맞춤 공고 추천 → 지원 → 지원 결과 확인    |
+| 채용담당자 | 공고 등록 → 지원자 관리 (서류합격/불합격) → 이력서 검색 → AI 채용 도우미로 인재 추천 |
 
-| 기능            | 설명                                                     |
-| --------------- | -------------------------------------------------------- |
-| 인증            | 회원가입·로그인 (JWT), 구직자/채용담당자 역할 구분       |
-| 구직자 관리     | 이력서 등록·수정, 공개 여부 설정                         |
-| 채용담당자 관리 | 채용공고 등록·수정                                       |
-| 지원 관리       | 공고 지원, 내 지원 내역, 지원자 목록·상태 변경           |
-| 목록·검색       | 공고 조건 검색(기술·경력·지역) + 페이징, 인재 검색       |
-| AI 챗봇         | RAG로 채용공고 질의응답, Tool로 내 이력서·지원 정보 조회 |
+| 기능           | 설명                                                                                            |
+| -------------- | ----------------------------------------------------------------------------------------------- |
+| 인증           | 회원가입·로그인 (JWT), 구직자/채용담당자 역할 구분                                              |
+| 이력서 관리    | 이력서 등록·수정, 공개 여부 설정 (구직자)                                                       |
+| 채용공고 관리  | 채용공고 등록·수정·삭제, 내 공고 목록 (채용담당자)                                              |
+| 지원 관리      | 공고 지원·취소, 내 지원 내역, 전체 지원자 목록·상태 변경, 지원자 이력서 상세                    |
+| 목록·검색      | 공고 조건 검색(기술·경력·지역) + 페이징, 이력서 검색(채용담당자 전용)                           |
+| AI 채용 도우미 | RAG로 채용공고 질의응답·맞춤 공고 추천, Tool로 내 이력서·지원 정보 조회, 채용담당자는 인재 추천 |
 
-> 세부 기능·화면 경로는 확정 후 업데이트합니다.
+## 산출물 문서
+
+| 번호 | 문서                                                     |
+| ---- | -------------------------------------------------------- |
+| 1    | [프로젝트 계획서](docs/1.프로젝트계획서.md)              |
+| 2    | [시스템 아키텍처 설계서](docs/2.시스템아키텍쳐설계서.md) |
+| 3    | [데이터베이스 설계서](docs/3.%20데이터베이스설계서.md)   |
+| 4    | [API 설계서](docs/4.API설계서.md)                        |
+| 5    | [Backend 개발 명세서](docs/5.Backend개발명세서.md)       |
+| 6    | [Frontend 개발 명세서](docs/6.Frontend개발명세서.md)     |
+| 7    | [AI 모듈 연동 명세서](docs/7.AI모듈연동명세서.md)        |
 
 ## 기술 스택
 
@@ -49,7 +59,7 @@ LG CNS AM Inspire Camp 7기 미니프로젝트 5조 (6명 · 12/15 ~ 12/21)
 | AI       | ![Spring AI](https://img.shields.io/badge/Spring_AI_2.0.3-6DB33F?style=flat-square&logo=spring&logoColor=white) ![OpenAI](https://img.shields.io/badge/gpt--4o--mini-412991?style=flat-square&logo=openai&logoColor=white) ![Embedding](https://img.shields.io/badge/text--embedding--3--small-412991?style=flat-square&logo=openai&logoColor=white)                                                                                                                                                                                                                        |
 | DB       | ![MariaDB](https://img.shields.io/badge/MariaDB-003545?style=flat-square&logo=mariadb&logoColor=white) ![PGvector](https://img.shields.io/badge/PostgreSQL_PGvector-4169E1?style=flat-square&logo=postgresql&logoColor=white)                                                                                                                                                                                                                                                                                                                                               |
 | Frontend | ![Next.js](https://img.shields.io/badge/Next.js_16-000000?style=flat-square&logo=nextdotjs&logoColor=white) ![React](https://img.shields.io/badge/React_19-61DAFB?style=flat-square&logo=react&logoColor=black) ![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?style=flat-square&logo=typescript&logoColor=white) ![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS_4-06B6D4?style=flat-square&logo=tailwindcss&logoColor=white) ![shadcn/ui](https://img.shields.io/badge/shadcn%2Fui-000000?style=flat-square&logo=shadcnui&logoColor=white)        |
-| 협업     | ![ESLint](https://img.shields.io/badge/ESLint-4B32C3?style=flat-square&logo=eslint&logoColor=white) ![Prettier](https://img.shields.io/badge/Prettier-F7B93E?style=flat-square&logo=prettier&logoColor=black) ![Husky](https://img.shields.io/badge/husky_+_lint--staged-000000?style=flat-square) ![GitHub](https://img.shields.io/badge/GitHub-181717?style=flat-square&logo=github&logoColor=white)                                                                                                                                                                      |
+| 협업     | ![oxlint](https://img.shields.io/badge/oxlint-1F2937?style=flat-square) ![oxfmt](https://img.shields.io/badge/oxfmt-1F2937?style=flat-square) ![Husky](https://img.shields.io/badge/husky_+_lint--staged-000000?style=flat-square) ![GitHub](https://img.shields.io/badge/GitHub-181717?style=flat-square&logo=github&logoColor=white)                                                                                                                                                                                                                                      |
 
 ## 시작하기
 
@@ -110,8 +120,8 @@ cp .env.example .env.local
 npm run dev
 ```
 
-- VS Code 추천 확장(Prettier, ESLint) 알림이 뜨면 Install 해 주세요.
-- 저장 시 자동 포맷 → 커밋 시 lint-staged로 한 번 더 검사
+- VS Code 추천 확장 알림이 뜨면 Install 해 주세요.
+- 커밋 시 lint-staged로 검사합니다.
 
 ### 환경변수
 
@@ -153,17 +163,18 @@ npm run dev
 - Spring AI는 별도 서버가 아니라 Backend 안의 라이브러리 (`ai/` 패키지)
 - RDB(MariaDB)와 Vector DB(PGvector) 분리
 - 프론트엔드는 LLM 직접 호출 금지 → 모든 AI 요청은 백엔드 경유
+- LLM에는 이름·연락처 같은 개인정보를 보내지 않습니다.
 
 ### 데이터 모델
 
-| 엔티티      | 설명                        | 주요 필드                                            |
-| ----------- | --------------------------- | ---------------------------------------------------- |
-| Member      | 회원 (구직자/채용담당자)    | email, password, name, role                          |
-| Resume      | 이력서 (회원 1:1)           | member, title, skills, careerYears, isPublic         |
-| JobPosting  | 채용공고 (채용담당자 N:1)   | member, companyName, title, requiredSkills, deadline |
-| Application | 지원 (이력서 N:1, 공고 N:1) | resume, jobPosting, status                           |
+| 엔티티      | 설명                        | 주요 필드                                               |
+| ----------- | --------------------------- | ------------------------------------------------------- |
+| Member      | 회원 (구직자/채용담당자)    | email, password, name, role                             |
+| Resume      | 이력서 (회원 1:1)           | member, title, skills, careerYears, isPublic            |
+| JobPosting  | 채용공고 (채용담당자 N:1)   | recruiter, companyName, title, requiredSkills, deadline |
+| Application | 지원 (이력서 N:1, 공고 N:1) | resume, jobPosting, status                              |
 
-> 상세 필드는 [데이터베이스 설계서](docs/3.데이터베이스설계서.md) 참고. 확정 후 업데이트합니다.
+> 상세 필드는 [데이터베이스 설계서](docs/3.%20데이터베이스설계서.md) 참고.
 
 ## 폴더 구조
 
@@ -175,21 +186,17 @@ mjp1/
 │   └── src/main/
 │       ├── java/com/mjp1team/mjp1/
 │       │   ├── BackendApplication.java
-│       │   ├── config/         ← 공통 설정(Security, CORS, DataSource, AI 등)
-│       │   ├── (도메인)/      ← 도메인별 패키지
+│       │   ├── controller/ service/ repository/ entity/ dto/ exception/ security/ config/
 │       │   └── ai/             ← Spring AI (Chat, RAG, Tool)
 │       └── resources/
 │           ├── application.properties
 │           └── prompts/        ← 프롬프트 템플릿 (.st)
-├── frontend/                   ← Next.js (App Router)
+├── frontend/                   ← Next.js (App Router, src/)
 │   ├── .env.example
-│   ├── app/                    ← 페이지
-│   ├── components/             ← 화면 컴포넌트 (ui/는 shadcn)
-│   └── lib/                    ← 공용 로직
+│   └── src/                    ← app(페이지), components, lib, stores
+├── docs/                       ← 산출물 문서 7종
 └── README.md
 ```
-
-> 도메인 패키지, `prompts/`는 생성 예정. 구조가 정해지면 실제와 맞춰 주세요.
 
 ## 브랜치 전략
 
@@ -237,7 +244,7 @@ com.mjp1team.mjp1
 | `ai/`                                            | `ai/rag/`, `ai/tool/`, `ai/chat/`처럼 기능별로 나누고, 그 안에서는 Controller·Service·DTO 파일을 하위 폴더 없이 같이 둠                                                               |
 
 - **엔티티는 공용 `entity/` 하나만 사용합니다.** 담당자가 아닌 사람이 `Member`, `Resume`, `JobPosting` 등을 새로 만들지 않습니다. 필요한 엔티티가 아직 없으면 담당자에게 먼저 PR을 올려 달라고 요청해 주세요. 같은 이름의 `@Entity`가 둘이면 서버가 뜨지 않을 수 있습니다.
-- 담당 엔티티: Member(김지윤), Resume(이도경), JobPosting(신예진)
+- 담당 엔티티: Member(김지윤), Resume(이도경), JobPosting(신예진), Application(이도경)
 
 ### DTO · 엔티티 규칙
 
@@ -336,10 +343,10 @@ feat(ai): 업무 조회 Tool 추가
 
 `frontend/`에서 `npm install`을 한 번 하면 **레포 전체**에 Git 훅이 설치됩니다.
 
-| 시점                       | 하는 일                                              |
-| -------------------------- | ---------------------------------------------------- |
-| 커밋 직전 (`pre-commit`)   | 스테이징된 프론트 파일에 ESLint · Prettier 자동 적용 |
-| 커밋 메시지 (`commit-msg`) | 형식이 틀리면 커밋 거부                              |
+| 시점                       | 하는 일                                             |
+| -------------------------- | --------------------------------------------------- |
+| 커밋 직전 (`pre-commit`)   | 스테이징된 프론트 파일에 lint-staged 검사·포맷 적용 |
+| 커밋 메시지 (`commit-msg`) | 형식이 틀리면 커밋 거부                             |
 
 ```
 ✅ feat: 로그인 API 추가
@@ -369,4 +376,4 @@ feat(ai): 업무 조회 Tool 추가
 - **구버전 API 사용 금지** (`WebSecurityConfigurerAdapter`, jjwt 0.11 문법 등)
 - AI 도구 사용 가능, 단 **본인 코드는 본인이 설명할 수 있어야 함** (발표 Q&A)
 - **패키지·의존성 추가는 팀 공유 후** 진행, `package-lock.json` / `pom.xml` 변경 함께 커밋
-- 패키지·DTO·예외위 "코드 컨벤션"을 따릅니다. 엔티티는 담당자만 만들고, 공통 파일은 팀장만 수정합니다.
+- 패키지·DTO·예외는 위 "코드 컨벤션"을 따릅니다. 엔티티는 담당자만 만들고, 공통 파일은 팀장만 수정합니다.
