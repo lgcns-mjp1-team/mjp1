@@ -14,13 +14,14 @@ import { cn } from '@/lib/utils';
 import { useMeStore } from '@/stores/me';
 
 import { aiChatMutations } from '../api/queries';
-import type { JobPostingRef } from '../api/types';
+import type { JobPostingRef, TalentCard } from '../api/types';
 
 interface ChatMessage {
   id: string;
   role: 'user' | 'assistant';
   content: string;
   jobPostings?: JobPostingRef[];
+  talents?: TalentCard[];
 }
 
 // 구직자 추천 질문
@@ -43,7 +44,7 @@ const RECRUITER_QUESTIONS = [
     title: '맞춤 인재 추천',
     question: '내 채용공고에 적합한 인재를 추천해 줘.',
     prompt:
-      '내 채용공고의 직무, 요구 기술, 경력 조건을 기준으로 적합한 공개 이력서의 인재를 추천해 줘. 지원 여부를 확인할 수 있다면 이미 지원한 인재는 별도로 표시해 줘. 공고 정보를 조회할 수 없다면 필요한 직무와 기술 조건을 질문해 줘. 확인되지 않은 정보는 추측하지 마.'
+      '내가 등록한 채용공고를 먼저 조회하고, 모집 중인 공고를 기준으로 recommendTalentsForPosting 도구를 사용해 인재를 추천해 줘. 일반 인재 검색은 사용하지 마.'
   }
 ];
 
@@ -71,13 +72,14 @@ export function AiChat(): ReactElement {
     ...aiChatMutations.send(),
 
     onSuccess: (response) => {
-      setConversationId(response.conversationId);
+      console.log('추천 인재 데이터:', response.talents);
 
       const aiMessage: ChatMessage = {
         id: crypto.randomUUID(),
         role: 'assistant',
         content: response.answer,
-        jobPostings: response.jobPostings ?? []
+        jobPostings: response.jobPostings ?? [],
+        talents: response.talents ?? []
       };
 
       setMessages((previous) => [...previous, aiMessage]);
@@ -229,6 +231,48 @@ export function AiChat(): ReactElement {
                   ) : (
                     <div className='text-base leading-relaxed whitespace-pre-wrap wrap-break-word'>
                       {message.content}
+                    </div>
+                  )}
+                  {/* 채용담당자 추천 인재 카드 */}
+                  {isRecruiter && message.talents && message.talents.length > 0 && (
+                    <div className='grid gap-2'>
+                      {message.talents.map((talent, index) => (
+                        <Link
+                          key={talent.resumeId}
+                          href={`/dashboard/resumes/${talent.resumeId}`}
+                          className='hover:bg-muted flex items-start justify-between gap-3 rounded-xl border p-4 transition-colors'
+                        >
+                          <div className='min-w-0 space-y-1'>
+                            <div className='flex items-center gap-2'>
+                              <span className='text-muted-foreground text-sm'>{index + 1}</span>
+
+                              <p className='text-base font-semibold'>{talent.name}</p>
+
+                              <span
+                                className={cn(
+                                  'rounded-full border px-2 py-0.5 text-xs',
+                                  talent.applied === 'O'
+                                    ? 'bg-primary text-primary-foreground'
+                                    : 'text-muted-foreground'
+                                )}
+                              >
+                                {talent.applied === 'O' ? '지원함' : '미지원'}
+                              </span>
+                            </div>
+
+                            <p className='text-muted-foreground text-sm'>{talent.email}</p>
+
+                            <p className='text-sm'>
+                              {talent.careerYears === 0 ? '신입' : `경력 ${talent.careerYears}년`} ·{' '}
+                              {talent.desiredJob}
+                            </p>
+
+                            <p className='text-sm'>{talent.recommendationReason}</p>
+                          </div>
+
+                          <Icons.chevronRight className='size-5 shrink-0' />
+                        </Link>
+                      ))}
                     </div>
                   )}
 

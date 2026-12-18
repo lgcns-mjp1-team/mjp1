@@ -13,4 +13,15 @@ export interface ChatResponse {
   conversationId: string;
   answer: string;
   jobPostings: JobPostingRef[] | null;
+  talents: TalentCard[] | null;
+}
+
+export interface TalentCard {
+  resumeId: number;
+  name: string;
+  email: string;
+  careerYears: number;
+  desiredJob: string;
+  applied: 'O' | 'X';
+  recommendationReason: string;
 }
