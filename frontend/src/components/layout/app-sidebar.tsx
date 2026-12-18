@@ -268,19 +268,15 @@ function NavUser() {
               (alignOffset -8); 8px gap when expanded, 16px off the icon rail.
               Mobile: opens upwards inside the sheet. */}
           <DropdownMenuContent
-            className={isMobile ? 'w-(--anchor-width) min-w-60' : 'w-64'}
+            className={isMobile ? 'w-(--anchor-width) min-w-60 p-0' : 'w-36 p-0'}
             side={isMobile ? 'top' : 'right'}
             align={isMobile ? 'start' : 'end'}
-            sideOffset={isMobile ? 4 : railMenu ? 16 : 8}
-            alignOffset={isMobile ? 0 : -8}
+            sideOffset={isMobile ? 4 : railMenu ? 16 : 12}
+            alignOffset={0}
           >
             <DropdownMenuGroup>
-              <DropdownMenuLabel>Account</DropdownMenuLabel>
-              <DropdownMenuItem onClick={() => router.push('/dashboard/settings')}>
-                <Icons.settings />
-                Settings
-              </DropdownMenuItem>
               <DropdownMenuItem
+                className='h-12'
                 onClick={() => {
                   useMeStore.getState().setMe(null);
                   localStorage.removeItem('accessToken');

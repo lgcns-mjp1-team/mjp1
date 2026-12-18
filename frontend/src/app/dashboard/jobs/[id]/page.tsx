@@ -9,6 +9,7 @@ import { ApplyButton } from '@/components/application/ApplyButton';
 import { useMeStore } from '@/stores/me';
 import { cn } from '@/lib/utils';
 import { api } from '@/lib/api';
+import { useBreadcrumbStore } from '@/stores/breadcrumb';
 
 // 백엔드 JobPostingDTO.Response 와 같은 모양
 type JobPosting = {
@@ -35,7 +36,18 @@ export default function JobPostingDetailPage() {
   const [posting, setPosting] = useState<JobPosting | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
+  const setTitle = useBreadcrumbStore((s) => s.setTitle);
 
+  // 처음 열릴 때 불러온다 (기존 그대로)
+  useEffect(() => {
+    loadPosting();
+  }, [id]);
+
+  // 공고를 불러오면 브레드크럼 제목으로 넘긴다 (새로 추가)
+  useEffect(() => {
+    if (posting) setTitle(`${posting.companyName} - ${posting.title}`);
+    return () => setTitle(null);
+  }, [posting, setTitle]);
   // 공고 불러오기
   async function loadPosting() {
     setLoading(true);

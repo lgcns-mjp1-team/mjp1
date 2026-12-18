@@ -38,7 +38,7 @@ export const seekerNavGroups: NavGroup[] = [
     label: '메뉴',
     items: [
       {
-        title: '대시보드',
+        title: '홈',
         url: '/dashboard/overview',
         icon: 'dashboard',
         isActive: false,
@@ -67,14 +67,7 @@ export const recruiterNavGroups: NavGroup[] = [
     label: '메뉴',
     items: [
       {
-        title: '대시보드',
-        url: '/dashboard/overview',
-        icon: 'dashboard',
-        isActive: false,
-        items: []
-      },
-      {
-        title: '내 공고',
+        title: '홈',
         url: '/dashboard/recruiter/jobs',
         icon: 'product',
         isActive: false,
@@ -88,9 +81,9 @@ export const recruiterNavGroups: NavGroup[] = [
         items: []
       },
       {
-        title: '이력서 검색',
-        url: '/dashboard/recruiter/resumes',
-        icon: 'forms',
+        title: '인재 추천',
+        url: '/dashboard/recruiter/candidates',
+        icon: 'user',
         isActive: false,
         items: []
       }
