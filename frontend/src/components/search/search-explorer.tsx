@@ -267,7 +267,7 @@ export function SearchExplorer({ accessToken }: SearchExplorerProps) {
             </Card>
           ) : (
             resumePage.content.map((resume) => (
-              <Link key={resume.id} href={`/dashboard/resume/${resume.id}`} className='block'>
+              <Link key={resume.id} href={`/dashboard/resumes/${resume.id}`} className='block'>
                 <Card className='transition-colors hover:bg-muted/50'>
                   <CardHeader className='pb-2'>
                     <div className='flex items-center justify-between gap-2'>
