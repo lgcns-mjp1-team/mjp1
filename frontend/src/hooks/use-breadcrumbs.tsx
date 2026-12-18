@@ -20,7 +20,7 @@ const segmentTitles: Record<string, string> = {
   recruiter: '채용담당자',
   applicants: '지원자',
   applications: '지원',
-  candidates: '인재 추천',
+  talents: '인재 추천',
   resumes: '이력서',
   edit: '수정',
   new: '등록'
@@ -43,7 +43,9 @@ export function useBreadcrumbs() {
     // 역할별 홈: 채용담당자는 내 공고, 구직자는 공고 검색
     const homeLink = isRecruiter ? RECRUITER_HOME : '/dashboard';
     // 채용담당자 전용 화면(/dashboard/recruiter/...)인지
-    const inRecruiterArea = isRecruiter && pathname.startsWith('/dashboard/recruiter');
+    const inRecruiterArea =
+      isRecruiter &&
+      (pathname.startsWith('/dashboard/recruiter') || pathname.startsWith('/dashboard/resumes'));
 
     // 홈 화면은 "홈" 하나만 보여 준다
     if (pathname === '/dashboard' || pathname === '/dashboard/overview') {
@@ -68,6 +70,8 @@ export function useBreadcrumbs() {
         title = detailTitle ?? '상세';
       } else if (inRecruiterArea && segment === 'jobs') {
         title = '내 공고';
+      } else if (inRecruiterArea && segment === 'resumes') {
+        title = '이력서 검색';
       } else {
         title = segmentTitles[segment] ?? segment;
       }

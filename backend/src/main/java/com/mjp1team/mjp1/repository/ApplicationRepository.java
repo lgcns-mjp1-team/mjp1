@@ -1,6 +1,7 @@
 package com.mjp1team.mjp1.repository;
 
 import com.mjp1team.mjp1.entity.Application;
+import com.mjp1team.mjp1.entity.ApplicationStatus;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.jpa.repository.JpaRepository;
@@ -49,4 +50,20 @@ public interface ApplicationRepository extends JpaRepository<Application, Long> 
             + "where a.jobPosting.id = :postingId",
             countQuery = "select count(a) from Application a where a.jobPosting.id = :postingId")
     Page<Application> findApplicants(@Param("postingId") Long postingId, Pageable pageable);
+
+    // 내 모든 공고에 들어온 지원 (전체 지원자 화면용, 최신순)
+    @Query(value = "select a from Application a join fetch a.resume r join fetch r.member "
+            + "join fetch a.jobPosting p where p.recruiter.id = :recruiterId "
+            + "order by a.createdAt desc",
+            countQuery = "select count(a) from Application a where a.jobPosting.recruiter.id = :recruiterId")
+    Page<Application> findReceived(@Param("recruiterId") Long recruiterId, Pageable pageable);
+
+    // 같은 조회 + 상태 필터 (지원완료 / 서류합격 / 불합격)
+    @Query(value = "select a from Application a join fetch a.resume r join fetch r.member "
+            + "join fetch a.jobPosting p where p.recruiter.id = :recruiterId and a.status = :status "
+            + "order by a.createdAt desc",
+            countQuery = "select count(a) from Application a "
+                    + "where a.jobPosting.recruiter.id = :recruiterId and a.status = :status")
+    Page<Application> findReceivedByStatus(@Param("recruiterId") Long recruiterId,
+            @Param("status") ApplicationStatus status, Pageable pageable);
 }
