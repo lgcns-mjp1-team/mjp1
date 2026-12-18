@@ -46,6 +46,10 @@ export function useBreadcrumbs() {
       isRecruiter &&
       (pathname.startsWith('/dashboard/recruiter') || pathname.startsWith('/dashboard/resumes'));
 
+    // 챗봇 화면은 "홈 /" 없이 제목만 보여 준다
+    if (pathname.startsWith('/dashboard/chat')) {
+      return [{ title: 'AI 채용 도우미', link: '/dashboard/chat' }];
+    }
     // 홈 화면은 "홈" 하나만 보여 준다
     if (pathname === '/dashboard' || pathname === '/dashboard/overview') {
       return [{ title: '홈', link: homeLink }];
