@@ -20,8 +20,13 @@ import org.springframework.data.domain.Sort;
 import org.springframework.stereotype.Component;
 
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.Comparator;
 import java.util.List;
+import java.util.Objects;
+import java.util.stream.Collectors;
+import java.util.stream.IntStream;
+import java.util.stream.Stream;
 
 @Slf4j
 @Component
@@ -29,6 +34,7 @@ import java.util.List;
 public class TalentRecommendTools {
 
     public static final String FOUND_TALENTS = "foundTalents";
+    public static final String USER_MESSAGE = "userMessage";
     static final int MAX_POSTINGS = 20;
 
     private final CurrentUserProvider currentUserProvider;
@@ -74,6 +80,10 @@ public class TalentRecommendTools {
         if (!currentUserProvider.is(Role.RECRUITER)) {
             return ToolResult.message("채용담당자 전용 기능입니다.");
         }
+        if (alreadyRecommended(toolContext)) {
+            return ToolResult.message("한 번에 한 공고만 추천할 수 있습니다. 이미 추천한 결과만 안내하고, "
+                    + "다른 공고는 사용자가 다시 요청하도록 안내하세요.");
+        }
 
         JobPosting posting = jobPostingId == null ? null : jobPostingRepository.findById(jobPostingId)
                 .filter(p -> p.getRecruiter().getId().equals(memberId))
@@ -93,6 +103,17 @@ public class TalentRecommendTools {
         if (posting == null) {
             return ToolResult.message("본인이 등록한 채용공고를 찾지 못했습니다. "
                     + "getMyJobPostings 로 공고를 확인하거나 공고 제목(postingTitle)으로 다시 요청하세요.");
+        }
+
+        // 사용자가 공고를 고르지 않았는데 LLM 이 임의로 공고를 정한 경우 되묻는다
+        String userMessage = toolContext == null ? null
+                : (String) toolContext.getContext().get(USER_MESSAGE);
+        if (userMessage != null && !userChosePosting(userMessage, postingTitle, posting)) {
+            List<JobPosting> open = myPostings(memberId).stream().filter(JobPosting::isOpen).toList();
+            if (open.size() > 1) {
+                return ToolResult.message("어느 공고 기준으로 인재를 추천할까요? 공고 제목이나 번호로 말씀해 주세요.\n"
+                        + numberedTitles(open));
+            }
         }
         Long postingId = posting.getId();
 
@@ -114,6 +135,13 @@ public class TalentRecommendTools {
     }
 
     @SuppressWarnings("unchecked")
+    // 한 요청에서 이미 추천했으면 true (LLM 이 여러 공고를 연달아 추천하는 것을 막는다)
+    private static boolean alreadyRecommended(ToolContext toolContext) {
+        return toolContext != null
+                && toolContext.getContext().get(FOUND_TALENTS) instanceof List<?> list
+                && !list.isEmpty();
+    }
+
     private static void collect(ToolContext toolContext, List<TalentCard> cards) {
         if (toolContext == null) {
             return;
@@ -150,6 +178,26 @@ public class TalentRecommendTools {
                 .filter(JobPosting::isOpen)
                 .toList();
         return open.isEmpty() ? contains : open;
+    }
+
+    // 메시지에 숫자(공고 번호·순번)나 공고 제목의 단어가 있으면 사용자가 공고를 고른 것으로 본다
+    static boolean userChosePosting(String userMessage, String postingTitle, JobPosting posting) {
+        if (userMessage.matches(".*\\d.*")) {
+            return true;
+        }
+        String message = normalize(userMessage);
+        return Stream.of(postingTitle, posting.getTitle())
+                .filter(Objects::nonNull)
+                .flatMap(title -> Arrays.stream(title.split("[\\s()\\[\\]+·,/]+")))
+                .filter(word -> word.length() >= 2)
+                .anyMatch(word -> message.contains(normalize(word)));
+    }
+
+    private static String numberedTitles(List<JobPosting> postings) {
+        return IntStream.range(0, postings.size())
+                .mapToObj(i -> (i + 1) + ". " + postings.get(i).getTitle() + " - 최소 경력: "
+                        + postings.get(i).getMinCareerYears() + "년")
+                .collect(Collectors.joining("\n"));
     }
 
     private static String normalize(String text) {

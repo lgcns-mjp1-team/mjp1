@@ -74,7 +74,8 @@ public class AiChatService {
                         memoryKey(currentUserProvider.currentMemberId(), conversationId)))
                 .toolContext(Map.of(
                         JobSearchTools.FOUND_POSTINGS, found,
-                        TalentRecommendTools.FOUND_TALENTS, talents))
+                        TalentRecommendTools.FOUND_TALENTS, talents,
+                        TalentRecommendTools.USER_MESSAGE, request.message()))
                 .call()
                 .content();
 

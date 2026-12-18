@@ -38,6 +38,8 @@ import static org.assertj.core.api.Assertions.tuple;
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.ArgumentMatchers.eq;
 import static org.mockito.Mockito.mock;
+import static org.mockito.Mockito.never;
+import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.verifyNoInteractions;
 import static org.mockito.Mockito.when;
 
@@ -252,5 +254,72 @@ class TalentRecommendToolsTest {
         assertThat(tools.recommendTalentsForPosting(null, "풀스택 웹 개발자", toolContext).message())
                 .contains("하나로 정할 수 없습니다");
         verifyNoInteractions(talentRagService);
+    }
+
+    @Test
+    @DisplayName("한 요청에서 이미 추천했으면 다른 공고는 추천하지 않는다")
+    void recommend_oncePerRequest() {
+        JobPosting first = posting(1L, ME, true);
+        JobPosting second = posting(2L, ME, true);
+        when(jobPostingRepository.findById(1L)).thenReturn(Optional.of(first));
+        when(jobPostingRepository.findById(2L)).thenReturn(Optional.of(second));
+        Resume resume = anyResume();
+        when(talentRagService.recommend(first)).thenReturn(List.of(new TalentRecommendation(resume, "Java 보유")));
+
+        assertThat(tools.recommendTalentsForPosting(1L, null, toolContext).items()).hasSize(1);
+        assertThat(tools.recommendTalentsForPosting(2L, null, toolContext).message()).contains("한 번에 한 공고만");
+
+        assertThat(cards).hasSize(1);
+        verify(talentRagService, never()).recommend(second);
+    }
+
+    private ToolContext contextWithMessage(String message) {
+        return new ToolContext(Map.of(TalentRecommendTools.FOUND_TALENTS, cards,
+                TalentRecommendTools.USER_MESSAGE, message));
+    }
+
+    @Test
+    @DisplayName("공고를 고르지 않았는데 모집 중 공고가 여러 개면 추천하지 않고 되묻는다")
+    void recommend_notChosen_asksBack() {
+        JobPosting ai = posting(50L, ME, true, "AI 서비스 백엔드 개발자 (Spring AI)");
+        JobPosting web = posting(35L, ME, true, "풀스택 웹 개발자 (신입)");
+        when(jobPostingRepository.findById(50L)).thenReturn(Optional.of(ai));
+        givenMyPostings(ai, web);
+
+        String message = tools.recommendTalentsForPosting(50L, null,
+                contextWithMessage("내 채용공고에 적합한 인재를 추천해 줘.")).message();
+
+        assertThat(message).contains("어느 공고 기준으로", "1. AI 서비스 백엔드 개발자 (Spring AI)", "2. 풀스택 웹 개발자 (신입)");
+        verifyNoInteractions(talentRagService);
+    }
+
+    @Test
+    @DisplayName("번호나 공고 제목을 말했으면 추천한다")
+    void recommend_chosen() {
+        JobPosting ai = posting(50L, ME, true, "AI 서비스 백엔드 개발자 (Spring AI)");
+        JobPosting web = posting(35L, ME, true, "풀스택 웹 개발자 (신입)");
+        when(jobPostingRepository.findById(50L)).thenReturn(Optional.of(ai));
+        givenMyPostings(ai, web);
+        Resume resume = anyResume();
+        when(talentRagService.recommend(any(JobPosting.class)))
+                .thenReturn(List.of(new TalentRecommendation(resume, "Java 보유")));
+
+        assertThat(tools.recommendTalentsForPosting(50L, null, contextWithMessage("1번")).items()).hasSize(1);
+        cards.clear();
+        assertThat(tools.recommendTalentsForPosting(null, "풀스택 웹 개발자",
+                contextWithMessage("풀스택 웹 개발자 추천해줘")).items()).hasSize(1);
+    }
+
+    @Test
+    @DisplayName("모집 중 공고가 1개면 공고를 말하지 않아도 바로 추천한다")
+    void recommend_singleOpenPosting() {
+        JobPosting ai = posting(50L, ME, true, "AI 서비스 백엔드 개발자 (Spring AI)");
+        when(jobPostingRepository.findById(50L)).thenReturn(Optional.of(ai));
+        givenMyPostings(ai, posting(35L, ME, false, "풀스택 웹 개발자 (신입)"));
+        Resume resume = anyResume();
+        when(talentRagService.recommend(ai)).thenReturn(List.of(new TalentRecommendation(resume, "Java 보유")));
+
+        assertThat(tools.recommendTalentsForPosting(50L, null,
+                contextWithMessage("내 채용공고에 적합한 인재를 추천해 줘.")).items()).hasSize(1);
     }
 }

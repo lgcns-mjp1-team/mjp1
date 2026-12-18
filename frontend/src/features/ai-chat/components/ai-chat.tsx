@@ -43,8 +43,7 @@ const RECRUITER_QUESTIONS = [
   {
     title: '맞춤 인재 추천',
     question: '내 채용공고에 적합한 인재를 추천해 줘.',
-    prompt:
-      '내가 등록한 채용공고를 먼저 조회하고, 모집 중인 공고를 기준으로 recommendTalentsForPosting 도구를 사용해 인재를 추천해 줘. 일반 인재 검색은 사용하지 마.'
+    prompt: '내 채용공고 기준으로 적합한 인재를 추천해 줘.'
   }
 ];
 
@@ -72,7 +71,7 @@ export function AiChat(): ReactElement {
     ...aiChatMutations.send(),
 
     onSuccess: (response) => {
-      console.log('추천 인재 데이터:', response.talents);
+      setConversationId(response.conversationId);
 
       const aiMessage: ChatMessage = {
         id: crypto.randomUUID(),
