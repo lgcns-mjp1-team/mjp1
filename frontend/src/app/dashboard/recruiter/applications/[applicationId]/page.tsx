@@ -26,7 +26,7 @@ export default function ApplicantResumePage() {
   return (
     <main className='mx-auto w-full max-w-3xl px-6 py-10'>
       <Link
-        href={`/dashboard/recruiter/jobs/${data.jobPostingId}/applicants`}
+        href='/dashboard/recruiter/applicants'
         className='text-sm text-muted-foreground hover:underline'
       >
         ‹ 지원자 목록
