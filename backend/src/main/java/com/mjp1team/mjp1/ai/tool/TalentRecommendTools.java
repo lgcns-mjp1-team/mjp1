@@ -134,7 +134,6 @@ public class TalentRecommendTools {
         return ToolResult.of(talents);
     }
 
-    @SuppressWarnings("unchecked")
     // 한 요청에서 이미 추천했으면 true (LLM 이 여러 공고를 연달아 추천하는 것을 막는다)
     private static boolean alreadyRecommended(ToolContext toolContext) {
         return toolContext != null
@@ -142,7 +141,8 @@ public class TalentRecommendTools {
                 && !list.isEmpty();
     }
 
-    private static void collect(ToolContext toolContext, List<TalentCard> cards) {
+    @SuppressWarnings("unchecked")
+    public static void collect(ToolContext toolContext, List<TalentCard> cards) {
         if (toolContext == null) {
             return;
         }
