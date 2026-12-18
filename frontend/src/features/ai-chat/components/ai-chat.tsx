@@ -1,17 +1,17 @@
 'use client';
 
-import ReactMarkdown from 'react-markdown';
-import remarkGfm from 'remark-gfm';
-
 import { useEffect, useRef, useState } from 'react';
 import type { ReactElement } from 'react';
 import { useMutation } from '@tanstack/react-query';
 import Link from 'next/link';
+import ReactMarkdown from 'react-markdown';
+import remarkGfm from 'remark-gfm';
 
 import { Icons } from '@/components/icons';
 import { Button } from '@/components/ui/button';
 import { Textarea } from '@/components/ui/textarea';
 import { cn } from '@/lib/utils';
+import { useMeStore } from '@/stores/me';
 
 import { aiChatMutations } from '../api/queries';
 import type { JobPostingRef } from '../api/types';
@@ -23,7 +23,7 @@ interface ChatMessage {
   jobPostings?: JobPostingRef[];
 }
 
-// 초기 추천 질문
+// 구직자 추천 질문
 const SUGGESTED_QUESTIONS = [
   {
     title: '채용공고 추천',
@@ -37,8 +37,28 @@ const SUGGESTED_QUESTIONS = [
       '내가 지원한 채용공고를 먼저 조회하고, 최대 3개 공고의 다른 지원자들의 평균 경력, 주요 보유 기술과 자격증을 내 이력서와 비교해 줘. 보완하면 좋을 기술과 자격증도 알려줘. 제공되지 않은 통계는 추측하지 마. 지원 내역이 없다면 맞춤 채용공고를 추천해 줘.'
   }
 ];
+//채용 담당자용 질문
+const RECRUITER_QUESTIONS = [
+  {
+    title: '맞춤 인재 추천',
+    question: '내 채용공고에 적합한 인재를 추천해 줘.',
+    prompt:
+      '내 채용공고의 직무, 요구 기술, 경력 조건을 기준으로 적합한 공개 이력서의 인재를 추천해 줘. 지원 여부를 확인할 수 있다면 이미 지원한 인재는 별도로 표시해 줘. 공고 정보를 조회할 수 없다면 필요한 직무와 기술 조건을 질문해 줘. 확인되지 않은 정보는 추측하지 마.'
+  }
+];
 
 export function AiChat(): ReactElement {
+  // 로그인 회원 정보 및 역할 확인
+  const me = useMeStore((state) => state.me);
+  const isRecruiter = me?.role === 'RECRUITER';
+
+  // 회원 역할에 따른 추천 질문
+  const suggestedQuestions = isRecruiter
+    ? RECRUITER_QUESTIONS
+    : me?.role === 'SEEKER'
+      ? SUGGESTED_QUESTIONS
+      : [];
+
   const [messages, setMessages] = useState<ChatMessage[]>([]);
   const [input, setInput] = useState('');
   const [conversationId, setConversationId] = useState<string | null>(null);
@@ -51,10 +71,8 @@ export function AiChat(): ReactElement {
     ...aiChatMutations.send(),
 
     onSuccess: (response) => {
-      // 대화 ID 저장
       setConversationId(response.conversationId);
 
-      // AI 응답 추가
       const aiMessage: ChatMessage = {
         id: crypto.randomUUID(),
         role: 'assistant',
@@ -80,10 +98,10 @@ export function AiChat(): ReactElement {
   }, [messages, isPending, error]);
 
   // 메시지 전송
-  function handleSend(question: string): void {
+  function handleSend(question: string, displayQuestion?: string): void {
     const content = question.trim();
 
-    if (!content || isPending) return;
+    if (!content || isPending || !me) return;
 
     if (content.length > 500) {
       setError('질문은 500자 이내로 입력해 주세요.');
@@ -95,20 +113,19 @@ export function AiChat(): ReactElement {
     const userMessage: ChatMessage = {
       id: crypto.randomUUID(),
       role: 'user',
-      content
+      content: displayQuestion ?? content
     };
 
     setMessages((previous) => [...previous, userMessage]);
     setInput('');
 
-    // 백엔드 API 호출
     chatMutation.mutate({
       message: content,
       conversationId
     });
   }
 
-  // 새로운 대화 시작
+  // 새 대화 시작
   function handleReset(): void {
     if (isPending) return;
 
@@ -126,7 +143,7 @@ export function AiChat(): ReactElement {
         <div className='flex items-center gap-2'>
           <Icons.sparkles className='size-5' />
 
-          <span className='text-base font-semibold'>AI 커리어 어시스턴트</span>
+          <span className='text-base font-semibold'>AI 어시스턴트</span>
         </div>
 
         <Button variant='outline' size='sm' disabled={isPending} onClick={handleReset}>
@@ -145,28 +162,32 @@ export function AiChat(): ReactElement {
             </div>
 
             <div className='space-y-2 text-center'>
+              {/* 구직자 및 채용담당자 공통 제목 */}
               <h2 className='text-3xl font-semibold tracking-tight'>무엇을 도와드릴까요?</h2>
+            </div>
 
-              <p className='text-muted-foreground text-base'>
-                맞춤 채용공고와 지원자 정보를 확인해 보세요.
+            {/* 회원 정보 확인 */}
+            {!me ? (
+              <p role='status' className='text-muted-foreground text-sm'>
+                회원 정보를 확인하고 있습니다.
               </p>
-            </div>
+            ) : (
+              /* 회원 역할별 추천 질문 */
+              <div className={cn('grid w-full gap-3', isRecruiter ? 'max-w-md' : 'sm:grid-cols-2')}>
+                {suggestedQuestions.map((item) => (
+                  <Button
+                    key={item.title}
+                    variant='outline'
+                    className='h-auto min-w-0 flex-col items-start gap-2 p-5 text-left whitespace-normal'
+                    onClick={() => handleSend(item.prompt, item.question)}
+                  >
+                    <span className='text-xl font-semibold'>{item.title}</span>
 
-            {/* 초기 추천 질문 */}
-            <div className='grid w-full gap-3 sm:grid-cols-2'>
-              {SUGGESTED_QUESTIONS.map((item) => (
-                <Button
-                  key={item.title}
-                  variant='outline'
-                  className='h-auto min-w-0 flex-col items-start gap-2 p-5 text-left whitespace-normal'
-                  onClick={() => handleSend(item.question)}
-                >
-                  <span className='text-xl font-semibold'>{item.title}</span>
-
-                  <span className='text-muted-foreground text-base'>{item.question}</span>
-                </Button>
-              ))}
-            </div>
+                    <span className='text-muted-foreground text-base'>{item.question}</span>
+                  </Button>
+                ))}
+              </div>
+            )}
           </div>
         ) : (
           /* 채팅 메시지 목록 */
@@ -194,22 +215,9 @@ export function AiChat(): ReactElement {
                       : 'flex-1 space-y-4'
                   )}
                 >
-                  {/* 메시지 내용 */}
+                  {/* AI 응답 Markdown 렌더링 */}
                   {message.role === 'assistant' ? (
-                    <div
-                      className='space-y-3 text-base leading-relaxed wrap-break-word
-    [&_h1]:text-2xl [&_h1]:font-bold
-    [&_h2]:text-xl [&_h2]:font-semibold
-    [&_h3]:text-lg [&_h3]:font-semibold
-    [&_strong]:font-semibold
-    [&_ul]:list-disc [&_ul]:pl-6
-    [&_ol]:list-decimal [&_ol]:pl-6
-    [&_li]:my-1
-    [&_table]:w-full
-    [&_th]:border [&_th]:bg-muted [&_th]:p-2
-    [&_td]:border [&_td]:p-2
-    [&_a]:underline'
-                    >
+                    <div className='space-y-3 text-base leading-relaxed wrap-break-word [&_h1]:text-2xl [&_h1]:font-bold [&_h2]:text-xl [&_h2]:font-semibold [&_h3]:text-lg [&_h3]:font-semibold [&_strong]:font-semibold [&_ul]:list-disc [&_ul]:pl-6 [&_ol]:list-decimal [&_ol]:pl-6 [&_li]:my-1 [&_table]:w-full [&_th]:border [&_th]:bg-muted [&_th]:p-2 [&_td]:border [&_td]:p-2 [&_a]:underline'>
                       <ReactMarkdown
                         remarkPlugins={[remarkGfm]}
                         skipHtml
@@ -224,8 +232,8 @@ export function AiChat(): ReactElement {
                     </div>
                   )}
 
-                  {/* 추천 채용공고 링크 */}
-                  {message.jobPostings && message.jobPostings.length > 0 && (
+                  {/* 구직자 추천 공고 상세 페이지 연결 */}
+                  {!isRecruiter && message.jobPostings && message.jobPostings.length > 0 && (
                     <div className='grid gap-2'>
                       {message.jobPostings.map((posting) => (
                         <Link
@@ -287,7 +295,7 @@ export function AiChat(): ReactElement {
             aria-label='질문 입력'
             rows={1}
             maxLength={500}
-            disabled={isPending}
+            disabled={isPending || !me}
             className='h-10 min-h-10 field-sizing-fixed resize-none border-0 bg-transparent px-3 py-2 text-base leading-6 shadow-none focus-visible:ring-0 md:text-base dark:bg-transparent'
             onKeyDown={(event) => {
               if (event.key === 'Enter' && !event.shiftKey && !event.nativeEvent.isComposing) {
@@ -300,7 +308,7 @@ export function AiChat(): ReactElement {
           <Button
             size='icon'
             isLoading={isPending}
-            disabled={!input.trim() || isPending}
+            disabled={!input.trim() || isPending || !me}
             aria-label='메시지 전송'
             onClick={() => handleSend(input)}
           >
