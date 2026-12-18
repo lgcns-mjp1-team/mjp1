@@ -10,6 +10,8 @@ import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { NativeSelect, NativeSelectOption } from '@/components/ui/native-select';
 import { Textarea } from '@/components/ui/textarea';
+import { RegionSelect } from '@/components/form/RegionSelect';
+import { SkillInput } from '@/components/form/SkillInput';
 
 const emptyForm = {
   companyName: '',
@@ -147,13 +149,10 @@ export default function EditJobPostingPage() {
         </div>
 
         <div className='flex flex-col gap-1.5'>
-          <Label htmlFor='requiredSkills'>요구 기술 (쉼표로 구분)</Label>
-          <Input
-            id='requiredSkills'
-            name='requiredSkills'
+          <Label>요구 기술</Label>
+          <SkillInput
             value={values.requiredSkills}
-            onChange={handleChange}
-            placeholder='예) Java, Spring Boot, JPA'
+            onChange={(v) => setValues({ ...values, requiredSkills: v })}
           />
         </div>
 
@@ -171,22 +170,13 @@ export default function EditJobPostingPage() {
         </div>
 
         <div className='flex flex-col gap-1.5'>
-          <Label htmlFor='location'>근무 지역</Label>
-          <NativeSelect
-            id='location'
-            name='location'
+          <Label>근무 지역 (최대 5개)</Label>
+          <RegionSelect
             value={values.location}
-            onChange={handleChange}
-            className='w-full'
-          >
-            <NativeSelectOption value=''>선택하세요</NativeSelectOption>
-            <NativeSelectOption value='서울'>서울</NativeSelectOption>
-            <NativeSelectOption value='경기'>경기</NativeSelectOption>
-            <NativeSelectOption value='인천'>인천</NativeSelectOption>
-            <NativeSelectOption value='부산'>부산</NativeSelectOption>
-            <NativeSelectOption value='기타 지역'>기타 지역</NativeSelectOption>
-            <NativeSelectOption value='원격'>원격</NativeSelectOption>
-          </NativeSelect>
+            onChange={(v) => setValues({ ...values, location: v })}
+            multiple
+            max={5}
+          />
         </div>
 
         <div className='flex flex-col gap-1.5'>
