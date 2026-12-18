@@ -20,7 +20,22 @@ interface SearchExplorerProps {
   accessToken?: string;
 }
 
+function getRoleFromToken(token?: string): string | null {
+  try {
+    const raw =
+      token ?? (typeof window !== 'undefined' ? localStorage.getItem('accessToken') : null);
+    if (!raw) return null;
+    const payload = raw.split('.')[1];
+    if (!payload) return null;
+    const decoded = JSON.parse(atob(payload.replace(/-/g, '+').replace(/_/g, '/')));
+    return typeof decoded.role === 'string' ? decoded.role.toUpperCase() : null;
+  } catch {
+    return null;
+  }
+}
+
 export function SearchExplorer({ accessToken }: SearchExplorerProps) {
+  const [role, setRole] = useState<string | null>(null);
   const [tab, setTab] = useState<SearchTab>('jobs');
   const [keyword, setKeyword] = useState('');
   const [skill, setSkill] = useState('');
@@ -33,6 +48,12 @@ export function SearchExplorer({ accessToken }: SearchExplorerProps) {
   const [resumePage, setResumePage] = useState<PageResponse<ResumeSummaryResponse> | null>(null);
   const [loading, setLoading] = useState(true);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
+
+  const canSearchResumes = role === 'RECRUITER' || role === 'ROLE_RECRUITER';
+
+  useEffect(() => {
+    setRole(getRoleFromToken(accessToken));
+  }, [accessToken]);
 
   const executeSearch = useCallback(
     async (targetTab: SearchTab, targetPage: number) => {
@@ -104,6 +125,7 @@ export function SearchExplorer({ accessToken }: SearchExplorerProps) {
   };
 
   const handleTabChange = (nextTab: SearchTab) => {
+    if (nextTab === 'resumes' && !canSearchResumes) return;
     setTab(nextTab);
     setPage(0);
     void triggerSearch(nextTab, 0);
@@ -134,13 +156,15 @@ export function SearchExplorer({ accessToken }: SearchExplorerProps) {
           >
             채용공고 검색
           </Button>
-          <Button
-            type='button'
-            variant={tab === 'resumes' ? 'default' : 'outline'}
-            onClick={() => handleTabChange('resumes')}
-          >
-            공개 이력서 검색
-          </Button>
+          {canSearchResumes && (
+            <Button
+              type='button'
+              variant={tab === 'resumes' ? 'default' : 'outline'}
+              onClick={() => handleTabChange('resumes')}
+            >
+              공개 이력서 검색
+            </Button>
+          )}
         </div>
       </div>
 
@@ -233,7 +257,7 @@ export function SearchExplorer({ accessToken }: SearchExplorerProps) {
         </div>
       )}
 
-      {tab === 'resumes' && resumePage && (
+      {canSearchResumes && tab === 'resumes' && resumePage && (
         <div className='space-y-3'>
           {resumePage.content.length === 0 ? (
             <Card>
