@@ -45,6 +45,14 @@ public class ResumeService {
         return ResumeDTO.Response.from(findMyResume(memberId));
     }
 
+    // 공개 이력서 조회 (채용담당자용). 비공개 이력서는 없는 것처럼 404
+    public ResumeDTO.PublicResponse getPublicResume(Long resumeId) {
+        Resume resume = resumeRepository.findById(resumeId)
+                .filter(Resume::isPublic)
+                .orElseThrow(() -> new BusinessException(ErrorCode.RESUME_NOT_FOUND));
+        return ResumeDTO.PublicResponse.from(resume);
+    }
+
     // 수정: 조회한 엔티티의 값을 바꾸면 트랜잭션이 끝날 때 UPDATE 가 실행된다 (변경 감지)
     @Transactional
     public ResumeDTO.Response updateMyResume(Long memberId, ResumeDTO.Request request) {
