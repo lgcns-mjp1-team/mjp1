@@ -247,16 +247,18 @@ export function AiChat(): ReactElement {
 
                               <p className='text-base font-semibold'>{talent.name}</p>
 
-                              <span
-                                className={cn(
-                                  'rounded-full border px-2 py-0.5 text-xs',
-                                  talent.applied === 'O'
-                                    ? 'bg-primary text-primary-foreground'
-                                    : 'text-muted-foreground'
-                                )}
-                              >
-                                {talent.applied === 'O' ? '지원함' : '미지원'}
-                              </span>
+                              {talent.applied && (
+                                <span
+                                  className={cn(
+                                    'rounded-full border px-2 py-0.5 text-xs',
+                                    talent.applied === 'O'
+                                      ? 'bg-primary text-primary-foreground'
+                                      : 'text-muted-foreground'
+                                  )}
+                                >
+                                  {talent.applied === 'O' ? '지원함' : '미지원'}
+                                </span>
+                              )}
                             </div>
 
                             <p className='text-muted-foreground text-sm'>{talent.email}</p>

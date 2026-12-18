@@ -22,6 +22,6 @@ export interface TalentCard {
   email: string;
   careerYears: number;
   desiredJob: string;
-  applied: 'O' | 'X';
+  applied: 'O' | 'X' | null;
   recommendationReason: string;
 }
