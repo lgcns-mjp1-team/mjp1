@@ -125,7 +125,7 @@ export default function JobPostingDetailPage() {
                     지원자 보기 · {posting.applicantCount ?? 0}명
                   </Link>
                   <Link
-                    href={`/dashboard/recruiter/talents?jobPostingId=${posting.id}`}
+                    href={`/dashboard/recruiter/candidates?jobPostingId=${posting.id}`}
                     className={cn(buttonVariants({ variant: 'secondary', size: 'sm' }))}
                   >
                     인재 추천 받기
