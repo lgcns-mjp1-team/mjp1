@@ -20,10 +20,10 @@ import tools.jackson.databind.json.JsonMapper;
 import java.io.InputStream;
 
 /**
- * 초기 데이터: 서버가 켜질 때 샘플 구직자 30명 + 이력서 30개를 넣는다 (DB 설계서 "8. 초기 데이터")
+ * 초기 데이터: 서버가 켜질 때 샘플 구직자 100명 + 이력서 100개를 넣는다 (DB 설계서 "8. 초기 데이터")
  * - 샘플 회원·이력서가 이미 있으면 건너뛴다 → 서버를 여러 번 켜도 중복으로 안 들어감
  * - 파일: src/main/resources/seed/resumes.json (가상 인물)
- * - 회원: seeker01@test.com ~ seeker30@test.com, 역할 SEEKER, 비밀번호는 아래 SEED_PASSWORD (테스트용)
+ * - 회원: seeker01@test.com ~ seeker100@test.com, 역할 SEEKER, 비밀번호는 아래 SEED_PASSWORD (테스트용)
  */
 @Slf4j
 @Component
