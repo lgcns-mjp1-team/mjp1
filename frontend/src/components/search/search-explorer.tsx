@@ -92,7 +92,6 @@ export function SearchExplorer({ accessToken }: SearchExplorerProps) {
     [keyword, skill, location, careerFilter, size, accessToken]
   );
 
-  // 초기 마운트 시 1회 조회 (비동기 완료 후에만 setState 호출)
   useEffect(() => {
     let active = true;
     fetchJobSearch({ page: 0, size: 10 }, accessToken)
@@ -233,7 +232,11 @@ export function SearchExplorer({ accessToken }: SearchExplorerProps) {
                       <span>·</span>
                       <span>
                         경력:{' '}
-                        {job.careerYears !== null ? `${job.careerYears}년 이하` : '무관/미기재'}
+                        {job.careerYears === 0
+                          ? '신입'
+                          : job.careerYears !== null && job.careerYears !== undefined
+                            ? `${job.careerYears}년 이하`
+                            : '무관/미기재'}
                       </span>
                       {job.deadline && (
                         <>
@@ -281,9 +284,11 @@ export function SearchExplorer({ accessToken }: SearchExplorerProps) {
                       <span>·</span>
                       <span>
                         경력:{' '}
-                        {resume.careerYears !== null
-                          ? `${resume.careerYears}년 이상`
-                          : '신입/미기재'}
+                        {resume.careerYears === 0
+                          ? '신입'
+                          : resume.careerYears !== null && resume.careerYears !== undefined
+                            ? `${resume.careerYears}년 이상`
+                            : '신입/미기재'}
                       </span>
                     </div>
                     <div className='flex flex-wrap gap-1.5'>

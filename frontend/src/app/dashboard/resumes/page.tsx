@@ -29,6 +29,12 @@ function getRoleFromToken(token?: string): string | null {
   }
 }
 
+function formatResumeCareer(careerYears: number | null | undefined): string {
+  if (careerYears === null || careerYears === undefined) return '미기재';
+  if (careerYears === 0) return '신입';
+  return `${careerYears}년 이상`;
+}
+
 export default function ResumesPage() {
   const router = useRouter();
   const [allowed, setAllowed] = useState<boolean | null>(null);
@@ -187,14 +193,13 @@ export default function ResumesPage() {
                   </CardHeader>
                   <CardContent className='space-y-2 text-sm'>
                     <div className='flex flex-wrap gap-2 text-muted-foreground'>
-                      <span>지역: {resume.location || '-'}</span>
-                      <span>·</span>
-                      <span>
-                        경력:{' '}
-                        {resume.careerYears !== null
-                          ? `${resume.careerYears}년 이상`
-                          : '신입/미기재'}
-                      </span>
+                      {resume.location && (
+                        <>
+                          <span>지역: {resume.location}</span>
+                          <span>·</span>
+                        </>
+                      )}
+                      <span>경력: {formatResumeCareer(resume.careerYears)}</span>
                     </div>
                     <div className='flex flex-wrap gap-1.5'>
                       {resume.skills?.map((s) => (
