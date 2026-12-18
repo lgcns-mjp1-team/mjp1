@@ -28,6 +28,18 @@ export type ApplicationDetail = {
   resume: Resume;
 };
 
+// 채용담당자가 보는 지원자 이력서 (지원 당시 기준)
+export type ApplicantResume = {
+  applicationId: number;
+  jobPostingId: number;
+  jobTitle: string;
+  applicantName: string;
+  status: ApplicationStatus;
+  statusLabel: string;
+  appliedAt: string;
+  resume: Resume;
+};
+
 // 백엔드 오류 메시지를 화면에 보여주기 위한 에러
 export class ApplicationApiError extends Error {
   constructor(
@@ -77,4 +89,9 @@ export function getMyApplication(applicationId: number) {
 // 지원 취소
 export function cancelApplication(applicationId: number) {
   return request<void>('DELETE', `/api/applications/me/${applicationId}`);
+}
+
+// 지원자 이력서 조회 (채용담당자용, 내 공고 지원자만)
+export function getApplicantResume(applicationId: number) {
+  return request<ApplicantResume>('GET', `/api/applications/${applicationId}/resume`);
 }

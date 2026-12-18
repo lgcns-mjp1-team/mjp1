@@ -4,6 +4,7 @@ import { Input } from '@/components/ui/input';
 import { Button } from '@/components/ui/button';
 import { useState } from 'react';
 import { useRouter } from 'next/navigation';
+import Link from 'next/link';
 
 export default function LoginPage() {
   const [email, setEmail] = useState('');
@@ -31,19 +32,26 @@ export default function LoginPage() {
 
     localStorage.setItem('accessToken', json.data.accessToken);
 
-    router.push('/dashboard');
+    // 역할별 첫 화면: 채용담당자는 내 공고, 구직자는 홈
+    router.push(json.data.role === 'RECRUITER' ? '/dashboard/recruiter/jobs' : '/dashboard');
   };
 
   return (
     <form onSubmit={handleSubmit} className='mx-auto mt-20 flex w-80 flex-col gap-3'>
-      <Input placeholder='Email' value={email} onChange={(e) => setEmail(e.target.value)} />
+      <Input placeholder='이메일' value={email} onChange={(e) => setEmail(e.target.value)} />
       <Input
-        placeholder='Password'
+        placeholder='비밀번호'
         type='password'
         value={password}
         onChange={(e) => setPassword(e.target.value)}
       />
-      <Button type='submit'>Login</Button>
+      <Button type='submit'>로그인</Button>
+      <p className='text-muted-foreground text-center text-sm'>
+        계정이 없나요?{' '}
+        <Link href='/signup' className='text-primary underline'>
+          회원가입
+        </Link>
+      </p>
     </form>
   );
 }

@@ -9,6 +9,8 @@ import { NativeSelect, NativeSelectOption } from '@/components/ui/native-select'
 import { RadioGroup, RadioGroupItem } from '@/components/ui/radio-group';
 import { Textarea } from '@/components/ui/textarea';
 import type { Activity, Career, Certificate, Education, ResumeRequest } from '@/lib/resume-api';
+import { RegionSelect } from '@/components/form/RegionSelect';
+import { SkillInput } from '@/components/form/SkillInput';
 
 // 사람인 이력서 항목 기준 작성 폼
 // 기본·희망조건 → 학력 → 경력 → 자격증·어학 → 인턴·대외활동·교육 → 스킬·포트폴리오 → 자기소개서
@@ -191,13 +193,15 @@ export default function ResumeForm({ initial, submitLabel, onSubmit }: Props) {
               placeholder='예) 백엔드 개발자'
             />
           </Field>
-          <Field label='희망 근무지역'>
-            <Input
-              value={form.desiredLocation}
-              onChange={(e) => change('desiredLocation', e.target.value)}
-              placeholder='예) 서울 전체'
-            />
-          </Field>
+          <div className='sm:col-span-2'>
+            <Field label='희망 근무지역 (최대 5개)'>
+              <RegionSelect
+                value={form.desiredLocation}
+                onChange={(v) => change('desiredLocation', v)}
+                multiple
+              />
+            </Field>
+          </div>
           <Field label='고용 형태'>
             <NativeSelect
               className='w-full'
@@ -452,12 +456,8 @@ export default function ResumeForm({ initial, submitLabel, onSubmit }: Props) {
 
       {/* 스킬·포트폴리오 */}
       <Section title='스킬 · 포트폴리오'>
-        <Field label='기술 스택 (쉼표로 구분)' error={errors.skills} required>
-          <Input
-            value={form.skills}
-            onChange={(e) => change('skills', e.target.value)}
-            placeholder='예) Java, Spring Boot, JPA, MariaDB, React'
-          />
+        <Field label='기술 스택' error={errors.skills} required>
+          <SkillInput value={form.skills} onChange={(v) => change('skills', v)} />
         </Field>
         <Field label='포트폴리오 링크' error={errors.portfolioUrl}>
           <Input

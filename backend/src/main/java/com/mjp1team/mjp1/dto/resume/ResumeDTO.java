@@ -223,4 +223,14 @@ public class ResumeDTO {
         if (list == null) return new ArrayList<>();
         return new ArrayList<>(list.stream().map(f).toList());
     }
+
+    // 채용담당자가 보는 공개 이력서: 이력서 + 작성자 이름
+    public record PublicResponse(
+            String ownerName,
+            Response resume
+    ) {
+        public static PublicResponse from(Resume r) {
+            return new PublicResponse(r.getMember().getName(), Response.from(r));
+        }
+    }
 }
