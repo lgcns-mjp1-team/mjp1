@@ -27,6 +27,7 @@ type JobPosting = {
   open: boolean; // 지금 지원 가능한지 (모집 중 + 마감일 안 지남)
   createdAt: string;
   updatedAt: string;
+  applicantCount: number | null;
 };
 
 export default function JobPostingDetailPage() {
@@ -121,7 +122,7 @@ export default function JobPostingDetailPage() {
                     href={`/dashboard/recruiter/jobs/${posting.id}/applicants`}
                     className={cn(buttonVariants({ size: 'sm' }))}
                   >
-                    지원자 보기
+                    지원자 보기 · {posting.applicantCount ?? 0}명
                   </Link>
                   <Link
                     href={`/dashboard/recruiter/talents?jobPostingId=${posting.id}`}
