@@ -74,13 +74,31 @@ class TalentRecommendToolsTest {
     }
 
     private static JobPosting posting(Long id, Long ownerId, boolean open) {
+        return posting(id, ownerId, open, "공고 " + id);
+    }
+
+    private static JobPosting posting(Long id, Long ownerId, boolean open, String title) {
         JobPosting posting = mock(JobPosting.class);
         Member owner = member(ownerId, "담당자");
         when(posting.getId()).thenReturn(id);
         when(posting.getRecruiter()).thenReturn(owner);
-        when(posting.getTitle()).thenReturn("공고 " + id);
+        when(posting.getTitle()).thenReturn(title);
         when(posting.isOpen()).thenReturn(open);
         return posting;
+    }
+
+    private void givenMyPostings(JobPosting... postings) {
+        when(jobPostingRepository.findByRecruiterId(eq(ME), any(Pageable.class)))
+                .thenReturn(new PageImpl<>(List.of(postings)));
+    }
+
+    private Resume anyResume() {
+        Resume resume = mock(Resume.class);
+        Member seeker = member(99L, "홍길동");
+        when(resume.getId()).thenReturn(5L);
+        when(resume.getMember()).thenReturn(seeker);
+        when(resume.getCertificates()).thenReturn(List.of());
+        return resume;
     }
 
     @Test
@@ -114,7 +132,7 @@ class TalentRecommendToolsTest {
         when(applicationRepository.existsByResumeIdAndJobPostingId(5L, 1L)).thenReturn(true);
         when(applicationRepository.existsByResumeIdAndJobPostingId(6L, 1L)).thenReturn(false);
 
-        ToolResult<RecommendedTalent> result = tools.recommendTalentsForPosting(1L, toolContext);
+        ToolResult<RecommendedTalent> result = tools.recommendTalentsForPosting(1L, null, toolContext);
 
         assertThat(result.message()).isNull();
         RecommendedTalent talent = result.items().get(0);
@@ -138,8 +156,8 @@ class TalentRecommendToolsTest {
         when(jobPostingRepository.findById(2L)).thenReturn(Optional.of(others));
         when(jobPostingRepository.findById(3L)).thenReturn(Optional.empty());
 
-        assertThat(tools.recommendTalentsForPosting(2L, toolContext).message()).contains("본인이 등록한");
-        assertThat(tools.recommendTalentsForPosting(3L, toolContext).message()).contains("본인이 등록한");
+        assertThat(tools.recommendTalentsForPosting(2L, null, toolContext).message()).contains("찾지 못했습니다");
+        assertThat(tools.recommendTalentsForPosting(3L, null, toolContext).message()).contains("찾지 못했습니다");
         verifyNoInteractions(talentRagService);
     }
 
@@ -150,7 +168,7 @@ class TalentRecommendToolsTest {
         when(jobPostingRepository.findById(1L)).thenReturn(Optional.of(mine));
         when(talentRagService.recommend(mine)).thenReturn(List.of());
 
-        assertThat(tools.recommendTalentsForPosting(1L, toolContext).message()).contains("공개 이력서가 없습니다");
+        assertThat(tools.recommendTalentsForPosting(1L, null, toolContext).message()).contains("공개 이력서가 없습니다");
     }
 
     @Test
@@ -158,7 +176,7 @@ class TalentRecommendToolsTest {
     void seekerDenied() {
         when(currentUserProvider.is(Role.RECRUITER)).thenReturn(false);
 
-        assertThat(tools.recommendTalentsForPosting(1L, toolContext).message()).contains("채용담당자 전용");
+        assertThat(tools.recommendTalentsForPosting(1L, null, toolContext).message()).contains("채용담당자 전용");
         assertThat(tools.getMyJobPostings().message()).contains("채용담당자 전용");
         verifyNoInteractions(jobPostingRepository, talentRagService);
     }
@@ -183,5 +201,56 @@ class TalentRecommendToolsTest {
                 .thenReturn(new PageImpl<>(List.of()));
 
         assertThat(tools.getMyJobPostings().message()).contains("등록한 채용공고가 없습니다");
+    }
+
+    @Test
+    @DisplayName("공고 제목 일부로 본인 공고를 찾아 추천한다")
+    void recommend_byTitle() {
+        JobPosting web = posting(35L, ME, true, "풀스택 웹 개발자 (신입)");
+        JobPosting next = posting(11L, ME, true, "풀스택 개발자 (Next.js + Node)");
+        givenMyPostings(web, next);
+        Resume resume = anyResume();
+        when(talentRagService.recommend(web)).thenReturn(List.of(new TalentRecommendation(resume, "Java 보유")));
+
+        ToolResult<RecommendedTalent> result = tools.recommendTalentsForPosting(null, "풀스택 웹 개발자", toolContext);
+
+        assertThat(result.items()).hasSize(1);
+        assertThat(cards).hasSize(1);
+    }
+
+    @Test
+    @DisplayName("잘못된 ID 와 제목이 함께 오면 제목으로 다시 찾는다")
+    void recommend_wrongIdFallsBackToTitle() {
+        JobPosting others = posting(1L, OTHER, true);
+        when(jobPostingRepository.findById(1L)).thenReturn(Optional.of(others));
+        JobPosting web = posting(35L, ME, true, "풀스택 웹 개발자 (신입)");
+        givenMyPostings(web);
+        Resume resume = anyResume();
+        when(talentRagService.recommend(web)).thenReturn(List.of(new TalentRecommendation(resume, "Java 보유")));
+
+        assertThat(tools.recommendTalentsForPosting(1L, "풀스택 웹 개발자 (신입)", toolContext).items()).hasSize(1);
+    }
+
+    @Test
+    @DisplayName("제목에 맞는 공고가 여러 개거나 없으면 후보 제목을 돌려준다")
+    void recommend_byTitle_ambiguousOrNone() {
+        givenMyPostings(posting(35L, ME, true, "풀스택 웹 개발자 (신입)"),
+                posting(11L, ME, true, "풀스택 개발자 (Next.js + Node)"));
+
+        assertThat(tools.recommendTalentsForPosting(null, "풀스택", toolContext).message())
+                .contains("하나로 정할 수 없습니다", "풀스택 웹 개발자 (신입)", "풀스택 개발자 (Next.js + Node)");
+        assertThat(tools.recommendTalentsForPosting(null, "데이터 분석가", toolContext).message())
+                .contains("하나로 정할 수 없습니다", "풀스택 웹 개발자 (신입)");
+        verifyNoInteractions(talentRagService);
+    }
+
+    @Test
+    @DisplayName("다른 담당자의 공고는 제목이 같아도 찾지 않는다")
+    void recommend_byTitle_onlyMine() {
+        givenMyPostings();
+
+        assertThat(tools.recommendTalentsForPosting(null, "풀스택 웹 개발자", toolContext).message())
+                .contains("하나로 정할 수 없습니다");
+        verifyNoInteractions(talentRagService);
     }
 }

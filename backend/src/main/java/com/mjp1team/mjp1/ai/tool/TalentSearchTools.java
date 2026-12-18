@@ -28,7 +28,8 @@ public class  TalentSearchTools {
 
     @Tool(description = "채용담당자가 공개된 구직자 이력서(인재)를 조건으로 검색한다. "
             + "보유 기술, 최소 경력 연수, 이력서 제목 키워드로 검색할 수 있고 조건은 모두 선택이다. "
-            + "비공개 이력서와 연락처·실명 등 개인정보는 제공하지 않는다.")
+            + "비공개 이력서와 연락처·실명 등 개인정보는 제공하지 않는다. "
+            + "사용자가 기술·경력 조건을 직접 말한 검색에만 사용하고, 채용공고 기준 인재 추천에는 사용하지 않는다.")
     public ToolResult<TalentSummary> searchTalents(
             @ToolParam(description = "보유 기술 1개. 예: Java, React", required = false) String skill,
             @ToolParam(description = "최소 경력 연수. 예: 2", required = false) Integer minCareerYears,
