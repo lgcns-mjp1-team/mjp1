@@ -3,6 +3,7 @@ package com.mjp1team.mjp1.service;
 import com.mjp1team.mjp1.dto.search.JobSummaryResponse;
 import com.mjp1team.mjp1.dto.search.PageResponse;
 import com.mjp1team.mjp1.dto.search.ResumeSummaryResponse;
+import com.mjp1team.mjp1.entity.Resume;
 import com.mjp1team.mjp1.repository.JobSearchRepository;
 import com.mjp1team.mjp1.repository.ResumeSearchRepository;
 import com.mjp1team.mjp1.util.PageableUtils;
@@ -84,13 +85,17 @@ public class SearchService {
                 .toList();
     }
 
-    private String resolveLocation(Object resume) {
-        // 실제 Resume 엔티티에 지역 필드가 생기면 r.getLocation() 등으로 교체하세요.
-        return null;
+    private String resolveLocation(Resume resume) {
+        if (resume == null) {
+            return null;
+        }
+        return resume.getDesiredLocation();
     }
 
-    private LocalDateTime resolveUpdatedAt(Object resume) {
-        // BaseTimeEntity 상속 후 실제 Resume 엔티티에 getUpdatedAt()이 생기면 r.getUpdatedAt()으로 교체하세요.
+    private LocalDateTime resolveUpdatedAt(Resume resume) {
+        if (resume == null) {
+            return null;
+        }
         return null;
     }
 }
