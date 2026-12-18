@@ -217,7 +217,7 @@ export function AiChat(): ReactElement {
                 >
                   {/* AI 응답 Markdown 렌더링 */}
                   {message.role === 'assistant' ? (
-                    <div className='space-y-3 text-base leading-relaxed wrap-break-word [&_h1]:text-2xl [&_h1]:font-bold [&_h2]:text-xl [&_h2]:font-semibold [&_h3]:text-lg [&_h3]:font-semibold [&_strong]:font-semibold [&_ul]:list-disc [&_ul]:pl-6 [&_ol]:list-decimal [&_ol]:pl-6 [&_li]:my-1 [&_table]:w-full [&_th]:border [&_th]:bg-muted [&_th]:p-2 [&_td]:border [&_td]:p-2 [&_a]:underline'>
+                    <div className='space-y-3 text-base leading-relaxed wrap-break-word [&_h1]:text-2xl [&_h1]:font-bold [&_h2]:text-xl [&_h2]:font-semibold [&_h3]:text-lg [&_h3]:font-semibold [&_strong]:font-semibold [&_ul]:list-disc [&_ul]:list-outside [&_ul]:pl-6 [&_ol]:list-decimal [&_ol]:list-outside [&_ol]:pl-6 [&_li]:list-item [&_li]:my-1 [&_li::marker]:text-foreground [&_ol>li]:mb-4 [&_table]:w-full [&_th]:border [&_th]:bg-muted [&_th]:p-2 [&_td]:border [&_td]:p-2 [&_a]:underline'>
                       <ReactMarkdown
                         remarkPlugins={[remarkGfm]}
                         skipHtml
