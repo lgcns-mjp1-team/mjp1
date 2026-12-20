@@ -1,7 +1,7 @@
 'use client';
 
 import { useCallback, useEffect, useState } from 'react';
-import { useParams } from 'next/navigation';
+import { useParams, useRouter } from 'next/navigation';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import {
@@ -10,6 +10,9 @@ import {
   changeApplicantStatus,
   getApplicants
 } from '@/lib/applicant-api';
+import NextLink from 'next/link';
+import { toast } from 'sonner';
+import router from 'next/router';
 
 const STATUS_LABEL: Record<ApplicantStatus, string> = {
   APPLIED: '지원완료',
@@ -25,6 +28,7 @@ const STATUS_VARIANT: Record<ApplicantStatus, 'secondary' | 'default' | 'destruc
 
 export default function ApplicantsPage() {
   const { id } = useParams<{ id: string }>();
+  const router = useRouter();
   const postingId = Number(id);
 
   const [data, setData] = useState<ApplicantPage | null>(null);
@@ -36,9 +40,15 @@ export default function ApplicantsPage() {
       setError('');
       setData(await getApplicants(postingId, page));
     } catch (e) {
-      setError(e instanceof Error ? e.message : '목록을 불러오지 못했어요');
+      const msg = e instanceof Error ? e.message : '목록을 불러오지 못했어요';
+      if (msg.includes('접근 권한')) {
+        toast.error('접근 권한이 없습니다.');
+        router.replace('/dashboard');
+        return;
+      }
+      setError(msg);
     }
-  }, [postingId, page]);
+  }, [postingId, page, router]);
 
   useEffect(() => {
     load();
@@ -76,7 +86,14 @@ export default function ApplicantsPage() {
           <tbody>
             {data.content.map((a) => (
               <tr key={a.applicationId} className='border-b'>
-                <td className='py-2'>{a.applicantName}</td>
+                <td className='py-2'>
+                  <NextLink
+                    href={`/dashboard/recruiter/applications/${a.applicationId}`}
+                    className='font-medium hover:underline'
+                  >
+                    {a.applicantName}
+                  </NextLink>
+                </td>
                 <td>{a.resumeTitle}</td>
                 <td>{a.appliedAt.slice(0, 10)}</td>
                 <td>
