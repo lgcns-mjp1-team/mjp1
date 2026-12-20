@@ -148,8 +148,7 @@ export function AiChat(): ReactElement {
         </div>
 
         <Button variant='outline' size='sm' disabled={isPending} onClick={handleReset}>
-          <Icons.add className='size-4' />
-          새 대화
+          <Icons.add className='size-4' />새 대화
         </Button>
       </div>
 
@@ -352,7 +351,6 @@ export function AiChat(): ReactElement {
 
           <Button
             size='icon'
-            isLoading={isPending}
             disabled={!input.trim() || isPending || !me}
             aria-label='메시지 전송'
             onClick={() => handleSend(input)}

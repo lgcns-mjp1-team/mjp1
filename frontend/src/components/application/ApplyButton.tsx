@@ -2,6 +2,17 @@
 
 import Link from 'next/link';
 import { useEffect, useState } from 'react';
+import { toast } from 'sonner';
+import {
+  AlertDialog,
+  AlertDialogAction,
+  AlertDialogCancel,
+  AlertDialogContent,
+  AlertDialogDescription,
+  AlertDialogFooter,
+  AlertDialogHeader,
+  AlertDialogTitle
+} from '@/components/ui/alert-dialog';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import {
@@ -25,6 +36,7 @@ export function ApplyButton({ jobPostingId }: { jobPostingId: number }) {
   const [applied, setApplied] = useState<Application | null>(null);
   const [error, setError] = useState('');
   const [needResume, setNeedResume] = useState(false);
+  const [confirmOpen, setConfirmOpen] = useState(false);
 
   // 화면이 열릴 때 이미 지원했는지 확인
   useEffect(() => {
@@ -45,13 +57,13 @@ export function ApplyButton({ jobPostingId }: { jobPostingId: number }) {
   }, [jobPostingId]);
 
   async function handleApply() {
-    if (!confirm('지금 등록된 이력서로 지원할까요?')) return;
     setState('loading');
     setError('');
     setNeedResume(false);
     try {
       await applyToJobPosting(jobPostingId);
       setApplied(await findMyApplication(jobPostingId));
+      toast.success('지원이 완료됐어요');
     } catch (e) {
       // 409 = 이미 지원한 공고 → 지원 상태를 다시 불러와 보여 준다
       const found =
@@ -90,9 +102,21 @@ export function ApplyButton({ jobPostingId }: { jobPostingId: number }) {
 
   return (
     <div className='flex flex-col gap-2'>
-      <Button onClick={handleApply} disabled={state === 'loading'}>
+      <Button onClick={() => setConfirmOpen(true)} disabled={state === 'loading'}>
         {state === 'loading' ? '지원 중...' : '지원하기'}
       </Button>
+      <AlertDialog open={confirmOpen} onOpenChange={setConfirmOpen}>
+        <AlertDialogContent>
+          <AlertDialogHeader>
+            <AlertDialogTitle>지원하시겠어요?</AlertDialogTitle>
+            <AlertDialogDescription>지금 등록된 이력서로 지원합니다.</AlertDialogDescription>
+          </AlertDialogHeader>
+          <AlertDialogFooter>
+            <AlertDialogCancel>취소</AlertDialogCancel>
+            <AlertDialogAction onClick={handleApply}>지원하기</AlertDialogAction>
+          </AlertDialogFooter>
+        </AlertDialogContent>
+      </AlertDialog>
       {error && (
         <p className='text-sm text-destructive'>
           {error}{' '}
